@@ -3,7 +3,7 @@
 - ビリヤード：https://shimeo4771.github.io/claude-code-project/
 - チェス：https://shimeo4771.github.io/claude-code-project/chess/
 - 将棋：https://shimeo4771.github.io/claude-code-project/shogi/
-- LAST SIP：https://shimeo4771.github.io/claude-code-project/uso/
+- SHORT FUSE：https://shimeo4771.github.io/claude-code-project/uso/
 - 〆〆会社：https://shimeo4771.github.io/claude-code-project/shimeshime/
 
 ## ビリヤード対戦
@@ -33,7 +33,7 @@
 - `shogi/index.html` 画面と対局の進行
 - `shogi/engine.js` ルールと思考エンジン
 
-## LAST SIP
+## SHORT FUSE
 
 うそを見抜くカードゲームです。2〜5人で、コンピューター戦と、4けたの番号を使ったオンライン対戦ができます。通信は同じ `net.js` を使い、部屋を作った人のページがルールを動かします。ほかの人には、その人が見てよい情報だけを送ります。メニューの「テレビに映す」で部屋に入ると、手札の出ない観戦画面になります。
 

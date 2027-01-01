@@ -1,4 +1,4 @@
-/* LAST SIP：酒場のBGM。音源は使わず、短調のジャズをその場で演奏する（ベース、ブラシ、ピアノ、ビブラフォン）。
+/* SHORT FUSE：火薬庫のBGM。音源は使わず、短調のジャズをその場で演奏する（ベース、ブラシ、ピアノ、ビブラフォン）。
    Music(ac) → { on(真偽), mood('play'|'tense'|'sip'|'end'), pump(時刻) } */
 window.Music = ac => {
   const BEAT = 60 / 92, SW = .64, hz = m => 440 * 2 ** ((m - 69) / 12), rnd = n => Math.floor(Math.random() * n), chance = p => Math.random() < p;
@@ -23,7 +23,7 @@ window.Music = ac => {
       brush(t, .07, 5200, .16); if (b % 2) { brush(t, .16, 2600, .12); brush(t + BEAT * SW, .05, 6200, .07); }
       if (b === 0 ? chance(.55) : chance(.18)) piano(t + (chance(.6) ? BEAT * SW : 0), ch, .055);
       if (rest > 0) { if (b === 0) rest--; } else { for (const o of chance(.55) ? [0, SW] : [chance(.5) ? 0 : SW]) if (chance(.7)) { note = Math.max(0, Math.min(SCALE.length - 1, note + rnd(5) - 2)); vibes(t + o * BEAT, SCALE[note], .1); } if (b === 3 && chance(.45)) rest = 1 + rnd(3); }
-    } else { // 杯を選ぶあいだ：低い音と、時計のような刻みだけが残る
+    } else { // 爆弾を選ぶあいだ：低い音と、時計のような刻みだけが残る
       if (b === 0) { bass(t, 36, .5); if (mode === 'tense' && chance(.6)) vibes(t + BEAT * 2, [66, 61, 73][rnd(3)], .05, 2.4); } if (b === 2) bass(t, 37, .28); brush(t, .05, b % 2 ? 4200 : 3000, .03);
     }
     if (++beat % 32 === 0) song = song === A && chance(.6) ? B : A;
