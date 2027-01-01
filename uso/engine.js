@@ -65,7 +65,7 @@ class Uso {
     } else return;
     this.seq++;
   }
-  /* その席の人が知ってよいことだけ。ほかの人の手札と、激辛の場所は入れない */
+  /* その席の人が知ってよいことだけ。ほかの人の手札と、毒の場所は入れない */
   view(seat) {
     return {
       seq: this.seq, me: seat, rank: this.rank, turn: this.turn, phase: this.phase, loser: this.loser, winner: this.winner,

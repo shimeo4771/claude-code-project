@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>化かし食堂</title>
 <meta name="description" content="うそを見抜くカードゲーム。コンピューターとも、離れた友だちとも、4人まで遊べます。登録は不要です。">
-<meta property="og:title" content="化かし食堂"><meta property="og:description" content="うそを見抜け。負けたら激辛シュークリーム">
+<meta property="og:title" content="化かし食堂"><meta property="og:description" content="うそを見抜け。負けたら毒杯">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
 <style>
 :root{--night:#1f1b3a;--deep:#15122a;--noren:#d84a2b;--wood:#a9683a;--wood2:#8c5230;--paper:#fbf1d9;--ink:#2a1c26;--glow:#ffcf6b;--leaf:#4f8a3c}
@@ -23,7 +23,7 @@ header button{margin-top:8px}
 #foes{display:flex;justify-content:center;gap:8px}
 .seat{flex:1;max-width:210px;display:grid;justify-items:center;gap:3px;padding:6px 4px 8px;border-radius:14px;text-align:center}
 .seat.on{background:#ffcf6b2e;box-shadow:inset 0 0 0 2px var(--glow)}
-.face{width:clamp(58px,10.5vh,92px);height:clamp(58px,10.5vh,92px);display:block}.seat.out{opacity:.62}
+.face{width:clamp(58px,10.5vh,92px);height:clamp(58px,10.5vh,92px);display:block}.seat.out .face{filter:grayscale(1) brightness(.85)}.seat.out b,.seat.out .backs{color:#ff8a78}
 .seat b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
 .backs{display:flex;height:22px;align-items:center;font-size:13px;font-weight:700}.backs i{width:14px;height:20px;border-radius:3px;background:var(--leaf);box-shadow:inset 0 0 0 2px #dfeccb;margin-left:-5px}.backs i:first-child{margin-left:0}
 .puffs{display:flex;gap:2px}.puffs svg{width:15px;height:15px}.puffs .no{opacity:.22;filter:grayscale(1)}
@@ -39,9 +39,9 @@ button.card:hover{background:#fff8e8}.card.A{color:#a52a4a}.card.K{color:#26418f
 .bad{box-shadow:0 0 0 4px var(--noren)}.flip{animation:flip .45s both}@keyframes flip{from{transform:rotateY(90deg)}}
 .pile{position:relative;width:96px;height:88px}.pile .card{position:absolute;left:19px;top:3px}
 .drop{animation:drop .28s ease-out}@keyframes drop{from{transform:translateY(-46px) rotate(-14deg);opacity:0}}
-.plate{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#eef1f5;border-radius:50%/46%;padding:16px 30px;box-shadow:inset 0 0 0 5px #a9bbd0}
+.plate{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#1d1216;border-radius:12px;padding:14px 20px;box-shadow:inset 0 0 0 4px #7d1813}
 .plate button{background:none;padding:0;width:58px;height:52px;min-height:0}.plate button:disabled{opacity:1}.plate button:not(:disabled):hover svg{transform:translateY(-4px)}.plate svg{width:52px;height:48px;display:block;margin:auto;transition:transform .15s}.plate .gone{visibility:hidden}
-.ate{display:flex;align-items:center;gap:12px;animation:pop .35s ease-out}.ate svg{width:96px;height:96px}.ate .hand{font-size:32px}@keyframes pop{from{transform:scale(.6)}}
+.ate{display:flex;align-items:center;gap:12px;animation:pop .35s ease-out}.ate svg{width:96px;height:96px}.ate .hand{font-size:32px}@keyframes pop{from{transform:scale(.6)}}.dead{flex-direction:column;gap:2px}.dead .hand{color:#ff5b45;font-size:46px;line-height:1.1;-webkit-text-stroke:5px #1a0b14;paint-order:stroke fill}#table:has(.dead){background:#3a0d16;animation:die .9s ease-out}@keyframes die{0%{background:#000}25%{background:#b3121f}}
 #msg{min-height:51px;display:grid;place-items:center;text-align:center;font-weight:700;text-wrap:balance;line-height:1.4;padding-bottom:6px}
 #me{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center}
 #mine{padding:4px 10px}#mine .face{width:64px;height:64px}
@@ -71,7 +71,7 @@ summary{cursor:pointer;font-weight:700;padding:12px 0}details ul{margin:0;paddin
 <div id="msg" role="status"></div>
 <div id="me"><div id="mine" class="seat"></div><div id="cards"></div><div id="acts"><button id="call" class="lie">うそだ！</button><button id="play" class="go">札を出す</button></div></div>
 </main>
-<dialog id="dlg"><h2>化かし食堂</h2><p>うそを見抜け。負けたら激辛シュークリーム。</p>
+<dialog id="dlg"><h2>化かし食堂</h2><p>うそを見抜け。負けたら毒杯。</p>
 <label for="mode">相手</label><select id="mode"><option value="cpu">コンピューター</option><option value="net">オンライン（別の端末の人と4人まで）</option></select>
 <div id="ocpu"><label for="num">人数</label><select id="num"><option value="2">2人</option><option value="3">3人</option><option value="4">4人</option></select>
 <label for="lvl">コンピューターの強さ</label><select id="lvl"><option value="1">やさしい</option><option value="2">ふつう</option><option value="3">つよい</option></select></div>
@@ -84,9 +84,9 @@ summary{cursor:pointer;font-weight:700;padding:12px 0}details ul{margin:0;paddin
 <li>回ごとに「今の札」が決まる。順番が来たら、今の札だと言って1〜3枚を裏向きに出す。ちがう札を混ぜてもいい。</li>
 <li>次の人は、自分も札を出すか「うそだ！」と言う。言ったら、直前に出た札をめくる。</li>
 <li>1枚でもちがう札があれば、出した人の負け。全部本物なら、「うそだ！」と言った人の負け。</li>
-<li>負けたら自分の皿のシュークリームを1個食べる。6個のうち1個が激辛で、食べたら脱落。皿は最後まで変わらないので、食べるほど危なくなる。</li>
+<li>負けたら自分の前の杯を1つ飲む。6杯のうち1杯が毒入りで、飲んだら死亡。杯は最後まで変わらないので、飲むほど危なくなる。</li>
 <li>札がなくなった人は、その回は休み。札を持つ人が自分だけになったら「うそだ！」と言うしかない。</li>
-<li>最後まで残った人の勝ち。</li>
+<li>最後まで生き残った人の勝ち。</li>
 <li>オンラインでは、遊ぶ人同士のブラウザが直接つながるため、IPアドレスが部屋を作った人との間で伝わる。</li></ul></details>
 <div class="row"><button id="snd">音あり</button></div></dialog>
 <dialog id="wait"><h2 id="wt"></h2><p id="code2"></p><ul id="who"></ul><p id="wd"></p><label class="ck" id="fillbox" hidden><input type="checkbox" id="fill" checked>空いた席にコンピューターを入れる</label>
@@ -102,30 +102,31 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),nickOf=v=>
 /* ---- 絵 ---- */
 const LEAF='<path d="M50 6C78 26 86 52 50 84C14 52 22 26 50 6z" fill="currentColor"/><path d="M50 22V96M50 46L34 36M50 46L66 36M50 63L36 53M50 63L64 53" stroke="#2c5a24" stroke-width="4" fill="none" stroke-linecap="round"/>';
 const leaf=`<svg viewBox="0 0 100 100" aria-hidden="true">${LEAF}</svg>`;
-const puff=c=>`<svg viewBox="0 0 60 54" class="${c||''}" aria-hidden="true"><path d="M6 36c0 12 48 12 48 0z" fill="#b87832"/><path d="M7 33q23 9 46 0v5q-23 8-46 0z" fill="#fff4cf"/><path d="M5 31C3 20 12 18 14 13c4-9 14-4 17-7 5-4 13 1 14 7 9 1 12 10 10 18-12 7-38 7-50 0z" fill="#dc9a45"/><path d="M16 19q4-6 10-6M34 12q6 1 7 6" stroke="#f6c982" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
-const bite=hot=>`<svg viewBox="0 0 60 54" aria-hidden="true"><path d="M5 31C3 20 12 18 14 13c4-9 14-4 17-7l3 9-6 7 5 7-5 9C18 41 7 39 6 34z" fill="#dc9a45"/><path d="M6 31q12 6 23 4l5-6 12 4q6 7-2 11-10 4-18-1Q10 44 6 38z" fill="${hot?'#7fc04a':'#fff4cf'}"/>${hot?'<path d="M46 24q-5-6 0-11M54 26q-4-5 0-10" stroke="#d84a2b" stroke-width="3" fill="none" stroke-linecap="round"/>':''}</svg>`;
-const BODY=[ // たぬき、きつね、ねこ、かわうそ
- ['#4b3326','<circle cx="22" cy="34" r="13" fill="#6d4a35"/><circle cx="78" cy="34" r="13" fill="#6d4a35"/><ellipse cx="50" cy="60" rx="40" ry="33" fill="#b98a5c"/><ellipse cx="31" cy="58" rx="15" ry="12" fill="#4b3326" transform="rotate(-18 31 58)"/><ellipse cx="69" cy="58" rx="15" ry="12" fill="#4b3326" transform="rotate(18 69 58)"/><ellipse cx="50" cy="73" rx="18" ry="14" fill="#f2dfc0"/>','#fff'],
- ['#3a2420','<path d="M12 12L42 34L20 54zM88 12L58 34L80 54z" fill="#e5832d"/><path d="M12 12L24 21L16 29zM88 12L76 21L84 29z" fill="#3a2420"/><path d="M12 48Q50 14 88 48Q80 78 50 95Q20 78 12 48z" fill="#e5832d"/><path d="M14 56Q34 58 50 72Q66 58 86 56Q76 80 50 95Q24 80 14 56z" fill="#fff3df"/>','#3a2420'],
- ['#191725','<path d="M14 14L44 34L16 56zM86 14L56 34L84 56z" fill="#55516e"/><path d="M19 24L34 35L21 46zM81 24L66 35L79 46z" fill="#e39aa4"/><ellipse cx="50" cy="61" rx="38" ry="32" fill="#55516e"/><path d="M50 29v13M39 31l3 10M61 31l-3 10" stroke="#37334c" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="75" rx="15" ry="11" fill="#d9d5e6"/><path d="M4 66l20 4M4 80l20-3M96 66l-20 4M96 80l-20-3" stroke="#d9d5e6" stroke-width="2.500"/>','#ffd84d'],
- ['#2e221c','<circle cx="17" cy="42" r="9" fill="#5d4a3e"/><circle cx="83" cy="42" r="9" fill="#5d4a3e"/><rect x="13" y="28" width="74" height="65" rx="33" fill="#7d6350"/><path d="M15 66Q32 56 50 64Q68 56 85 66Q82 93 50 93Q18 93 15 66z" fill="#f0dfc6"/><path d="M4 72l18 2M5 84l18-3M96 72l-18 2M95 84l-18-3" stroke="#f0dfc6" stroke-width="2.500"/>','#2e221c']];
-function face(i,mood){const [k,b,e]=BODY[i],n=i===1?84:69,y=i===1?57:57;let m;
- if(mood==='out')m=`<path d="M27 ${y-5}l10 5-10 5M73 ${y-5}l-10 5 10 5" stroke="${i===0||i===2?'#fff':k}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="50" cy="${n+9}" rx="8" ry="7" fill="#c6321d"/><path d="M50 ${n+10}q-7 8 0 17q8-8 0-17" fill="#ff9a3c"/>`;
- else{const eye=x=>i===1?`<path d="M${x-7} ${y+(x<50?-3:2)}L${x+7} ${y+(x<50?2:-3)}" stroke="${e}" stroke-width="5" stroke-linecap="round"/>`:`<circle cx="${x}" cy="${y}" r="5.500" fill="${e}"/>${i===3?'':`<circle cx="${x}" cy="${y}" r="2.600" fill="${k}"/>`}`;
-  m=eye(32)+eye(68)+`<path d="M43 ${n+9}q7 6 14 0" stroke="${k}" stroke-width="3" fill="none" stroke-linecap="round"/>`;}
- return `<svg class="face" viewBox="0 0 100 100" aria-hidden="true">${b}${m}<ellipse cx="50" cy="${n}" rx="5.500" ry="4" fill="${k}"/>${mood==='out'?'':`<g transform="translate(37 1) scale(.27)" color="#6fb356">${LEAF}</g>`}</svg>`;}
+const SAKA='<path d="M4 16c2 20 14 26 26 26s24-6 26-26z" fill="#a3231b"/><path d="M21 40h18l3 9H18z" fill="#7d1813"/>';
+const cup=c=>`<svg viewBox="0 0 60 54" class="${c||''}" aria-hidden="true">${SAKA}<ellipse cx="30" cy="16" rx="26" ry="8" fill="#c8362b"/><ellipse cx="30" cy="17" rx="21" ry="5.500" fill="#e9dfc2"/></svg>`;
+const drunk=hot=>hot?`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8C24 8 12 26 12 46c0 14 7 22 15 26v16h46V72c8-4 15-12 15-26C88 26 76 8 50 8z" fill="#f3ecd8"/><ellipse cx="33" cy="48" rx="11" ry="12" fill="#1a1020"/><ellipse cx="67" cy="48" rx="11" ry="12" fill="#1a1020"/><path d="M50 58l-6 12h12zM42 76v12M50 76v12M58 76v12" fill="#1a1020" stroke="#1a1020" stroke-width="3"/></svg>`:`<svg viewBox="0 0 60 54" aria-hidden="true">${SAKA}<ellipse cx="30" cy="16" rx="26" ry="8" fill="#c8362b"/><ellipse cx="30" cy="17" rx="21" ry="5.500" fill="#7d1813"/></svg>`;
+// めだま、くろでんわ、いれば、もじゃ。みんなスーツを着ている
+const suit=(c,t)=>`<path d="M12 100Q14 81 36 78L50 91L64 78Q86 81 88 100z" fill="${c}"/><path d="M40 78L50 91L60 78z" fill="#f3ecd8"/><path d="M47 87h6l4 13H43z" fill="${t}"/>`;
+const xx=(x,y,r,c='#1a1020')=>`<path d="M${x-r} ${y-r}L${x+r} ${y+r}M${x+r} ${y-r}L${x-r} ${y+r}" stroke="${c}" stroke-width="${r*.6}" stroke-linecap="round"/>`;
+const ball=(x,y,r,d,c='#1a1020')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f6f0dd"/>${d?xx(x,y,r*.5):`<circle cx="${x+r*.15}" cy="${y+r*.12}" r="${r*.48}" fill="${c}"/><circle cx="${x+r*.3}" cy="${y-r*.1}" r="${r*.15}" fill="#fff"/>`}`;
+const BODY=[
+ d=>suit('#35506b','#d84a2b')+`<path d="M20 74L29 36H71L80 74Q80 80 74 80H26Q20 80 20 74z" fill="#25212f" stroke="#8a83a6" stroke-width="2"/><circle cx="50" cy="58" r="16" fill="#e9e2cf"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${(50+11*Math.cos(i*.72-1)).toFixed(1)}" cy="${(58+11*Math.sin(i*.72-1)).toFixed(1)}" r="2.700" fill="#25212f"/>`).join('')}<circle cx="50" cy="58" r="5" fill="#d84a2b"/><g ${d?'transform="rotate(24 50 30) translate(8 -6)"':''}><path d="M8 40Q4 14 50 14Q96 14 92 40Q82 46 72 40Q72 28 50 28Q28 28 28 40Q18 46 8 40z" fill="#25212f" stroke="#8a83a6" stroke-width="2"/>${ball(20,32,9.5,d,'#a3231b')+ball(80,32,9.5,d,'#a3231b')}</g>`,
+ d=>suit('#5b2436','#ffcf6b')+`<circle cx="50" cy="48" r="33" fill="#f6f0dd"/><path d="M20 38q8 2 11 8M19 56q8-2 10-6M80 36q-7 3-9 9M81 58q-8-1-11-7M37 77q2-8 8-10M64 77q-2-7-7-9" stroke="#d8402c" stroke-width="2.200" fill="none" stroke-linecap="round"/>${d?xx(50,49,15,'#a3231b'):'<circle cx="52" cy="50" r="17" fill="#2f9c86"/><circle cx="52" cy="50" r="17" fill="none" stroke="#17594c" stroke-width="3"/><ellipse cx="52" cy="50" rx="4.500" ry="11" fill="#14101c"/><circle cx="59" cy="43" r="4" fill="#fff"/>'}<g transform="rotate(${d?-34:-12} 40 18)"><rect x="29" y="-1" width="30" height="18" rx="2" fill="#3b3157"/><rect x="29" y="11" width="30" height="5" fill="#d84a2b"/><rect x="20" y="16" width="48" height="5" rx="2.500" fill="#3b3157"/></g>`,
+ d=>suit('#2c5448','#a3231b')+`<path d="M36 44Q32 26 27 18M64 44Q70 28 74 16" stroke="#d9667a" stroke-width="5" fill="none" stroke-linecap="round"/>${ball(26,15,12,d)+ball(75,14,13,d)}<path d="M14 50Q16 32 50 32Q84 32 86 50V55H14z" fill="#d9667a"/><path d="M14 54H86V${d?58:60}H14z" fill="#3a0d16"/><g fill="#fbf5e2" stroke="#b9a98a" stroke-width="1.500">${[0,1,2,3,4,5].map(i=>`<rect x="${17+i*11}" y="45" width="11" height="14" rx="3"/>`).join('')}<g transform="translate(0 ${d?9:0})">${[0,1,2,3,4,5].map(i=>i===2?'':`<rect x="${17+i*11}" y="60" width="11" height="11" rx="3"/>`).join('')}</g></g><path transform="translate(0 ${d?9:0})" d="M14 68H86Q84 84 50 84Q16 84 14 68z" fill="#d9667a"/>`,
+ d=>suit('#4a4a52','#6fb356')+`<path d="${Array.from({length:44},(_,i)=>{const a=i*Math.PI/22,r=(i%2?28:i%4?41:36)*(1+.05*Math.sin(i*5));return(i?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(47+r*.95*Math.sin(a)).toFixed(1);}).join('')}z" fill="#7a4fa0"/>${ball(34,42,10,d)+ball(62,36,13,d)+ball(54,58,6,d)}<path d="M36 68Q50 76 66 66" stroke="#2a1638" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M47 71Q46 ${d?92:84} 53 ${d?93:85}Q59 ${d?92:84} 57 70z" fill="#e0637c"/>`];
+const face=(i,mood)=>`<svg class="face" viewBox="0 0 100 100" aria-hidden="true">${BODY[i](mood==='out')}</svg>`;
 /* ---- 音 ---- */
 let ac;addEventListener('pointerdown',()=>{try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume();}catch{}});
 function tone(t,f,d,g=.12,type='sine',to=f){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d);}
 function hiss(t,d,f,g){const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain();s.buffer=b;q.type='bandpass';q.frequency.value=f;v.gain.value=g;s.connect(q).connect(v).connect(ac.destination);s.start(t);}
 function sound(k){if(!set.snd||ac?.state!=='running')return;const t=ac.currentTime+.01;
  if(k==='play')hiss(t,.09,1900,.7);if(k==='reveal'){hiss(t,.12,1400,.8);tone(t+.05,196,.35,.13,'triangle');tone(t+.05,277,.35,.1,'triangle');}
- if(k==='safe'){hiss(t,.12,700,.9);tone(t+.25,660,.14);tone(t+.38,880,.25);}if(k==='hot'){hiss(t,.12,700,.9);tone(t+.25,220,.9,.14,'sawtooth',900);hiss(t+.3,.9,2600,.5);}
+ if(k==='safe'){tone(t,420,.09,.14,'sine',300);tone(t+.13,400,.09,.14,'sine',280);tone(t+.4,660,.14);tone(t+.53,880,.25);}if(k==='hot'){tone(t,70,.18,.5,'sine',45);tone(t+.28,70,.18,.5,'sine',45);tone(t+.7,196,1.6,.16,'sawtooth',48);tone(t+.7,104,1.8,.2,'triangle',36);}
  if(k==='over')[523,659,784,1047].forEach((f,i)=>tone(t+i*.13,f,.3,.13,'triangle'));if(k==='turn')tone(t,740,.16,.07);}
 /* ---- 状態 ----
    G：ルール本体（自分が部屋の主か、コンピューター戦のときだけ持つ）。V：自分に見える局面。 */
 let G=null,V=null,who=[],timer=0,sel=new Set(),heard=-1,net=null,lvl=2;
-const FOES=['きつね','ねこ','かわうそ'];
+const FOES=['めだま','いれば','もじゃ'];
 const name=i=>i===V.me?'あなた':V.p[i].name;
 function begin(){if(net)leave();lvl=+set.lvl;who=[null,1,1,1].slice(0,+set.num);G=new Uso(['あなた',...FOES.slice(0,who.length-1)]);changed();}
 const isBot=i=>who[i]===1||who[i]?.off; // who[i]：null 自分、1 コンピューター、{tok,off} 離れた人
@@ -138,7 +139,7 @@ function plan(){clearTimeout(timer);if(!G)return;const ph=G.phase,watch=!net&&G.
 function doAct(a){if(G){if(G.act(0,a)){sel.clear();changed();}}else if(net&&V){net.r.presence({act:{q:V.seq,...a}});net.sent=V.seq;sel.clear();draw();}}
 /* ---- 画面 ---- */
 function seat(i){const q=V.p[i],on=V.phase==='play'?V.turn===i:['eat','result'].includes(V.phase)&&V.loser===i;
- return [`seat${on?' on':''}${q.out?' out':''}`,`${face(i,q.out?'out':'')}${i===V.me?'':`<b>${esc(q.name)}</b><span class="backs" aria-label="手札${q.n}枚">${q.out?'脱落':q.n?'<i></i>'.repeat(q.n):'札なし'}</span>`}<span class="puffs" role="img" aria-label="残りのシュークリーム${6-q.eaten.length}個">${Array.from({length:6},(_,k)=>puff(k<6-q.eaten.length?'':'no')).join('')}</span>`];}
+ return [`seat${on?' on':''}${q.out?' out':''}`,`${face(i,q.out?'out':'')}${i===V.me?'':`<b>${esc(q.name)}</b><span class="backs" aria-label="手札${q.n}枚">${q.out?'死亡':q.n?'<i></i>'.repeat(q.n):'札なし'}</span>`}<span class="puffs" role="img" aria-label="残りの杯${6-q.eaten.length}杯">${Array.from({length:6},(_,k)=>cup(k<6-q.eaten.length?'':'no')).join('')}</span>`];}
 const card=(c,x='')=>`<span class="card ${c} ${x}">${c==='W'?leaf+'<small>葉っぱ</small>':c}</span>`;
 function draw(){
  if(!V)return;const fresh=V.seq!==heard,me=V.me,n=V.p.length,ph=V.phase,myTurn=ph==='play'&&V.turn===me&&net?.sent!==V.seq,last=V.plays.at(-1);
@@ -152,11 +153,11 @@ function draw(){
   say=last?`${esc(name(last.by))}「${V.rank}を${last.n}枚」`:'まだ札は出ていません';
   msg=V.turn===me?(net?.sent===V.seq?'送っています…':V.must?'札を持つのはあなただけ。「うそだ！」と言うしかありません':last?'札を出すか、「うそだ！」と言うか':`${V.rank}のつもりで1〜3枚出してください`):`${name(V.turn)}が考えています`;
  }else if(ph==='reveal'){const s=V.shown;mid=s.cards.map(c=>card(c,'flip'+(c===V.rank||c==='W'?'':' bad'))).join('');
-  say=s.lie?`${esc(name(s.of))}のうそ！`:`${esc(name(s.of))}は本物だった`;msg=`${name(s.by)}の「うそだ！」は${s.lie?'当たり':'はずれ'}。${name(V.loser)}が食べます`;
- }else if(ph==='eat'){const mineEat=V.loser===me&&net?.sent!==V.seq;mid=`<div class="plate">${Array.from({length:6},(_,i)=>`<button data-i="${i}" aria-label="シュークリーム${i+1}" class="${V.p[V.loser].eaten.includes(i)?'gone':''}" ${mineEat?'':'disabled'}>${puff()}</button>`).join('')}</div>`;
-  const k=6-V.p[V.loser].eaten.length;say=`${k}個のうち1個が激辛`;msg=V.loser===me?'どれか1つ食べてください':`${name(V.loser)}がシュークリームを選んでいます`;
- }else if(V.ate){mid=`<div class="ate">${bite(V.ate.hot)}<span class="hand">${V.ate.hot?'激辛だ！':'甘い！'}</span></div>`;say=`${esc(name(V.loser))}は${V.ate.hot?'脱落':'セーフ'}`;msg=ph==='over'?`${name(V.winner)}の勝ち`:V.ate.hot?'':'次の回へ進みます';}
- if(me>=0&&V.p[me].out&&ph!=='over'&&ph!=='result')msg+='（あなたは脱落。続きを見ています）';
+  say=s.lie?`${esc(name(s.of))}のうそ！`:`${esc(name(s.of))}は本物だった`;msg=`${name(s.by)}の「うそだ！」は${s.lie?'当たり':'はずれ'}。${name(V.loser)}が飲みます`;
+ }else if(ph==='eat'){const mineEat=V.loser===me&&net?.sent!==V.seq;mid=`<div class="plate">${Array.from({length:6},(_,i)=>`<button data-i="${i}" aria-label="杯${i+1}" class="${V.p[V.loser].eaten.includes(i)?'gone':''}" ${mineEat?'':'disabled'}>${cup()}</button>`).join('')}</div>`;
+  const k=6-V.p[V.loser].eaten.length;say=`${k}杯のうち1杯が毒`;msg=V.loser===me?'どれか1杯飲んでください':`${name(V.loser)}が杯を選んでいます`;
+ }else if(V.ate){mid=`<div class="ate${V.ate.hot?' dead':''}">${drunk(V.ate.hot)}<span class="hand">${V.ate.hot?'死亡':'ただの酒だ'}</span></div>`;say=`${esc(name(V.loser))}は${V.ate.hot?'毒で死んだ':'生き延びた'}`;msg=ph==='over'?`${name(V.winner)}の勝ち`:V.ate.hot?'':'次の回へ進みます';}
+ if(me>=0&&V.p[me].out&&ph!=='over'&&ph!=='result')msg+='（あなたは死亡。続きを見ています）';
  if(me<0)msg='対戦を見ています。次の対戦から入れます';
  if(net?.lost)msg='部屋の主とつながるのを待っています';
  $('mid').innerHTML=mid;$('say').innerHTML=say;$('msg').textContent=msg;
@@ -166,9 +167,9 @@ function draw(){
  acts(myTurn);
  if(fresh){const first=heard<0;heard=V.seq;if(!first)sound(ph==='reveal'?'reveal':ph==='result'?(V.ate.hot?'hot':'safe'):ph==='over'?'over':ph==='play'&&V.turn===me?'turn':ph==='play'&&last?'play':'');if(ph==='over')setTimeout(showEnd,first?0:900);else if($('end').open)$('end').close();}
 }
-function acts(t){$('acts').hidden=V.me<0;$('call').disabled=!t||!V.plays.length;$('play').disabled=!t||!sel.size;$('play').textContent=sel.size?`${V.rank}を${sel.size}枚出す`:'札を出す';}
+function acts(t){if(!V)return;$('acts').hidden=V.me<0;$('call').disabled=!t||!V.plays.length;$('play').disabled=!t||!sel.size;$('play').textContent=sel.size?`${V.rank}を${sel.size}枚出す`:'札を出す';}
 $('call').onclick=()=>doAct({t:'call'});$('play').onclick=()=>doAct({t:'play',ix:[...sel]});
-function showEnd(){if(V?.phase!=='over'||$('end').open||$('dlg').open||$('wait').open)return;const w=V.winner;$('ef').innerHTML=face(w);$('et').textContent=w===V.me?'あなたの勝ち':`${V.p[w].name}の勝ち`;$('ed').textContent=w===V.me?'みごとに化かしきりました。':'激辛シュークリームにご用心。';
+function showEnd(){if(V?.phase!=='over'||$('end').open||$('dlg').open||$('wait').open)return;const w=V.winner;$('ef').innerHTML=face(w);$('et').textContent=w===V.me?'あなたの勝ち':`${V.p[w].name}の勝ち`;$('ed').textContent=w===V.me?'最後まで化かしきって、生き残りました。':'生き残ったのは1人だけ。';
  const guest=net&&!G;$('ea').disabled=!!guest;$('ea').textContent=guest?'部屋の主を待っています':'もう一度';$('em').textContent=net?'部屋を出る':'メニュー';$('end').showModal();}
 $('ea').onclick=()=>{$('end').close();if(net)startNet();else begin();};$('em').onclick=()=>{$('end').close();if(net)begin();openMenu();};$('end').oncancel=e=>e.preventDefault();
 /* ---- メニュー ---- */

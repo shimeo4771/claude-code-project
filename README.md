@@ -2,6 +2,7 @@
 
 - ビリヤード：https://shimeo4771.github.io/claude-code-project/
 - チェス：https://shimeo4771.github.io/claude-code-project/chess/
+- 将棋：https://shimeo4771.github.io/claude-code-project/shogi/
 - 化かし食堂：https://shimeo4771.github.io/claude-code-project/uso/
 - 〆〆会社：https://shimeo4771.github.io/claude-code-project/shimeshime/
 
@@ -24,6 +25,13 @@
 
 - `chess/index.html` 画面と対局の進行
 - `chess/engine.js` ルールと思考エンジン
+
+## 将棋対戦
+
+5段階のCPU戦、同じ画面での2人プレイ、4けたの番号を使ったオンライン対戦ができます。画面の作りはチェスと同じです。
+
+- `shogi/index.html` 画面と対局の進行
+- `shogi/engine.js` ルールと思考エンジン
 
 ## 化かし食堂
 

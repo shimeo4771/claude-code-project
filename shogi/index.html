@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>将棋対戦</title>
+<meta name="description" content="ブラウザで遊べる将棋。5段階のコンピューターとも、離れた友だちとも対戦できます。登録は不要です。">
+<meta property="og:title" content="将棋対戦"><meta property="og:description" content="登録なしで、リンクから対戦できる将棋">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&family=Yuji+Syuku&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#c6c68f;color:#29230f;font:500 16px/1.5 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#app{height:100%;display:grid;justify-content:center;align-content:center;gap:0 28px;padding:12px 16px;--s:min(calc(100vw - 372px),calc(100dvh - 24px),860px);grid-template:auto auto auto 1fr auto auto/var(--s) 300px;grid-template-areas:"board top" "board foe" "board msg" "board list" "board me" "board tools"}
+header{grid-area:top;display:flex;align-items:center;justify-content:space-between;padding-bottom:12px}
+h1,h2{font-family:"Shippori Antique B1","Zen Kaku Gothic New",sans-serif;font-weight:400;margin:0;line-height:1.1}h1{font-size:30px}
+button,select,input{font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;color:inherit;min-height:44px;border:0;border-radius:8px;padding:0 14px;touch-action:manipulation}
+button{background:#f1ecd0;cursor:pointer}button:hover{background:#fffbe6}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #a32c17;outline-offset:2px}
+.go{background:#a32c17;color:#fff}.go:hover{background:#bd3a22}
+#board{grid-area:board;width:var(--s);height:var(--s);position:relative;touch-action:none;border-radius:3px;overflow:hidden;background:#e7bb68;box-shadow:0 0 0 7px #b98436,0 12px 24px 6px #29230f4d}
+#sq{position:absolute;inset:0;display:grid;grid-template:repeat(9,1fr)/repeat(9,1fr);border:1.5px solid #3a2a10}
+#sq button{background:none;border-radius:0;min-height:0;padding:0;position:relative;cursor:pointer;color:#4a3412;box-shadow:inset -1px -1px #5a421a}
+#sq button:focus-visible{outline-offset:-4px}
+#sq .st::before{content:"";position:absolute;right:-3px;bottom:-3px;width:6px;height:6px;border-radius:50%;background:#3a2a10;z-index:1}
+#sq i{position:absolute;font:700 clamp(9px,1.35vmin,13px)/1 "Zen Kaku Gothic New",sans-serif;right:3px;top:2px}#sq i.r{top:auto;bottom:2px}
+#sq .last{background:#f6de7d}#sq .sel,.hd .sel{background:#8fc08a!important}
+#sq .chk{background:radial-gradient(circle,#ff2d1f 20%,#ff5a3c 50%,#e8543a00 75%)}
+#sq .to::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#1f5c3aa6}#sq .cap::after{content:"";position:absolute;inset:4%;border-radius:50%;border:clamp(4px,.8vmin,7px) solid #1f5c3aa6}
+#sq .hint,.hd .hint{box-shadow:inset 0 0 0 clamp(4px,.7vmin,6px) #1f7a4a}
+#pcs{position:absolute;inset:0;pointer-events:none}
+.pc{position:absolute;width:11.1111%;height:11.1111%;left:0;top:0;transition:transform .2s ease-out;will-change:transform}.pc svg{width:100%;height:100%;display:block}.opp svg{rotate:180deg}.pc.drag{transition:none;z-index:3}.pc.drag svg{transform:scale(1.18)}.pc.moved{z-index:2}
+.pl{display:grid;grid-template:auto auto/1fr auto;align-items:center;gap:2px 8px;padding:8px 10px;border-radius:8px;background:#b3b47b}.pl.on{background:#29230f;color:#fbf5dc}
+#foe{grid-area:foe}#me{grid-area:me}
+.pl b{display:block;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd{grid-column:1/-1;display:flex;min-height:46px;gap:2px}.hd button{position:relative;flex:0 1 40px;height:46px;min-height:0;padding:1px;border-radius:5px;background:#e7bb68}.hd button:disabled{opacity:1}.hd svg{width:100%;height:100%;display:block}
+.hd em{position:absolute;right:1px;bottom:1px;min-width:17px;font:700 12px/17px "Zen Kaku Gothic New",sans-serif;text-align:center;border-radius:9px;background:#29230f;color:#fff}.hd span{align-self:center;font-size:14px}
+.clk{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}.clk.low{color:#a32c17}.on .clk.low{color:#ffa184}
+#msg{grid-area:msg;font-weight:700;padding:10px 2px;min-height:68px;display:flex;align-items:center}
+#list{grid-area:list;overflow-y:auto;min-height:0;margin-bottom:12px;font-variant-numeric:tabular-nums;scrollbar-width:thin;align-content:start;display:grid;grid-template-columns:2.2em 1fr 1fr;font-size:14px}
+#list span{padding:3px 6px;border-radius:5px}#list .n{opacity:.6}#list .cur{background:#a32c17;color:#fff;font-weight:700}
+#tools{grid-area:tools;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:12px}#tools button{padding:0 6px}
+dialog{border:0;border-radius:14px;background:#fbf6e0;color:#29230f;padding:24px;width:min(470px,calc(100% - 32px));max-height:calc(100% - 32px);color-scheme:light;box-shadow:0 20px 60px #0009}
+dialog::backdrop{background:#1c180ac0}dialog h2{font-size:28px;margin-bottom:12px}
+dialog label{display:block;font-weight:700;margin:12px 0 4px}dialog select,dialog input{width:100%;background:#e5dcb4}
+dialog .ck{display:flex;align-items:center;gap:12px;min-height:44px;line-height:1.35}dialog .ck input{width:24px;height:24px;min-height:0;flex:none;accent-color:#a32c17}
+dialog button{background:#e5dcb4}dialog button:hover{background:#d8cd9d}dialog .go{background:#a32c17}dialog .go:hover{background:#bd3a22}
+.row{display:flex;gap:10px;margin-top:20px}.row button{flex:1}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.in{display:flex;gap:8px}.in button{flex:none}
+[hidden]{display:none!important}
+#nerr{color:#b3241a;font-weight:700;margin:8px 0}#nerr:empty,#wc:empty{display:none}#wc{font:400 64px/1.1 "Shippori Antique B1",sans-serif;text-align:center;letter-spacing:.06em;margin:14px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0}dialog details ul{margin:0;padding-left:1.2em;font-size:15px}dialog p{margin:8px 0}
+#how{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;align-items:center;font-size:15px;margin:0 0 10px}#how svg{width:44px;height:44px;display:block}
+#pick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}#pick button{padding:8px;height:auto;display:grid;justify-items:center}#pick svg{width:96px;display:block}
+#win{position:fixed;inset:0;z-index:5;display:grid;place-items:center;cursor:pointer;overflow:hidden}
+#shout{position:relative;text-align:center;font:400 min(21vw,26vh)/1.06 "Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:900;transform-origin:50% 100%;animation:ooze 1.9s both,drift 3.2s 1.9s ease-in-out infinite alternate}
+#shout span{display:block;white-space:pre-line}#back{color:#4a0d12;-webkit-text-stroke:.17em #4a0d12}#mid{position:absolute;inset:0;color:#fff6c9;-webkit-text-stroke:.07em #fff6c9}
+#gold{position:absolute;inset:0;color:transparent;background:linear-gradient(#fff9c4 0,#ffd930 20%,#f5a800 38%,#8f5200 50%,#ffe870 53%,#ffc107 75%,#a86400 100%) 0 0/100% 1.06em;-webkit-background-clip:text;background-clip:text}
+#win p{position:absolute;bottom:20px;margin:0;padding:10px 22px;border-radius:22px;background:#29230f;color:#fff;font-weight:700}
+@keyframes ooze{0%{transform:translateY(46%) scale(.7,.04);opacity:0;animation-timing-function:cubic-bezier(.3,0,.25,1)}22%{opacity:1}62%{transform:translateY(-5%) scale(.93,1.13);animation-timing-function:ease-in-out}82%{transform:translateY(1%) scale(1.025,.965);animation-timing-function:ease-in-out}100%{transform:none}}
+@keyframes drift{from{transform:none}to{transform:translateY(-2.5%) scale(.99,1.025)}}
+@media(max-width:760px),(max-aspect-ratio:1/1){#app{--s:min(calc(100vw - 20px),calc(100dvh - 308px));padding:6px 8px;gap:0;align-content:start;justify-content:stretch;justify-items:center;grid-template:auto auto auto auto auto auto auto/minmax(0,1fr);grid-template-areas:"top" "foe" "board" "me" "msg" "list" "tools"}
+#app>*:not(#board){width:100%;max-width:640px}header{padding-bottom:6px}h1{font-size:22px}
+.pl{grid-template:auto auto/92px 1fr;gap:0 8px;padding:3px 8px;margin:6px 0;min-height:52px}.pl b{font-size:14px;grid-row:1/3;white-space:normal;max-height:2.6em}.pl.tm b{grid-row:1}.hd{grid-area:1/2/3/3}.clk{font-size:17px;line-height:1.2}
+#msg{min-height:40px;padding:2px 6px;font-size:15px;line-height:1.35}#board{box-shadow:0 0 0 4px #b98436}
+#list{display:flex;overflow-x:auto;overflow-y:hidden;height:30px;margin:0 0 6px;scrollbar-width:none;white-space:nowrap}#list span{flex:none}#list .n{padding-right:0}
+#tools{grid-template-columns:repeat(4,1fr);gap:6px;padding-top:0}#tools button{font-size:14px;padding:0 2px}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){#app{--s:calc(100dvh - 20px);padding:10px 12px;gap:0 18px;justify-content:center;justify-items:stretch;align-content:center;grid-template:auto auto auto auto auto/var(--s) minmax(240px,320px);grid-template-areas:"board top" "board foe" "board msg" "board me" "board tools"}
+#list{display:none}header{padding-bottom:2px}h1{font-size:20px}#menu{min-height:40px}.pl{grid-template:auto auto/84px 1fr;gap:0 6px;padding:3px 8px;margin:3px 0;min-height:52px}.pl b{font-size:14px;grid-row:1/3}.pl.tm b{grid-row:1}.hd{grid-area:1/2/3/3}.clk{font-size:16px;line-height:1.2}#msg{min-height:42px;padding:2px 4px;font-size:14px;line-height:1.35}#tools{grid-template-columns:repeat(4,1fr);gap:5px;padding-top:4px}#tools button{font-size:13px;padding:0 2px}}
+@media(prefers-reduced-motion:reduce){#shout{animation:none}.pc{transition:none}}
+</style></head><body>
+<main id="app">
+<header><h1>将棋</h1><button id="menu">メニュー</button></header>
+<div class="pl" id="foe"><b></b><span class="clk"></span><div class="hd" role="group" aria-label="持ち駒"></div></div>
+<div id="board" aria-label="将棋盤"><div id="sq"></div><div id="pcs"></div></div>
+<div class="pl" id="me"><b></b><span class="clk"></span><div class="hd" role="group" aria-label="持ち駒"></div></div>
+<div id="msg" role="status"></div>
+<div id="list" aria-label="棋譜"></div>
+<div id="tools"><button id="undo">待った</button><button id="hint">ヒント</button><button id="flip">盤を回す</button><button id="give">投了</button></div>
+</main>
+<dialog id="dlg"><h2>新しい対局</h2>
+<label for="mode">相手</label><select id="mode"><option value="cpu">コンピューター</option><option value="two">2人で交代プレイ（同じ画面）</option><option value="net">オンライン対戦（別の端末）</option></select>
+<div id="olvl"><label for="lvl">強さ</label><select id="lvl"><option value="1">1：はじめての人向け</option><option value="2">2：やさしい</option><option value="3">3：ふつう</option><option value="4">4：つよい</option><option value="5">5：とてもつよい</option></select></div>
+<div class="two"><div id="oside"><label for="side">あなたの番</label><select id="side"><option value="0">先手</option><option value="1">後手</option><option value="r">おまかせ</option></select></div>
+<div><label for="time">持ち時間</label><select id="time"><option value="0">なし</option><option value="3">3分</option><option value="5">5分</option><option value="10">10分</option><option value="15">15分</option><option value="30">30分</option></select></div></div>
+<label class="ck" for="loose"><input type="checkbox" id="loose">うっかりルール：王が危ない手も指せて、取られたら負け</label>
+<div id="net" hidden><label for="nick">あなたの名前（相手に表示されます）</label><input id="nick" maxlength="12" autocomplete="off" placeholder="例：たろう">
+<label for="code">相手の部屋に入る</label><p id="inv0" hidden>招待された部屋の番号を入れました。名前を決めて「入る」を押してください。</p><div class="in"><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4けたの番号"><button id="join">入る</button></div><p id="nerr" role="alert"></p></div>
+<div class="row"><button id="close">閉じる</button><button id="new" class="go">対局開始</button></div>
+<details><summary>駒の動かし方とルール</summary><div id="how"></div><ul>
+<li>自分の駒をタップすると行ける場所に印が出る。印をタップするか、駒を引っぱって動かす。</li>
+<li>取った駒は持ち駒になる。持ち駒をタップし、印の出たマスをタップすると打てる。</li>
+<li>相手の王を、次に必ず取れる形（詰み）にすれば勝ち。動かせる手がなくなっても負け。</li>
+<li>うっかりルール（最初はオン）：王手に気づかず放っておいたり、王を危ないマスに動かしたりもできる。次の手で王を取られたら負け。オフにすると、そういう手は指せない正式なルールになる。</li>
+<li>成る：相手側の3段に入る、そこで動く、そこから出るとき、駒を裏返して強くできる。行き場がなくなるときは必ず成る。</li>
+<li>指せない手：自分の歩がある縦の列に歩を打つ（二歩）、動けない場所に駒を打つ、歩を打って詰ませる（打ち歩詰め）。</li>
+<li>同じ局面が4回出たら引き分け（千日手）。その間ずっと王手をかけていた側は負け。500手で引き分け。相手陣に入った王の点数勝負（入玉宣言）はない。</li>
+<li>オンライン対戦では、お互いのブラウザが直接つながるため、IPアドレスが相手のブラウザに伝わる。</li></ul>
+<div class="row"><button id="copy">棋譜をコピー</button><button id="snd">音あり</button></div></details></dialog>
+<dialog id="wait"><h2 id="wt"></h2><p id="wc"></p><p id="wd"></p><div class="row"><button id="wx">やめる</button><button id="inv" class="go" hidden>招待リンクを送る</button></div></dialog>
+<dialog id="ask"><h2 id="qt"></h2><p id="qd"></p><div class="row"><button id="qn">いいえ</button><button id="qy" class="go">はい</button></div></dialog>
+<dialog id="prom"><h2>成りますか</h2><div id="pick"></div></dialog>
+<div id="win" role="alert" hidden><div id="shout"><span id="back" aria-hidden="true"></span><span id="mid" aria-hidden="true"></span><span id="gold"></span></div><p>タップで次へ</p></div>
+<dialog id="end"><h2 id="et"></h2><p id="ed"></p><div class="row"><button id="ev">盤を見る</button><button id="ea" class="go">もう一度</button></div></dialog>
+<script src="../peerjs.min.js"></script>
+<script src="../net.js?v=3"></script>
+<script src="engine.js?v=1"></script>
+<script>
+{
+const $=i=>document.getElementById(i),SIDE=['先手','後手'],STAR=new Set([20,23,47,50]);
+/* ---- 駒の絵 ---- */
+const SIZE=[0,.84,.87,.88,.92,.92,.96,.96,1];
+function svg(p){const k=p&15,z=SIZE[base(k)],red=k>8,t=k===8&&p>>4?'玉':NAME[k],one=t.length<2;
+ return`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 52) scale(${z})"><path d="M0-46L29-35L39 43H-39L-29-35z" fill="#8a5a1e" transform="translate(1.500 3)"/><path d="M0-46L29-35L39 43H-39L-29-35z" fill="#fbe3a6" stroke="#8a5a1e" stroke-width="1.500"/><g font-family="'Yuji Syuku','Hiragino Mincho ProN','Noto Serif JP',serif" font-weight="700" text-anchor="middle" fill="${red?'#b3200e':'#1e1608'}" stroke="${red?'#b3200e':'#1e1608'}" stroke-width="1.200">${one?`<text y="26" font-size="58">${t}</text>`:`<text y="3" font-size="36">${t[0]}</text><text y="37" font-size="36">${t[1]}</text>`}</g></g></svg>`;}
+/* ---- State ---- */
+const load=(s,k)=>{try{return JSON.parse(s.getItem(k));}catch{return null;}},save=(s,k,v)=>{try{v?s.setItem(k,JSON.stringify(v)):s.removeItem(k);}catch{}};
+const LS=(()=>{try{return localStorage;}catch{return{getItem(){},setItem(){},removeItem(){}};}})(),SS=(()=>{try{return sessionStorage;}catch{return{getItem(){},setItem(){},removeItem(){}};}})();
+const set=Object.assign({mode:'cpu',lvl:'2',side:'0',time:'0',nick:'',snd:true,loose:true},load(LS,'shogi-set'));
+// game: mode, me (own colour), lvl, time (minutes), moves, clk [ms,ms], over {r,w}
+let game,pos,view=0,sel=-1,hintM=0,drag=null,since=0,net=null,note='',endT=0;
+const rnd=n=>Math.random()*n|0;
+const mine=()=>game.mode==='two'?pos.turn:game.me,can=()=>!game.over&&pos.turn===mine()&&(!net||net.ot);
+const nickOf=v=>typeof v==='string'?v.trim().slice(0,12):'';
+const name=c=>game.mode==='two'?SIDE[c]+'番':c===game.me?'あなた':game.mode==='cpu'?`CPU 強さ${game.lvl}`:net?.nick||'相手';
+function begin(o){clearTimeout(endT);hideWin();halt();game=Object.assign({mode:'cpu',me:0,lvl:2,time:0,moves:[],clk:[0,0],over:null,loose:set.loose},o);if(!o.clk)game.clk=[game.time*60000,game.time*60000];
+ pos=new Shogi();for(const m of game.moves)pos.make(m,true);view=game.mode==='two'?0:game.me;sel=-1;hintM=0;note='';since=Date.now();for(const e of els.values())e.remove();els.clear();draw();keep();cpu();}
+function keep(){if(game.mode==='net'){if(net?.ot)save(SS,'shogi-net',{code:net.code,seat:net.seat,tok:net.tok,ot:net.ot,nick:net.nick,game,left:left()});}else save(LS,'shogi-game',{...game,clk:left()});}
+const running=()=>game.time&&!game.over&&game.moves.length>=2;
+const left=()=>{const c=[...game.clk];if(running())c[pos.turn]-=Date.now()-since;return c;};
+function play(m,far){ // m must be legal
+ if(running())game.clk=left();since=Date.now();const cap=pos.b[mTo(m)];pos.make(m,true);game.moves.push(m);sel=-1;hintM=0;note='';
+ const r=pos.result();if(r)game.over=r;draw();sound(r?'end':pos.check()?'check':cap?'cap':'move');
+ if(net&&!far)pub();keep();if(game.over)finish();else cpu();}
+function stop(r,w){if(game.over)return;game.clk=left();game.over={r,w};halt();draw();if(net)pub();keep();finish();}
+function back(){if(game.mode==='net'||!game.moves.length)return;halt();clearTimeout(endT);hideWin();game.clk=left();const was=game.over;game.over=null;let n=game.mode==='cpu'&&pos.turn===game.me&&game.moves.length>1?2:1;
+ if(was?.r==='time')game.clk=game.clk.map(c=>Math.max(c,60000));while(n--){pos.undo();game.moves.pop();}since=Date.now();sel=-1;hintM=0;note='';draw();keep();cpu();}
+/* ---- Computer player ---- */
+let w=null,job=0,busy=null;
+function halt(){job++;if(busy){w?.terminate();w=null;busy=null;}}
+function ask(level,f){halt();const id=job;w??=new Worker('engine.js?v=1');busy=level;w.onmessage=e=>{if(e.data.id!==id||id!==job)return;busy=null;f(e.data.m);};w.onerror=()=>{busy=null;note='コンピューターを動かせませんでした。ページを開き直してください。';info();};w.postMessage({id,moves:game.moves,level});}
+function cpu(){if(game.mode!=='cpu'||game.over||pos.turn===game.me)return;const t=Date.now();ask(+game.lvl,m=>{const id=job;setTimeout(()=>{if(id===job&&m)play(m);},Math.max(0,500-(Date.now()-t)));});info();}
+/* ---- Board ---- */
+const els=new Map(),sqs=[];
+for(let i=0;i<81;i++){const b=document.createElement('button');b.tabIndex=i?-1:0;if(STAR.has(i))b.className='st';$('sq').append(b);sqs.push(b);}
+const at=i=>CELLS[view?80-i:i],idx=s=>{const i=rowOf(s)*9+fileOf(s);return view?80-i:i;};
+const spot=(e,s)=>{const i=idx(s);e.style.transform=`translate(${(i%9)*100}%,${(i/9|0)*100}%)`;e.classList.toggle('opp',e.p>>4!==view);};
+function draw(){
+ // keep each piece's element, so that a move slides
+ const want=new Map();for(const s of CELLS)if(pos.b[s])want.set(s,pos.b[s]);
+ const loose=[];for(const [s,e] of els)if(want.get(s)!==e.p){loose.push([s,e]);els.delete(s);}
+ const last=game.moves.at(-1);
+ for(const [s,p] of want)if(!els.has(s)){let k=-1,best=1e9;loose.forEach(([o,e],i)=>{const d=Math.abs(rowOf(o)-rowOf(s))+Math.abs(fileOf(o)-fileOf(s))-(last!=null&&o===mFrom(last)&&s===mTo(last)?99:0);if(e.p===p&&d<best){best=d;k=i;}});
+  let e;if(k>=0)e=loose.splice(k,1)[0][1];else{e=document.createElement('div');e.className='pc';e.p=p;e.innerHTML=svg(p);spot(e,last!=null&&mPromo(last)&&s===mTo(last)?mFrom(last):s);$('pcs').append(e);e.getBoundingClientRect();}
+  els.set(s,e);}
+ for(const [,e] of loose)setTimeout(()=>e.remove(),e.p>>4===pos.turn?150:0);
+ for(const [s,e] of els){e.classList.toggle('moved',last!=null&&s===mTo(last));if(drag?.e!==e){e.classList.remove('drag');spot(e,s);}}
+ const to=sel>0?pos.options(game.loose).filter(m=>mFrom(m)===sel):[],chk=!pos.gone()&&pos.check()?pos.kings[pos.turn]:-1;
+ sqs.forEach((b,i)=>{const s=at(i),p=pos.b[s],c=b.classList,t=to.some(m=>mTo(m)===s);c.toggle('last',last!=null&&(mFrom(last)===s||mTo(last)===s));c.toggle('sel',s===sel);c.toggle('chk',s===chk);c.toggle('to',t&&!p);c.toggle('cap',t&&!!p);c.toggle('hint',!!hintM&&(mFrom(hintM)===s||mTo(hintM)===s));
+  b.setAttribute('aria-label',sqName(s)+(p?` ${SIDE[p>>4]}の${NAME[p&15]}`:'')+(t?' 動かせる':''));b.innerHTML=(i<9?`<i>${sqName(s)[0]}</i>`:'')+(i%9===8?`<i class="r">${sqName(s)[1]}</i>`:'');});
+ // move list
+ const g=new Shogi(),L=[];game.moves.forEach((m,i)=>{if(!(i&1))L.push(`<span class="n">${(i>>1)+1}.</span>`);L.push(`<span${i===game.moves.length-1?' class="cur"':''}>${kif(g,m)}</span>`);g.make(m,true);});$('list').innerHTML=L.join('');$('list').scrollTo($('list').scrollWidth,$('list').scrollHeight);
+ info();}
+const WHY={king:'王が取られました',mate:'詰み',rep:'千日手で引き分け',perp:'王手をかけ続けた千日手は負け',long:'500手で引き分け',agree:'合意で引き分け',give:'投了',time:'時間切れ'};
+function info(){
+ for(const [id,c] of [['foe',1-view],['me',view]]){const e=$(id),mineH=can()&&pos.turn===c,h=pos.hand[c];
+  e.className='pl'+(!game.over&&pos.turn===c?' on':'')+(game.time?' tm':'');e.querySelector('b').textContent=(c?'☖':'☗')+name(c);
+  const H=e.querySelector('.hd');H.innerHTML=[7,6,5,4,3,2,1].filter(k=>h[k]).map(k=>`<button data-k="${k}" ${mineH?'':'disabled'} aria-pressed="${mineH&&sel===k}" aria-label="持ち駒の${NAME[k]} ${h[k]}枚" class="${id==='foe'?'opp':''}${mineH&&sel===k?' sel':''}${hintM&&pos.turn===c&&mFrom(hintM)===k?' hint':''}">${svg(k)}${h[k]>1?`<em>${h[k]}</em>`:''}</button>`).join('')||'<span>持ち駒なし</span>';
+  for(const b of H.querySelectorAll('button'))b.onclick=()=>{const k=+b.dataset.k;if(!can()||pos.turn!==c)return;sel=sel===k?-1:k;hintM=0;draw();$(id).querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true});};}
+ let m=note;if(!m){if(game.over)m=WHY[game.over.r]+(game.over.w>=0?`。${name(game.over.w)}の勝ち`:'');
+  else{const ck=pos.check()?'王手！ ':'';m=ck+(busy==='hint'?'ヒントを考えています':game.mode==='two'?`${SIDE[pos.turn]}の番です`:pos.turn===game.me?'あなたの番です':game.mode==='cpu'?'コンピューターが考えています':`${name(pos.turn)}の番です`);}}
+ if(net?.gone)m=`${net.nick||'相手'}の接続が切れました。戻るのを待っています`;else if(net&&net.od===game.moves.length&&!game.over&&net.md!==game.moves.length)m=`${net.nick||'相手'}が引き分けを申し込んでいます`;else if(net&&net.md===game.moves.length&&!game.over)m='引き分けを申し込みました';
+ $('msg').textContent=m;const on=game.mode==='net';$('undo').textContent=on?(net?.od===game.moves.length&&!game.over?'引き分けに応じる':'引き分けを提案'):'待った';$('undo').disabled=on?!!game.over||game.moves.length<2||net?.md===game.moves.length:!game.moves.length||(game.mode==='cpu'&&game.me===1&&game.moves.length<2);
+ $('hint').disabled=on||!can()||!!busy;$('give').textContent=game.over?'もう一度':'投了';$('give').disabled=!game.over&&!game.moves.length;clocks();}
+function clocks(){const c=left();for(const [id,k] of [['foe',1-view],['me',view]]){const t=Math.max(0,c[k]),e=$(id).querySelector('.clk'),s=Math.ceil(t/1000);e.textContent=game.time?(t<10000?(t/1000).toFixed(1):`${s/60|0}:${String(s%60).padStart(2,'0')}`):'';e.classList.toggle('low',!!game.time&&t<30000);}
+ if(running()&&c[pos.turn]<=0&&(game.mode!=='net'||pos.turn===game.me||c[pos.turn]<-4000)){const x=pos.turn;game.clk[x]=0;since=Date.now();stop('time',1-x);}}
+setInterval(()=>{if(game?.time&&!game.over)clocks();},100);
+/* ---- Moving ---- */
+const sqAt=e=>{const r=$('board').getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*9),y=Math.floor((e.clientY-r.top)/r.height*9);return x<0||y<0||x>8||y>8?-1:at(y*9+x);};
+function go(f,t){const l=pos.options(game.loose).filter(m=>mFrom(m)===f&&mTo(m)===t);if(!l.length)return false;
+ if(l.length>1){const n=game.moves.length;$('pick').innerHTML=l.map(m=>`<button aria-label="${mPromo(m)?'成る':'成らない'}">${svg((pos.b[f]&15)+(mPromo(m)?8:0))}${mPromo(m)?'成る':'成らない'}</button>`).join('');[...$('pick').children].forEach((b,i)=>b.onclick=()=>{$('prom').close();if(game.moves.length===n&&can())play(l[i]);});$('prom').showModal();}
+ else play(l[0]);return true;}
+function press(s){if(!can())return false;const own=pos.b[s]&&pos.b[s]>>4===pos.turn;if(sel>0&&sel!==s&&!own&&go(sel,s))return false;const was=sel;sel=own?s:-1;if(was!==sel)draw();return own?was===s?'again':'new':false;}
+const bd=$('board');
+bd.onpointerdown=e=>{if(e.button||drag)return;const s=sqAt(e);if(s<0)return;const r=press(s);if(!r)return;drag={e:els.get(s),s,r,id:e.pointerId,x:e.clientX,y:e.clientY,on:false};bd.setPointerCapture(e.pointerId);};
+bd.onpointermove=e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.on=true;drag.e.classList.add('drag');}
+ const r=bd.getBoundingClientRect(),c=r.width/9;drag.e.style.transform=`translate(${e.clientX-r.left-c/2}px,${e.clientY-r.top-c*(e.pointerType==='touch'?.85:.5)}px)`;};
+bd.onpointerup=bd.onpointercancel=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;d.e.classList.remove('drag');
+ if(d.on){const t=e.type==='pointerup'?sqAt(e):-1;if(!can()||t<0||t===d.s||!go(d.s,t))draw();}else if(d.r==='again'){sel=-1;draw();}};
+$('sq').onclick=e=>{if(e.detail)return;const i=sqs.indexOf(e.target.closest('button'));if(i>=0&&press(at(i))==='again'){sel=-1;draw();}}; // keyboard
+$('sq').onkeydown=e=>{const i=sqs.indexOf(e.target),d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-9,ArrowDown:9}[e.key];if(!d)return;e.preventDefault();const j=i+d;if(j<0||j>80||Math.abs(d)===1&&(j/9|0)!==(i/9|0))return;sqs[i].tabIndex=-1;sqs[j].tabIndex=0;sqs[j].focus();};
+/* ---- Sound: wood on wood ---- */
+let ac=null;const wake=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});}catch{}};for(const e of ['pointerup','click','keydown'])addEventListener(e,wake);
+function knock(t,f,v){const n=ac.sampleRate*.09|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++){const x=i/ac.sampleRate;d[i]=v*(Math.sin(6.283*f*x)*Math.exp(-x/.014)+.6*Math.sin(6.283*f*2.3*x)*Math.exp(-x/.007)+.5*(Math.random()*2-1)*Math.exp(-x/.0018));}const s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(t);}
+function bell(t,f,v){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+.9);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.92);}
+function sound(k){if(!set.snd||ac?.state!=='running')return;const t=ac.currentTime+.01;knock(t+(k==='cap'?.07:0),430,.5);if(k==='cap')knock(t,620,.35);if(k==='check')bell(t+.05,880,.1);if(k==='end')[523,659,784].forEach((f,i)=>bell(t+.1+i*.14,f,.1));}
+/* ---- End of a game ---- */
+function hideWin(){$('win').hidden=true;}
+function finish(){const {r,w}=game.over,won=w>=0&&(game.mode==='two'||w===game.me);$('et').textContent=w<0?'引き分け':`${name(w)}の勝ち`;$('ed').textContent=WHY[r]+`（${game.moves.length}手）`;$('ea').disabled=false;$('ea').textContent='もう一度';
+ clearTimeout(endT);if($('prom').open)$('prom').close();if($('ask').open)$('ask').close();
+ if(won)endT=setTimeout(()=>{const t=game.mode==='two'?`${SIDE[w]}が\n勝つ`:'あなたが\n勝つ';for(const i of ['back','mid','gold'])$(i).textContent=t;$('win').hidden=false;endT=setTimeout(showEnd,5500);},700);else endT=setTimeout(showEnd,1100);}
+function showEnd(){clearTimeout(endT);hideWin();if(game.over&&!$('end').open&&!$('dlg').open)$('end').showModal();}
+$('win').onclick=showEnd;addEventListener('keydown',e=>{if(!$('win').hidden&&['Enter',' ','Escape'].includes(e.key)){e.preventDefault();showEnd();}});
+function again(){if(net){net.again=game.id;$('ea').disabled=true;$('ea').textContent='相手を待っています';if(!$('end').open)$('end').showModal();net.r.presence({again:game.id});rematch();}
+ else{if($('end').open)$('end').close();begin({mode:game.mode,lvl:game.lvl,time:game.time,loose:game.loose,me:game.mode==='cpu'&&set.side==='r'?rnd(2):game.me});}}
+$('ea').onclick=again;$('ev').onclick=()=>$('end').close();
+/* ---- Buttons and menu ---- */
+function sure(t,d,f){$('qt').textContent=t;$('qd').textContent=d;$('qy').onclick=()=>{$('ask').close();f();};$('ask').showModal();}
+$('qn').onclick=()=>$('ask').close();
+$('undo').onclick=()=>{if(!net)return back();net.md=game.moves.length;net.r.presence({draw:net.md});agreed();info();};
+$('hint').onclick=()=>{if(!can()||busy)return;const n=game.moves.length;ask(4,m=>{if(game.moves.length===n&&m){hintM=m;sel=-1;const f=mFrom(m);note=`おすすめ：${f<8?`持ち駒の${NAME[f]}を${sqName(mTo(m))}に打つ`:`${sqName(f)}の${NAME[pos.b[f]&15]}を${sqName(mTo(m))}へ${mPromo(m)?'動かして成る':''}`}`;draw();}});busy='hint';info();};
+$('flip').onclick=()=>{view=1-view;sel=-1;draw();};
+$('give').onclick=()=>{if(game.over)return again();const n=mine();sure('投了しますか',game.mode==='two'?`${SIDE[n]}の負けになります。`:'あなたの負けになります。',()=>stop('give',1-n));};
+const opts=()=>{const m=$('mode').value;$('olvl').hidden=m!=='cpu';$('oside').hidden=m==='two';$('net').hidden=m!=='net';$('new').textContent=m==='net'?'部屋を作る':'対局開始';};
+$('mode').onchange=opts;
+const openMenu=()=>{for(const k of ['mode','lvl','side','time','nick'])$(k).value=set[k];$('loose').checked=set.loose;$('nerr').textContent='';$('inv0').hidden=true;$('snd').textContent=set.snd?'音あり':'音なし';opts();if(!$('dlg').open)$('dlg').showModal();};
+$('menu').onclick=openMenu;$('close').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{if(game?.over&&net&&net.again===game.id)$('end').showModal();};
+const grab=()=>{for(const k of ['mode','lvl','side','time'])set[k]=$(k).value;set.loose=$('loose').checked;set.nick=nickOf($('nick').value);save(LS,'shogi-set',set);};
+$('new').onclick=()=>{grab();if(net)leave(true);if(set.mode==='net')return host();$('dlg').close();begin({mode:set.mode,lvl:+set.lvl,time:+set.time,me:set.mode==='two'?0:set.side==='r'?rnd(2):+set.side});};
+$('snd').onclick=()=>{set.snd=!set.snd;$('snd').textContent=set.snd?'音あり':'音なし';save(LS,'shogi-set',set);};
+$('copy').onclick=async()=>{const g=new Shogi();let t='手合割：平手\n手数----指手---------消費時間--\n';game.moves.forEach((m,i)=>{t+=`${String(i+1).padStart(4)} ${kif(g,m,true)}\n`;g.make(m,true);});if(game.over)t+=`${String(game.moves.length+1).padStart(4)} ${({mate:'詰み',king:'詰み',give:'投了',time:'切れ負け',rep:'千日手',perp:'反則負け'})[game.over.r]||'持将棋'}\n`;try{await navigator.clipboard.writeText(t);$('copy').textContent='コピーしました';}catch{$('copy').textContent='コピーできませんでした';}setTimeout(()=>$('copy').textContent='棋譜をコピー',2000);};
+$('how').innerHTML=[[8,'王：全方向に1マス。取られたら負け'],[7,'飛車：縦・横に何マスでも'],[6,'角：斜めに何マスでも'],[5,'金：斜め後ろ以外に1マス'],[4,'銀：前と斜めに1マス'],[3,'桂馬：2マス前の左右どちらか。駒を飛び越せる'],[2,'香車：前に何マスでも'],[1,'歩：前に1マス'],[9,'と金（歩が成る）：金と同じ。成香、成桂、成銀も同じ'],[15,'龍（飛車が成る）：飛車の動きと、斜めに1マス'],[14,'馬（角が成る）：角の動きと、縦横に1マス']].map(([p,t])=>svg(p)+`<span>${t}</span>`).join('');
+/* ---- Online play ----
+   Each page shows its own copy of the game (all moves, clocks, result) as its presence.
+   The other page replays the moves it does not have yet, checking that each is legal and
+   was the opponent's to make, so both boards always agree. */
+function pub(){net.r.presence({g:{id:game.id,hc:net.seat?1-game.me:game.me,time:game.time,loose:game.loose,moves:game.moves,clk:left(),over:game.over}});}
+const fine=v=>Array.isArray(v)&&v.length===2&&v.every(x=>typeof x==='number'&&isFinite(x)&&Math.abs(x)<1e8);
+function take(q){const d=q.g;if(!d||typeof d.id!=='string'||d.id.length>20||!Array.isArray(d.moves)||d.moves.length>1200)return;
+ if(d.id!==game.id){if(net.seat===0||![0,1].includes(d.hc)||![0,3,5,10,15,30].includes(d.time))return; // only the host starts games
+  net.again=null;if($('end').open)$('end').close();if($('wait').open)$('wait').close();begin({id:d.id,mode:'net',me:1-d.hc,time:d.time,loose:!!d.loose});pub();}
+ const n=game.moves.length;if(game.moves.some((m,i)=>i<d.moves.length&&m!==d.moves[i]))return;
+ for(let i=n;i<d.moves.length;i++){if(game.over||pos.turn===game.me&&!net.behind)break;const m=d.moves[i];if(!pos.options(game.loose).includes(m))break;play(m,true);}
+ if(game.moves.length>n){if(fine(d.clk)){game.clk=[...d.clk];since=Date.now();}pub();keep();info();}
+ if(d.over&&!game.over&&d.moves.length===game.moves.length&&['give','time'].includes(d.over.r)){const w=d.over.w;if(w===game.me||d.over.r==='time'){game.clk=left();game.over={r:d.over.r,w:w===game.me?w:w===-1?-1:1-game.me};draw();pub();keep();finish();}}}
+function agreed(){if(net&&!game.over&&net.md===game.moves.length&&net.od===game.moves.length)stop('agree',-1);}
+function rematch(){if(net&&net.seat===0&&game.over&&net.again===game.id&&net.oa===game.id){const o={id:token(),mode:'net',me:1-game.me,time:game.time,loose:game.loose};net.again=null;if($('end').open)$('end').close();begin(o);pub();}}
+function onPeers(ps){const N=net;ps=ps.filter(p=>!p.sameTab&&typeof p.presence?.tok==='string');let o;
+ if(N.seat===0){if(!N.ot){const c=ps.find(p=>p.presence.role==='g'&&!p.presence.bye);if(!c)return;N.ot=c.presence.tok;N.nick=nickOf(c.presence.nick);N.r.presence({seat:N.ot});$('wait').close();begin({id:token(),mode:'net',me:N.me,time:N.time,loose:N.loose});pub();}
+  o=ps.find(p=>p.presence.tok===N.ot);
+ }else{const h=ps.find(p=>p.presence.role==='h'&&(!N.ot||p.presence.tok===N.ot));if(h){N.found=true;const q=h.presence.seat;if(q===N.tok){N.ot=h.presence.tok;o=h;}else if(q){leave(true);return fail('その部屋はもう2人そろっています');}}}
+ if(!o){if(N.ot&&!N.gt)N.gt=setTimeout(()=>{N.gone=true;if(net===N)info();},3000);return;}
+ clearTimeout(N.gt);N.gt=null;N.gone=false;const P=o.presence;N.nick=nickOf(P.nick);
+ if(P.bye){const q=N.nick||'相手',fin=game.over;leave(true);if($('end').open&&fin)$('ea').disabled=true;else begin({mode:'cpu',lvl:+set.lvl});note=`${q}が退出しました`;info();return;}
+ take(P);if(net!==N)return;N.behind=false;N.od=P.draw;agreed();N.oa=P.again;rematch();info();}
+async function enter(room,o){const r=await room.join('shogi-'+o.code,{host:o.seat===0,resume:!!o.ot});if(!r)return false;const N=net={r,ot:null,nick:'',...o};
+ r.presence({role:N.seat?'g':'h',tok:N.tok,nick:set.nick,seat:N.ot});r.onPeers(c=>{if(net===N)onPeers(c.peers);});return N;}
+function leave(quiet){const N=net;if(!N)return;net=null;save(SS,'shogi-net',null);clearTimeout(N.gt);N.r.presence({bye:1});setTimeout(()=>N.r.leave(),700);if($('wait').open)$('wait').close();if(!quiet)begin({mode:'cpu',lvl:+set.lvl});}
+const token=()=>Array.from(crypto.getRandomValues(new Uint32Array(2)),v=>v.toString(36)).join('');
+const fail=m=>{if($('wait').open)$('wait').close();if(game.mode==='net'&&!net)begin({mode:'cpu',lvl:+set.lvl});openMenu();$('mode').value='net';opts();$('nerr').textContent=m;};
+function waiting(t,c,d){if($('dlg').open)$('dlg').close();$('wt').textContent=t;$('wc').textContent=c;$('wd').textContent=d;$('inv').hidden=!d;$('inv').textContent='招待リンクを送る';if(!$('wait').open)$('wait').showModal();}
+const ROOM=window.Peer&&window.PoolRoom,NO='オンライン対戦につながりません。通信環境を確かめて、もう一度お試しください。';let trip=0;
+async function host(){const t=++trip;waiting('部屋を作っています','','');try{if(!ROOM)return fail(NO);let N;for(let i=0;i<5&&!N;i++){N=await enter(ROOM,{code:String(1000+rnd(9000)),seat:0,tok:token(),me:set.side==='r'?rnd(2):+set.side,time:+set.time,loose:set.loose});if(t!==trip){if(N&&net===N)leave(true);return;}}
+  if(!N)return fail(NO);if(!N.ot)waiting('相手を待っています',N.code,'番号か招待リンクを相手に送ってください。送ったらこの画面に戻り、開いたままにしてください。');}catch{if(t===trip)fail(NO);}}
+async function join(code){if(!/^\d{4}$/.test(code)){$('nerr').textContent='4けたの番号を入れてください';return;}
+ set.nick=nickOf($('nick').value);save(LS,'shogi-set',set);if(net)leave(true);const t=++trip;waiting('部屋に入っています',code,'');
+ try{if(!ROOM)return fail(NO);const N=await enter(ROOM,{code,seat:1,tok:token()});if(t!==trip){if(net===N)leave(true);return;}
+  const lost=()=>net===N&&!N.ot&&!N.found;setTimeout(()=>{if(lost()&&N.r.state==='missing'){leave(true);fail('その番号の部屋が見つかりません。相手が部屋の画面を開いているか確かめてください。');}},6000);
+  setTimeout(()=>{if(lost()){leave(true);fail('相手とつながりませんでした。Wi-Fiとモバイル通信を切り替えてお試しください。');}},25000);}catch{if(t===trip)fail(NO);}}
+$('join').onclick=()=>join($('code').value.trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)));
+$('code').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('join').click();}};
+$('wx').onclick=()=>{trip++;if(net)leave(true);$('wait').close();if(game.mode==='net')begin({mode:'cpu',lvl:+set.lvl});};$('wait').oncancel=e=>{e.preventDefault();$('wx').click();};
+$('inv').onclick=async()=>{const url=location.href.split('#')[0]+'#'+$('wc').textContent;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)return await navigator.share({title:'将棋対戦',text:'将棋で対戦しよう',url});}catch(e){if(e.name==='AbortError')return;}
+ try{await navigator.clipboard.writeText(url);$('inv').textContent='コピーしました';}catch{$('wd').textContent=url;}};
+function invited(){const c=location.hash.slice(1);if(!/^\d{4}$/.test(c))return;history.replaceState(null,'',location.pathname+location.search);if(net||load(SS,'shogi-net'))return;openMenu();$('mode').value='net';opts();$('code').value=c;$('inv0').hidden=false;$('join').className='go';}
+addEventListener('hashchange',invited);
+async function resume(v){const t=++trip;waiting('対局に戻っています','','');try{if(!ROOM)return fail(NO);const N=await enter(ROOM,{code:v.code,seat:v.seat,tok:v.tok,ot:v.ot,nick:v.nick,behind:true});if(t!==trip){if(net===N)leave(true);return;}if(!N)return fail('対局に戻れませんでした');$('wait').close();pub();info();}catch{if(t===trip){save(SS,'shogi-net',null);fail('対局に戻れませんでした');}}}
+/* ---- Start ---- */
+const good=g=>{try{if(!g||!Array.isArray(g.moves))return false;const p=new Shogi();for(const m of g.moves){if(!p.options(g.loose??true).includes(m))return false;p.make(m,true);}return true;}catch{return false;}};
+const s0=load(SS,'shogi-net'),g0=load(LS,'shogi-game');
+if(s0&&good(s0.game)){begin({...s0.game,clk:s0.left});resume(s0);}else if(good(g0)&&!g0.over&&g0.mode!=='net')begin(g0);else begin({mode:set.mode==='two'?'two':'cpu',lvl:+set.lvl,time:+set.time,me:set.mode==='two'||set.side==='r'?0:+set.side});
+invited();addEventListener('pagehide',keep);
+}
+</script></body></html>
