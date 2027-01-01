@@ -26,6 +26,7 @@ header button{margin-top:8px}
 .face{width:clamp(58px,10.5vh,92px);height:clamp(58px,10.5vh,92px);display:block}.seat.out .face{filter:grayscale(1) brightness(.85)}.seat.out b,.seat.out .backs{color:#ff8a78}
 .seat b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
 .backs{display:flex;height:22px;align-items:center;font-size:13px;font-weight:700}.backs i{width:14px;height:20px;border-radius:3px;background:#b3263a;box-shadow:inset 0 0 0 2px #fff;margin-left:-5px}.backs i:first-child{margin-left:0}
+.peek,.truth{display:flex;justify-content:center;align-items:center;gap:2px;max-width:100%}.backs.peek{height:22px}.backs.peek i,.truth i{flex:0 1 17px;width:17px;height:22px;margin:0;border-radius:3px;background:#fffdf7;box-shadow:inset 0 0 0 1px #8b7766;color:#5a4a52;font:700 14px/22px Georgia,serif;text-align:center}.peek i.ok,.truth i.ok{background:var(--glow);color:#7d1813;box-shadow:inset 0 0 0 1px #8a5a10}.truth{font-size:14px;gap:3px;padding-top:2px}.truth i:first-child{margin-left:4px}
 .puffs{display:flex;gap:2px}.puffs svg{width:15px;height:15px}.puffs .no{opacity:.22;filter:grayscale(1)}
 #table{position:relative;z-index:1;min-height:150px;margin:8px 0;border-radius:26px;background:repeating-linear-gradient(90deg,#0000 0 68px,#0000001c 68px 70px),linear-gradient(var(--wood),var(--wood2));box-shadow:inset 0 0 0 5px #6b3c22;display:grid;grid-template-rows:1fr auto;place-items:center;padding:12px 12px 12px 76px}
 #rank{position:absolute;left:16px;top:0;width:48px;background:var(--paper);color:var(--ink);text-align:center;padding:10px 0 12px;border-radius:0 0 4px 4px;font-size:16px;line-height:1.2}
@@ -120,13 +121,14 @@ summary{cursor:pointer;font-weight:700;padding:12px 0}details ul{margin:0;paddin
 <li>最後まで生き残った人の勝ち。</li>
 <li>メニューで自分のキャラを選べる。オンラインで重なったら、先に部屋に入った人が優先で、あとの人は別のキャラになる。</li>
 <li>右下の顔のボタンでエモートを出せる。死んでからも煽れる。</li>
+<li>死んだ人には、生きている人の手札と、伏せて出したカードの中身が見える。黄色がお題に合う本物。生きている人には教えないこと。</li>
 <li>テレビで遊ぶとき：オンラインで部屋を作り、テレビにつないだ端末で「テレビに映す」を選んで、同じ番号を入れる。</li>
 <li>オンラインでは、遊ぶ人同士のブラウザが直接つながるため、IPアドレスが部屋を作った人との間で伝わる。</li></ul></details>
 <div class="row"><button id="snd">音あり</button></div></dialog>
 <dialog id="wait"><h2 id="wt"></h2><p id="code2"></p><ul id="who"></ul><p id="wd"></p><div id="fillbox" hidden><label for="fill">コンピューターを足す</label><select id="fill"><option value="0">足さない</option><option value="3">3人になるまで</option><option value="4" selected>4人になるまで</option><option value="5">5人になるまで</option></select></div>
 <div class="row"><button id="wx">やめる</button><button id="inv" hidden>招待リンクを送る</button></div><div class="row" id="srow" hidden><button id="start" class="go">この人数で始める</button></div></dialog>
 <dialog id="end"><div id="ef"></div><h2 id="et"></h2><p id="ed"></p><div class="row"><button id="em">メニュー</button><button id="ea" class="go">もう一度</button></div></dialog>
-<script src="../peerjs.min.js"></script><script src="../net.js?v=3"></script><script src="engine.js?v=4"></script>
+<script src="../peerjs.min.js"></script><script src="../net.js?v=3"></script><script src="engine.js?v=5"></script>
 <script>
 {
 const $=i=>document.getElementById(i),load=(s,k)=>{try{return JSON.parse(s.getItem(k));}catch{return null;}},save=(s,k,v)=>{try{v?s.setItem(k,JSON.stringify(v)):s.removeItem(k);}catch{}};
@@ -221,14 +223,17 @@ const isBot=i=>who[i]===1||who[i]?.off; // who[i]：null 自分、1 コンピュ
 function changed(){ // G が変わるたびに呼ぶ
  V=G.view(0);if(net){net.r.presence({n:G.seq});keep();}else save(LS,'uso-game2',G.phase==='over'?null:{G,who,lvl});
  draw();plan();}
-function plan(){clearTimeout(timer);if(!G)return;const ph=G.phase,watch=!net&&G.p[0].out?.5:1,go=(f,ms)=>timer=setTimeout(f,ms*watch);
+function plan(){clearTimeout(timer);if(!G)return;const ph=G.phase,watch=!net&&G.p[0].out?.75:1,go=(f,ms)=>timer=setTimeout(f,ms*watch);
  if(ph==='reveal'||ph==='result')return go(()=>{G.advance();changed();},(ph==='reveal'?5900:6400)/watch);
  const w=ph==='play'?G.turn:ph==='eat'?G.loser:-1;if(w>=0&&isBot(w))go(()=>{if(G.act(w,usoBot(G.view(w),lvl)))changed();},1500+Math.random()*1300+(ph==='play'&&!G.plays.length?fresh0(G.p)?2900:1300:0));}
 const fresh0=p=>p.every(q=>!q.eaten.length); // まだ誰も飲んでいない＝対戦の始まり
 function doAct(a){if(a.t==='play')handAt=a.ix.map(i=>$('cards').children[i].getBoundingClientRect());if(G){if(G.act(0,a)){sel.clear();changed();}}else if(net&&V){net.r.presence({act:{q:V.seq,...a}});net.sent=V.seq;sel.clear();draw();}}
 /* ---- 画面 ---- */
-function seat(i){const q={...V.p[i]},on=V.phase==='play'?V.turn===i:['eat','result'].includes(V.phase)&&V.loser===i;if(hush&&V.ate&&V.loser===i)q.out=false;
- return [`seat${on?' on':''}${q.out?' out':''}`,`${face(ch(i),q.out?'out':'')}${i===V.me?'':`<b>${esc(q.name)}</b><span class="backs" aria-label="手持ち${q.n}枚">${q.out?'死亡':q.n?'<i></i>'.repeat(q.n):'カードなし'}</span>`}<span class="puffs" role="img" aria-label="残りの杯${6-q.eaten.length}杯">${Array.from({length:6},(_,k)=>cup(k<6-q.eaten.length?'':'no')).join('')}</span>`];}
+function seat(i){const q={...V.p[i]},on=V.phase==='play'?V.turn===i:['eat','result'].includes(V.phase)&&V.loser===i;if(hush&&V.ate&&V.loser===i)q.out=false;const hands=peek()?.hands[i],open=!q.out&&hands?.length?hands:null;
+ return [`seat${on?' on':''}${q.out?' out':''}`,`${face(ch(i),q.out?'out':'')}${i===V.me?'':`<b>${esc(q.name)}</b><span class="backs${open?' peek':''}" role="img" aria-label="手持ち${open?open.map(label).join('、'):q.n+'枚'}">${q.out?'死亡':open?open.map(mini).join(''):q.n?'<i></i>'.repeat(q.n):'カードなし'}</span>`}<span class="puffs" role="img" aria-label="残りの杯${6-q.eaten.length}杯">${Array.from({length:6},(_,k)=>cup(k<6-q.eaten.length?'':'no')).join('')}</span>`];}
+/* 死んだ人だけに届く全員の手持ち。飲んでいる最中に出すと死んだことが先にわかるので、飲み終わるまで出さない */
+const peek=()=>!hush&&V.me>=0&&V.p[V.me].out&&V.open||null,isReal=c=>c[0]===V.rank||c[0]==='W';
+const mini=c=>`<i class="${isReal(c)?'ok':''}">${c[0]==='W'?'★':c[0]}</i>`;
 const card=(c,x='')=>`<span class="card ${x}" role="img" aria-label="${label(c)}">${CARD[c]}</span>`;
 /* ---- 動き。結果が先にわからないよう、めくり終わる（飲み終わる）までは hush で隠す ---- */
 let hush=false,hushT=0,handAt=null;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -316,8 +321,8 @@ function draw(){
  $('rank').innerHTML=`お題<span>${V.rank}</span>`;
  let mid='',say='',msg='';
  if(ph==='play'){const cards=V.plays.reduce((s,x)=>s+x.n,0);
-  mid=cards?`<div class="pile">${Array.from({length:Math.min(cards,8)},(_,k)=>{const i=cards-Math.min(cards,8)+k;return`<span class="card back" style="rotate:${(i*47)%44-22}deg;translate:${(i*29)%22-11}px ${(i*17)%10-5}px"></span>`;}).join('')}</div>`:'';
-  say=last?`${esc(name(last.by))}「${V.rank}を${last.n}枚」`:'まだカードは出ていません';
+  mid=cards?`<div class="pile">${Array.from({length:Math.min(cards,8)},(_,k)=>{const i=cards-Math.min(cards,8)+k,c=peek()?.plays[i];return`<span class="card${c?'':' back'}" style="rotate:${(i*47)%44-22}deg;translate:${(i*29)%22-11}px ${(i*17)%10-5}px">${c?CARD[c]:''}</span>`;}).join('')}</div>`:'';
+  say=last?`${esc(name(last.by))}「${V.rank}を${last.n}枚」`+(peek()?`<span class="truth">中身 ${peek().plays.slice(-last.n).map(mini).join('')}</span>`:''):'まだカードは出ていません';
   msg=V.turn===me?(net?.sent===V.seq?'送っています…':V.must?'カードを持つのはあなただけ。「うそだ！」と言うしかありません':last?'カードを出すか、「うそだ！」と言うか':`${V.rank}のつもりで1〜3枚出してください`):`${name(V.turn)}が考えています`;
  }else if(ph==='reveal'&&hush){const s=V.shown;mid=s.cards.map((c,i)=>`<span class="card turn" style="--d:${1.5+i*.5}s"><span class="in"><span class="back" style="border-radius:7px"></span>${CARD[c]}</span></span>`).join('');say=`${esc(name(s.of))}のカードは……`;msg=`${name(s.by)}「うそだ！」`;
  }else if(ph==='reveal'){const s=V.shown;mid=s.cards.map(c=>card(c,c[0]===V.rank||c[0]==='W'?'':'bad')).join('');
@@ -326,7 +331,7 @@ function draw(){
   const k=6-V.p[V.loser].eaten.length;say=`${k}杯のうち1杯が毒`;msg=V.loser===me?'どれか1杯飲んでください':`${name(V.loser)}が杯を選んでいます`;
  }else if(V.ate&&hush){mid=`<div class="sip">${face(ch(V.loser))}<span class="tip">${cup()}</span></div>`;msg=V.loser===me?'飲んでいます……':`${name(V.loser)}が飲んでいます……`;
  }else if(V.ate){mid=`<div class="ate${V.ate.hot?' dead':' hop'}">${V.ate.hot?SKULL:face(ch(V.loser),'taunt')}<span class="hand">${V.ate.hot?'死亡':'ただの酒だよーん'}</span></div>`;say=`${esc(name(V.loser))}は${V.ate.hot?'毒で死んだ':'生き延びた'}`;msg=ph==='over'?`${name(V.winner)}の勝ち`:V.ate.hot?'':'次の回へ進みます';}
- if(me>=0&&V.p[me].out&&ph!=='over'&&ph!=='result')msg+='（あなたは死亡。続きを見ています）';
+ if(me>=0&&V.p[me].out&&ph!=='over'&&ph!=='result')msg+='（死者のあなたには全員の手札が見えます）';
  if(me<0&&!net?.tv)msg='対戦を見ています。次の対戦から入れます';
  if(net?.lost)msg='部屋の主とつながるのを待っています';
  put($('mid'),mid);$('say').innerHTML=say;$('msg').textContent=msg;
@@ -384,7 +389,8 @@ function hostPeers(ps){const N=net;let upd=false;
   const a=P.act,i=who.findIndex(w=>w&&w.tok===P.tok),o=P.emo;if(o&&typeof o.id==='number'&&m.emo!==o.id){m.emo=o.id;if(G&&i>0&&typeof o.k==='string'&&Object.hasOwn(EMO,o.k)&&Date.now()-(m.emoAt||0)>700){m.emoAt=Date.now();emote(i,o.k);}}
   if(G&&a&&i>0&&a.q===G.seq&&!who[i].off&&G.act(i,a))changed();}
  if(upd){if(!G&&$('wait').open)lobby();N.r.presence({n:Math.random()});keep();}}
-const okView=v=>v&&typeof v==='object'&&Array.isArray(v.p)&&v.p.length>=2&&v.p.length<=5&&v.p.every(q=>Array.isArray(q.eaten)&&typeof q.n==='number'&&q.n>=0&&q.n<=5)&&Array.isArray(v.plays)&&v.plays.every(x=>v.p[x.by]&&typeof x.n==='number')&&Array.isArray(v.hand)&&[...v.hand,...(v.shown?.cards??[])].every(c=>typeof c==='string'&&!!CARD[c])&&USO_RANKS.includes(v.rank)&&Number.isInteger(v.me)&&!!v.p[v.turn];
+const okOpen=o=>o===undefined||Array.isArray(o?.hands)&&o.hands.every(h=>Array.isArray(h)&&h.length<=5&&h.every(c=>!!CARD[c]))&&Array.isArray(o.plays)&&o.plays.every(c=>!!CARD[c]);
+const okView=v=>v&&typeof v==='object'&&Array.isArray(v.p)&&v.p.length>=2&&v.p.length<=5&&v.p.every(q=>Array.isArray(q.eaten)&&typeof q.n==='number'&&q.n>=0&&q.n<=5)&&Array.isArray(v.plays)&&v.plays.every(x=>v.p[x.by]&&typeof x.n==='number')&&Array.isArray(v.hand)&&[...v.hand,...(v.shown?.cards??[])].every(c=>typeof c==='string'&&!!CARD[c])&&USO_RANKS.includes(v.rank)&&okOpen(v.open)&&Number.isInteger(v.me)&&!!v.p[v.turn];
 function guestPeers(ps){const N=net,h=ps.find(p=>p.presence.role==='h'&&(!N.ot||p.presence.tok===N.ot));
  if(!h){if(N.ot&&!N.gt)N.gt=setTimeout(()=>{N.lost=true;if(net===N)draw();},3000);return;}
  clearTimeout(N.gt);N.gt=null;N.lost=false;const P=h.presence;if(!N.ot){N.ot=P.tok;keep();}

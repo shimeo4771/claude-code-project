@@ -67,11 +67,13 @@ class Uso {
     } else return;
     this.seq++;
   }
-  /* その席の人が知ってよいことだけ。ほかの人の手持ちのカードと、毒の場所は入れない */
+  /* その席の人が知ってよいことだけ。ほかの人の手持ちのカードと、毒の場所は入れない。
+     ただし死んだ人には、全員の手持ちと、出たカードの中身（open）も見せる */
   view(seat) {
     return {
       seq: this.seq, me: seat, rank: this.rank, turn: this.turn, phase: this.phase, loser: this.loser, winner: this.winner,
       shown: this.shown, ate: this.ate, must: this.mustCall(), hand: [...(this.p[seat]?.hand ?? [])], dealt: [...(this.p[seat]?.dealt ?? [])],
+      ...(this.p[seat]?.out && { open: { hands: this.p.map(q => q.out ? [] : [...q.hand]), plays: this.plays.flatMap(x => x.cards) } }),
       plays: this.plays.map(x => ({ by: x.by, n: x.cards.length })),
       p: this.p.map(q => ({ name: q.name, c: q.c, n: q.hand.length, out: q.out, eaten: [...q.eaten] })),
     };
