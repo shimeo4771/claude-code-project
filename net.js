@@ -2,7 +2,7 @@
    other by room code; after that the game data goes directly between them (WebRTC).
    Each page keeps one "presence" object, and the other side always gets the latest one. */
 window.PoolRoom = (() => {
-  const PREFIX = 'billiards-taisen-v1-';
+  const PREFIX = 'billiards-taisen-v2-';
   const options = window.POOL_PEER_OPTIONS || {};
   const wait = ms => new Promise(f => setTimeout(f, ms));
 
