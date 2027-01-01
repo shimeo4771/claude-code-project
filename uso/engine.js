@@ -1,0 +1,105 @@
+/* 化かし食堂：ルールとコンピューターの考え方。画面には触らない。
+   札は A・K・Q が6枚ずつと、何にでもなる W（ジョーカー）が2枚。 */
+const USO_RANKS = ['A', 'K', 'Q'], USO_PUFFS = 6;
+const usoRnd = n => Math.floor(Math.random() * n);
+
+class Uso {
+  constructor(names, data) {
+    if (data) { Object.assign(this, data); return; }
+    this.seq = Date.now() % 1e9; // 局面の番号。古い局面への操作を見分ける
+    this.p = names.map(name => ({ name, hand: [], dealt: [], out: false, hot: usoRnd(USO_PUFFS), eaten: [] }));
+    this.winner = -1;
+    this.deal(usoRnd(names.length));
+  }
+  deal(first) {
+    const deck = [...'AAAAAAKKKKKKQQQQQQWW'];
+    for (let i = deck.length - 1; i > 0; i--) { const j = usoRnd(i + 1); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    this.rank = USO_RANKS[usoRnd(3)];
+    const order = c => c === this.rank ? 0 : c === 'W' ? 1 : 2 + USO_RANKS.indexOf(c);
+    for (const q of this.p) { q.hand = q.out ? [] : deck.splice(0, 5).sort((a, b) => order(a) - order(b)); q.dealt = [...q.hand]; }
+    this.plays = []; // この回に出た札 { by, cards }
+    this.shown = null; this.ate = null; this.loser = -1;
+    this.turn = first; this.phase = 'play';
+  }
+  next(i, ok) { for (let k = 1; k <= this.p.length; k++) { const j = (i + k) % this.p.length; if (ok(this.p[j])) return j; } return i; }
+  get last() { return this.plays.at(-1); }
+  real(c) { return c === this.rank || c === 'W'; }
+  /* ほかに札を持つ人がいなければ、出さずに「うそだ！」と言うしかない */
+  mustCall() { return !!this.last && !this.p.some((q, i) => i !== this.turn && q.hand.length); }
+
+  /* 人の操作。正しくない操作は無視して false を返す */
+  act(seat, a) {
+    if (!a || typeof a !== 'object') return false;
+    if (this.phase === 'play' && seat === this.turn) {
+      if (a.t === 'call') {
+        if (!this.last) return false;
+        const lie = this.last.cards.some(c => !this.real(c));
+        this.loser = lie ? this.last.by : seat;
+        this.shown = { by: seat, of: this.last.by, cards: [...this.last.cards], lie };
+        this.phase = 'reveal';
+      } else if (a.t === 'play') {
+        const hand = this.p[seat].hand, ix = a.ix;
+        if (this.mustCall() || !Array.isArray(ix) || ix.length < 1 || ix.length > 3 || new Set(ix).size !== ix.length || !ix.every(i => Number.isInteger(i) && i >= 0 && i < hand.length)) return false;
+        this.plays.push({ by: seat, cards: ix.map(i => hand[i]) });
+        this.p[seat].hand = hand.filter((_, i) => !ix.includes(i));
+        this.turn = this.next(seat, q => q.hand.length);
+      } else return false;
+    } else if (this.phase === 'eat' && seat === this.loser && a.t === 'eat') {
+      const q = this.p[seat];
+      if (!Number.isInteger(a.i) || a.i < 0 || a.i >= USO_PUFFS || q.eaten.includes(a.i)) return false;
+      q.eaten.push(a.i);
+      q.out = a.i === q.hot;
+      this.ate = { i: a.i, hot: q.out };
+      this.phase = 'result';
+    } else return false;
+    this.seq++;
+    return true;
+  }
+  /* 見せる時間が終わったら次へ進む */
+  advance() {
+    if (this.phase === 'reveal') this.phase = 'eat';
+    else if (this.phase === 'result') {
+      const alive = this.p.filter(q => !q.out);
+      if (alive.length === 1) { this.winner = this.p.indexOf(alive[0]); this.phase = 'over'; }
+      else this.deal(this.p[this.loser].out ? this.next(this.loser, q => !q.out) : this.loser);
+    } else return;
+    this.seq++;
+  }
+  /* その席の人が知ってよいことだけ。ほかの人の手札と、激辛の場所は入れない */
+  view(seat) {
+    return {
+      seq: this.seq, me: seat, rank: this.rank, turn: this.turn, phase: this.phase, loser: this.loser, winner: this.winner,
+      shown: this.shown, ate: this.ate, must: this.mustCall(), hand: [...(this.p[seat]?.hand ?? [])], dealt: [...(this.p[seat]?.dealt ?? [])],
+      plays: this.plays.map(x => ({ by: x.by, n: x.cards.length })),
+      p: this.p.map(q => ({ name: q.name, n: q.hand.length, out: q.out, eaten: [...q.eaten] })),
+    };
+  }
+}
+
+/* x枚以上が本物である確率（15枚のうち k 枚が本物のとき、5枚引いて） */
+function usoChance(k, x) {
+  const c = (n, r) => { if (r < 0 || r > n) return 0; let v = 1; for (let i = 1; i <= r; i++) v = v * (n - r + i) / i; return v; };
+  let s = 0; for (let i = x; i <= 5; i++) s += c(k, i) * c(15 - k, 5 - i);
+  return s / c(15, 5);
+}
+/* コンピューターの手。自分の席から見えること（view）だけで決める。level：1 やさしい、2 ふつう、3 つよい */
+function usoBot(v, level) {
+  const real = c => c === v.rank || c === 'W';
+  if (v.phase === 'eat') { const left = [...Array(USO_PUFFS).keys()].filter(i => !v.p[v.me].eaten.includes(i)); return { t: 'eat', i: left[usoRnd(left.length)] }; }
+  if (v.must) return { t: 'call' };
+  const good = [], junk = []; v.hand.forEach((c, i) => (real(c) ? good : junk).push(i));
+  const last = v.plays.at(-1);
+  if (last) {
+    const claimed = v.plays.filter(x => x.by === last.by).reduce((s, x) => s + x.n, 0);
+    const doubt = 1 - usoChance(8 - v.dealt.filter(real).length, claimed);
+    const noise = (Math.random() - .5) * [0, .9, .4, .15][level];
+    if (doubt >= .999 && level > 1 || doubt + noise > (good.length ? .62 : .42)) return { t: 'call' };
+  }
+  const take = (a, n) => a.slice(0, n);
+  if (!good.length) return { t: 'play', ix: take(junk, Math.random() < .75 ? 1 : 2) };
+  // 本物を残しておき、疑われにくい1枚出しで、たまにうそを混ぜる
+  if (junk.length && Math.random() < [0, .2, .3, .38][level]) return { t: 'play', ix: [junk[0]] };
+  if (junk.length && good.length === 1 && Math.random() < .2) return { t: 'play', ix: [good[0], junk[0]] };
+  return { t: 'play', ix: take(good, Math.random() < .6 ? 1 : 2) };
+}
+if (typeof module !== 'undefined') module.exports = { Uso, usoBot, usoChance };

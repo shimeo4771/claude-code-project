@@ -2,6 +2,7 @@
 
 - ビリヤード：https://shimeo4771.github.io/claude-code-project/
 - チェス：https://shimeo4771.github.io/claude-code-project/chess/
+- 化かし食堂：https://shimeo4771.github.io/claude-code-project/uso/
 - 〆〆会社：https://shimeo4771.github.io/claude-code-project/shimeshime/
 
 ## ビリヤード対戦
@@ -23,6 +24,13 @@
 
 - `chess/index.html` 画面と対局の進行
 - `chess/engine.js` ルールと思考エンジン
+
+## 化かし食堂
+
+うそを見抜くカードゲームです。2〜4人で、コンピューター戦と、4けたの番号を使ったオンライン対戦ができます。通信は同じ `net.js` を使い、部屋を作った人のページがルールを動かします。ほかの人には、その人が見てよい情報だけを送ります。
+
+- `uso/index.html` 画面とオンライン対戦
+- `uso/engine.js` ルールとコンピューターの考え方
 
 ## 〆〆会社
 

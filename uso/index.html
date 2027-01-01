@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>化かし食堂</title>
+<meta name="description" content="うそを見抜くカードゲーム。コンピューターとも、離れた友だちとも、4人まで遊べます。登録は不要です。">
+<meta property="og:title" content="化かし食堂"><meta property="og:description" content="うそを見抜け。負けたら激辛シュークリーム">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+:root{--night:#1f1b3a;--deep:#15122a;--noren:#d84a2b;--wood:#a9683a;--wood2:#8c5230;--paper:#fbf1d9;--ink:#2a1c26;--glow:#ffcf6b;--leaf:#4f8a3c}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:var(--night);color:var(--paper);font:500 16px/1.5 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#app{height:100%;height:100dvh;max-width:860px;margin:0 auto;display:grid;grid-template-rows:auto auto 1fr auto auto;padding:0 12px max(12px,env(safe-area-inset-bottom))}
+h1,h2,.hand{font-family:"Yusei Magic","Zen Kaku Gothic New",sans-serif;font-weight:400;margin:0;line-height:1.25}
+header{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:8px}
+h1{font-size:24px;background:var(--noren);padding:12px 18px 9px;border-radius:0 0 10px 10px;color:#fff6e4}
+button,select,input{font:inherit;font-weight:700;line-height:1.25;color:inherit;min-height:46px;border:0;border-radius:10px;padding:0 16px;touch-action:manipulation}
+button{background:#38315f;cursor:pointer}button:hover{background:#463e74}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+header button{margin-top:8px}
+.go{background:var(--glow);color:var(--ink)}.go:hover{background:#ffdb8f}
+.lie{background:var(--noren);color:#fff}.lie:hover{background:#ee5f3f}
+#foes{display:flex;justify-content:center;gap:8px}
+.seat{flex:1;max-width:210px;display:grid;justify-items:center;gap:3px;padding:6px 4px 8px;border-radius:14px;text-align:center}
+.seat.on{background:#ffcf6b2e;box-shadow:inset 0 0 0 2px var(--glow)}
+.face{width:clamp(58px,10.5vh,92px);height:clamp(58px,10.5vh,92px);display:block}.seat.out{opacity:.62}
+.seat b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
+.backs{display:flex;height:22px;align-items:center;font-size:13px;font-weight:700}.backs i{width:14px;height:20px;border-radius:3px;background:var(--leaf);box-shadow:inset 0 0 0 2px #dfeccb;margin-left:-5px}.backs i:first-child{margin-left:0}
+.puffs{display:flex;gap:2px}.puffs svg{width:15px;height:15px}.puffs .no{opacity:.22;filter:grayscale(1)}
+#table{position:relative;min-height:150px;margin:8px 0;border-radius:26px;background:repeating-linear-gradient(90deg,#0000 0 68px,#0000001c 68px 70px),linear-gradient(var(--wood),var(--wood2));box-shadow:inset 0 0 0 5px #6b3c22;display:grid;grid-template-rows:1fr auto;place-items:center;padding:12px 12px 12px 76px}
+#rank{position:absolute;left:16px;top:0;width:48px;background:var(--paper);color:var(--ink);text-align:center;padding:10px 0 12px;border-radius:0 0 4px 4px;font-size:16px;line-height:1.2}
+#rank span{display:block;font-size:42px;line-height:1.1;color:var(--noren)}
+#mid{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;max-width:100%;padding:0 4px}
+#say{font-weight:700;text-align:center;line-height:1.4;text-wrap:balance;min-height:1.4em}
+.card{width:58px;height:82px;border-radius:8px;flex:none;position:relative;display:grid;place-items:center;background:var(--paper);color:var(--ink);padding:0;min-height:0;font:400 38px/1 "Yusei Magic","Zen Kaku Gothic New",sans-serif;box-shadow:0 2px 0 #00000059}
+button.card:hover{background:#fff8e8}.card.A{color:#a52a4a}.card.K{color:#26418f}.card.Q{color:#8a5200}.card.W{color:var(--leaf)}.card svg{width:74%}
+.card small{position:absolute;bottom:5px;font:700 11px/1 "Zen Kaku Gothic New",sans-serif}
+.back{background:var(--leaf);box-shadow:inset 0 0 0 4px #dfeccb,0 2px 0 #00000059;color:#dfeccb}
+.bad{box-shadow:0 0 0 4px var(--noren)}.flip{animation:flip .45s both}@keyframes flip{from{transform:rotateY(90deg)}}
+.pile{position:relative;width:96px;height:88px}.pile .card{position:absolute;left:19px;top:3px}
+.drop{animation:drop .28s ease-out}@keyframes drop{from{transform:translateY(-46px) rotate(-14deg);opacity:0}}
+.plate{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#eef1f5;border-radius:50%/46%;padding:16px 30px;box-shadow:inset 0 0 0 5px #a9bbd0}
+.plate button{background:none;padding:0;width:58px;height:52px;min-height:0}.plate button:disabled{opacity:1}.plate button:not(:disabled):hover svg{transform:translateY(-4px)}.plate svg{width:52px;height:48px;display:block;margin:auto;transition:transform .15s}.plate .gone{visibility:hidden}
+.ate{display:flex;align-items:center;gap:12px;animation:pop .35s ease-out}.ate svg{width:96px;height:96px}.ate .hand{font-size:32px}@keyframes pop{from{transform:scale(.6)}}
+#msg{min-height:51px;display:grid;place-items:center;text-align:center;font-weight:700;text-wrap:balance;line-height:1.4;padding-bottom:6px}
+#me{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center}
+#mine{padding:4px 10px}#mine .face{width:64px;height:64px}
+#cards{display:flex;justify-content:center;gap:clamp(4px,1.4vw,12px);min-height:100px;align-items:flex-end}
+#cards .card{flex:0 1 66px;height:90px;transition:transform .12s}#cards .card:disabled{opacity:1}#cards .card[aria-pressed=true]{transform:translateY(-10px);box-shadow:0 0 0 4px var(--glow)}
+#acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}#acts button{min-height:54px;font-size:18px}
+dialog{border:0;border-radius:16px;background:var(--paper);color:var(--ink);padding:24px;width:min(470px,calc(100% - 32px));max-height:calc(100% - 32px);color-scheme:light;overflow:auto}
+dialog::backdrop{background:#0d0a1ed0}dialog h2{font-size:28px;margin-bottom:8px}dialog p{margin:8px 0}dialog label{display:block;font-weight:700;margin:14px 0 4px}
+dialog select,dialog input{width:100%;background:#fff;box-shadow:inset 0 0 0 1px #8b7766}dialog button{background:#eadbb9}dialog button:hover{background:#dfcda4}
+dialog .go{background:var(--noren);color:#fff}dialog .go:hover{background:#b93a1e}dialog :focus-visible{outline-color:#26418f}
+.row{display:flex;gap:10px;margin-top:20px}.row button{flex:1}.in{display:flex;gap:8px}.in button{flex:none}
+dialog .ck{display:flex;align-items:center;gap:12px;min-height:44px}dialog .ck input{width:24px;height:24px;min-height:0;box-shadow:none;accent-color:var(--noren);flex:none}
+summary{cursor:pointer;font-weight:700;padding:12px 0}details ul{margin:0;padding-left:1.2em}details li{margin:6px 0}
+.err{color:#a82912;font-weight:700}.err:empty{display:none}#code2{font:400 60px/1.1 "Yusei Magic",sans-serif;text-align:center;letter-spacing:.06em;margin:10px 0}
+#who{list-style:none;margin:12px 0;padding:0}#who li{display:flex;align-items:center;gap:10px;font-weight:700;padding:4px 0}#who svg{width:40px;height:40px;flex:none}
+#end{text-align:center}#end svg{width:130px;height:130px;margin:0 auto 8px}
+@media(max-width:350px){.puffs svg{width:12px;height:12px}#mine{padding:4px}.card small{display:none}}
+@media(max-width:430px){#cards .card{height:84px}.plate{padding:12px 22px}.plate button{width:50px;height:44px}.plate svg{width:44px;height:40px}}
+@media(max-height:620px){h1{font-size:20px;padding:8px 14px 6px}.face{width:46px;height:46px}#cards{min-height:88px}#cards .card{height:76px}#acts button{min-height:46px}#table{margin:4px 0;min-height:120px}}
+@media(max-height:480px){#app{max-width:none;grid-template:auto 1fr auto/auto 1fr 300px;gap:0 12px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}header{grid-area:1/1/2/4;padding-bottom:2px}header button{margin-top:2px;min-height:40px}#foes{grid-area:2/1/4/2;flex-direction:column;justify-content:flex-start;gap:2px}.seat{flex:none;grid-template-columns:auto auto;padding:2px 6px;gap:0 8px;text-align:left}.seat .face{grid-row:1/4;width:44px;height:44px}#table{grid-area:2/2/3/3}#msg{grid-area:3/2/4/3;align-self:center}#me{grid-area:2/3/4/4;align-content:end}#mine{grid-column:1/-1;justify-self:center}#cards{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="app">
+<header><h1>化かし食堂</h1><button id="menu">メニュー</button></header>
+<div id="foes"></div>
+<div id="table"><div id="rank" class="hand"></div><div id="mid"></div><div id="say"></div></div>
+<div id="msg" role="status"></div>
+<div id="me"><div id="mine" class="seat"></div><div id="cards"></div><div id="acts"><button id="call" class="lie">うそだ！</button><button id="play" class="go">札を出す</button></div></div>
+</main>
+<dialog id="dlg"><h2>化かし食堂</h2><p>うそを見抜け。負けたら激辛シュークリーム。</p>
+<label for="mode">相手</label><select id="mode"><option value="cpu">コンピューター</option><option value="net">オンライン（別の端末の人と4人まで）</option></select>
+<div id="ocpu"><label for="num">人数</label><select id="num"><option value="2">2人</option><option value="3">3人</option><option value="4">4人</option></select>
+<label for="lvl">コンピューターの強さ</label><select id="lvl"><option value="1">やさしい</option><option value="2">ふつう</option><option value="3">つよい</option></select></div>
+<div id="onet" hidden><label for="nick">あなたの名前（相手に表示されます）</label><input id="nick" maxlength="10" autocomplete="off" placeholder="例：たろう">
+<label for="code">部屋に入る</label><p id="inv0" hidden>招待された部屋の番号を入れました。名前を決めて「入る」を押してください。</p><div class="in"><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4けたの番号"><button id="join">入る</button></div></div>
+<p class="err" id="nerr" role="alert"></p>
+<div class="row"><button id="close">閉じる</button><button id="new" class="go">始める</button></div>
+<details id="rules"><summary>遊び方</summary><ul>
+<li>札はA、K、Qが6枚ずつと、何の代わりにもなる「葉っぱ」が2枚。1人に5枚配られる。</li>
+<li>回ごとに「今の札」が決まる。順番が来たら、今の札だと言って1〜3枚を裏向きに出す。ちがう札を混ぜてもいい。</li>
+<li>次の人は、自分も札を出すか「うそだ！」と言う。言ったら、直前に出た札をめくる。</li>
+<li>1枚でもちがう札があれば、出した人の負け。全部本物なら、「うそだ！」と言った人の負け。</li>
+<li>負けたら自分の皿のシュークリームを1個食べる。6個のうち1個が激辛で、食べたら脱落。皿は最後まで変わらないので、食べるほど危なくなる。</li>
+<li>札がなくなった人は、その回は休み。札を持つ人が自分だけになったら「うそだ！」と言うしかない。</li>
+<li>最後まで残った人の勝ち。</li>
+<li>オンラインでは、遊ぶ人同士のブラウザが直接つながるため、IPアドレスが部屋を作った人との間で伝わる。</li></ul></details>
+<div class="row"><button id="snd">音あり</button></div></dialog>
+<dialog id="wait"><h2 id="wt"></h2><p id="code2"></p><ul id="who"></ul><p id="wd"></p><label class="ck" id="fillbox" hidden><input type="checkbox" id="fill" checked>空いた席にコンピューターを入れる</label>
+<div class="row"><button id="wx">やめる</button><button id="inv" hidden>招待リンクを送る</button></div><div class="row" id="srow" hidden><button id="start" class="go">この人数で始める</button></div></dialog>
+<dialog id="end"><div id="ef"></div><h2 id="et"></h2><p id="ed"></p><div class="row"><button id="em">メニュー</button><button id="ea" class="go">もう一度</button></div></dialog>
+<script src="../peerjs.min.js"></script><script src="../net.js?v=3"></script><script src="engine.js?v=1"></script>
+<script>
+{
+const $=i=>document.getElementById(i),load=(s,k)=>{try{return JSON.parse(s.getItem(k));}catch{return null;}},save=(s,k,v)=>{try{v?s.setItem(k,JSON.stringify(v)):s.removeItem(k);}catch{}};
+const mem=()=>({getItem(){},setItem(){},removeItem(){}}),LS=(()=>{try{return localStorage;}catch{return mem();}})(),SS=(()=>{try{return sessionStorage;}catch{return mem();}})();
+const set=Object.assign({num:'4',lvl:'2',nick:'',snd:true,seen:false},load(LS,'uso-set'));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),nickOf=v=>typeof v==='string'?v.trim().slice(0,10):'';
+/* ---- 絵 ---- */
+const LEAF='<path d="M50 6C78 26 86 52 50 84C14 52 22 26 50 6z" fill="currentColor"/><path d="M50 22V96M50 46L34 36M50 46L66 36M50 63L36 53M50 63L64 53" stroke="#2c5a24" stroke-width="4" fill="none" stroke-linecap="round"/>';
+const leaf=`<svg viewBox="0 0 100 100" aria-hidden="true">${LEAF}</svg>`;
+const puff=c=>`<svg viewBox="0 0 60 54" class="${c||''}" aria-hidden="true"><path d="M6 36c0 12 48 12 48 0z" fill="#b87832"/><path d="M7 33q23 9 46 0v5q-23 8-46 0z" fill="#fff4cf"/><path d="M5 31C3 20 12 18 14 13c4-9 14-4 17-7 5-4 13 1 14 7 9 1 12 10 10 18-12 7-38 7-50 0z" fill="#dc9a45"/><path d="M16 19q4-6 10-6M34 12q6 1 7 6" stroke="#f6c982" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const bite=hot=>`<svg viewBox="0 0 60 54" aria-hidden="true"><path d="M5 31C3 20 12 18 14 13c4-9 14-4 17-7l3 9-6 7 5 7-5 9C18 41 7 39 6 34z" fill="#dc9a45"/><path d="M6 31q12 6 23 4l5-6 12 4q6 7-2 11-10 4-18-1Q10 44 6 38z" fill="${hot?'#7fc04a':'#fff4cf'}"/>${hot?'<path d="M46 24q-5-6 0-11M54 26q-4-5 0-10" stroke="#d84a2b" stroke-width="3" fill="none" stroke-linecap="round"/>':''}</svg>`;
+const BODY=[ // たぬき、きつね、ねこ、かわうそ
+ ['#4b3326','<circle cx="22" cy="34" r="13" fill="#6d4a35"/><circle cx="78" cy="34" r="13" fill="#6d4a35"/><ellipse cx="50" cy="60" rx="40" ry="33" fill="#b98a5c"/><ellipse cx="31" cy="58" rx="15" ry="12" fill="#4b3326" transform="rotate(-18 31 58)"/><ellipse cx="69" cy="58" rx="15" ry="12" fill="#4b3326" transform="rotate(18 69 58)"/><ellipse cx="50" cy="73" rx="18" ry="14" fill="#f2dfc0"/>','#fff'],
+ ['#3a2420','<path d="M12 12L42 34L20 54zM88 12L58 34L80 54z" fill="#e5832d"/><path d="M12 12L24 21L16 29zM88 12L76 21L84 29z" fill="#3a2420"/><path d="M12 48Q50 14 88 48Q80 78 50 95Q20 78 12 48z" fill="#e5832d"/><path d="M14 56Q34 58 50 72Q66 58 86 56Q76 80 50 95Q24 80 14 56z" fill="#fff3df"/>','#3a2420'],
+ ['#191725','<path d="M14 14L44 34L16 56zM86 14L56 34L84 56z" fill="#55516e"/><path d="M19 24L34 35L21 46zM81 24L66 35L79 46z" fill="#e39aa4"/><ellipse cx="50" cy="61" rx="38" ry="32" fill="#55516e"/><path d="M50 29v13M39 31l3 10M61 31l-3 10" stroke="#37334c" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="75" rx="15" ry="11" fill="#d9d5e6"/><path d="M4 66l20 4M4 80l20-3M96 66l-20 4M96 80l-20-3" stroke="#d9d5e6" stroke-width="2.500"/>','#ffd84d'],
+ ['#2e221c','<circle cx="17" cy="42" r="9" fill="#5d4a3e"/><circle cx="83" cy="42" r="9" fill="#5d4a3e"/><rect x="13" y="28" width="74" height="65" rx="33" fill="#7d6350"/><path d="M15 66Q32 56 50 64Q68 56 85 66Q82 93 50 93Q18 93 15 66z" fill="#f0dfc6"/><path d="M4 72l18 2M5 84l18-3M96 72l-18 2M95 84l-18-3" stroke="#f0dfc6" stroke-width="2.500"/>','#2e221c']];
+function face(i,mood){const [k,b,e]=BODY[i],n=i===1?84:69,y=i===1?57:57;let m;
+ if(mood==='out')m=`<path d="M27 ${y-5}l10 5-10 5M73 ${y-5}l-10 5 10 5" stroke="${i===0||i===2?'#fff':k}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="50" cy="${n+9}" rx="8" ry="7" fill="#c6321d"/><path d="M50 ${n+10}q-7 8 0 17q8-8 0-17" fill="#ff9a3c"/>`;
+ else{const eye=x=>i===1?`<path d="M${x-7} ${y+(x<50?-3:2)}L${x+7} ${y+(x<50?2:-3)}" stroke="${e}" stroke-width="5" stroke-linecap="round"/>`:`<circle cx="${x}" cy="${y}" r="5.500" fill="${e}"/>${i===3?'':`<circle cx="${x}" cy="${y}" r="2.600" fill="${k}"/>`}`;
+  m=eye(32)+eye(68)+`<path d="M43 ${n+9}q7 6 14 0" stroke="${k}" stroke-width="3" fill="none" stroke-linecap="round"/>`;}
+ return `<svg class="face" viewBox="0 0 100 100" aria-hidden="true">${b}${m}<ellipse cx="50" cy="${n}" rx="5.500" ry="4" fill="${k}"/>${mood==='out'?'':`<g transform="translate(37 1) scale(.27)" color="#6fb356">${LEAF}</g>`}</svg>`;}
+/* ---- 音 ---- */
+let ac;addEventListener('pointerdown',()=>{try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume();}catch{}});
+function tone(t,f,d,g=.12,type='sine',to=f){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d);}
+function hiss(t,d,f,g){const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain();s.buffer=b;q.type='bandpass';q.frequency.value=f;v.gain.value=g;s.connect(q).connect(v).connect(ac.destination);s.start(t);}
+function sound(k){if(!set.snd||ac?.state!=='running')return;const t=ac.currentTime+.01;
+ if(k==='play')hiss(t,.09,1900,.7);if(k==='reveal'){hiss(t,.12,1400,.8);tone(t+.05,196,.35,.13,'triangle');tone(t+.05,277,.35,.1,'triangle');}
+ if(k==='safe'){hiss(t,.12,700,.9);tone(t+.25,660,.14);tone(t+.38,880,.25);}if(k==='hot'){hiss(t,.12,700,.9);tone(t+.25,220,.9,.14,'sawtooth',900);hiss(t+.3,.9,2600,.5);}
+ if(k==='over')[523,659,784,1047].forEach((f,i)=>tone(t+i*.13,f,.3,.13,'triangle'));if(k==='turn')tone(t,740,.16,.07);}
+/* ---- 状態 ----
+   G：ルール本体（自分が部屋の主か、コンピューター戦のときだけ持つ）。V：自分に見える局面。 */
+let G=null,V=null,who=[],timer=0,sel=new Set(),heard=-1,net=null,lvl=2;
+const FOES=['きつね','ねこ','かわうそ'];
+const name=i=>i===V.me?'あなた':V.p[i].name;
+function begin(){if(net)leave();lvl=+set.lvl;who=[null,1,1,1].slice(0,+set.num);G=new Uso(['あなた',...FOES.slice(0,who.length-1)]);changed();}
+const isBot=i=>who[i]===1||who[i]?.off; // who[i]：null 自分、1 コンピューター、{tok,off} 離れた人
+function changed(){ // G が変わるたびに呼ぶ
+ V=G.view(0);if(net){net.r.presence({n:G.seq});keep();}else save(LS,'uso-game',G.phase==='over'?null:{G,who,lvl});
+ draw();plan();}
+function plan(){clearTimeout(timer);if(!G)return;const ph=G.phase,watch=!net&&G.p[0].out?.5:1,go=(f,ms)=>timer=setTimeout(f,ms*watch);
+ if(ph==='reveal'||ph==='result')return go(()=>{G.advance();changed();},ph==='reveal'?3400:2600);
+ const w=ph==='play'?G.turn:ph==='eat'?G.loser:-1;if(w>=0&&isBot(w))go(()=>{if(G.act(w,usoBot(G.view(w),lvl)))changed();},1500+Math.random()*1300);}
+function doAct(a){if(G){if(G.act(0,a)){sel.clear();changed();}}else if(net&&V){net.r.presence({act:{q:V.seq,...a}});net.sent=V.seq;sel.clear();draw();}}
+/* ---- 画面 ---- */
+function seat(i){const q=V.p[i],on=V.phase==='play'?V.turn===i:['eat','result'].includes(V.phase)&&V.loser===i;
+ return [`seat${on?' on':''}${q.out?' out':''}`,`${face(i,q.out?'out':'')}${i===V.me?'':`<b>${esc(q.name)}</b><span class="backs" aria-label="手札${q.n}枚">${q.out?'脱落':q.n?'<i></i>'.repeat(q.n):'札なし'}</span>`}<span class="puffs" role="img" aria-label="残りのシュークリーム${6-q.eaten.length}個">${Array.from({length:6},(_,k)=>puff(k<6-q.eaten.length?'':'no')).join('')}</span>`];}
+const card=(c,x='')=>`<span class="card ${c} ${x}">${c==='W'?leaf+'<small>葉っぱ</small>':c}</span>`;
+function draw(){
+ if(!V)return;const fresh=V.seq!==heard,me=V.me,n=V.p.length,ph=V.phase,myTurn=ph==='play'&&V.turn===me&&net?.sent!==V.seq,last=V.plays.at(-1);
+ if(fresh)sel.clear();
+ $('foes').innerHTML=V.p.map((_,k)=>(Math.max(me,0)+k)%n).filter(i=>i!==me).map(i=>{const [c,h]=seat(i);return`<div class="${c}">${h}</div>`;}).join('');
+ $('mine').hidden=me<0;if(me>=0)[$('mine').className,$('mine').innerHTML]=seat(me);
+ $('rank').innerHTML=`今の札<span>${V.rank}</span>`;
+ let mid='',say='',msg='';
+ if(ph==='play'){const cards=V.plays.reduce((s,x)=>s+x.n,0);
+  mid=cards?`<div class="pile">${Array.from({length:Math.min(cards,8)},(_,i)=>{const k=Math.min(cards,8)-i;return`<span class="card back${fresh&&k<=last.n?' drop':''}" style="rotate:${(i*47+V.plays.length*13)%40-20}deg;translate:${(i*29)%18-9}px ${(i*17)%8-4}px">${leaf}</span>`;}).join('')}</div>`:'';
+  say=last?`${esc(name(last.by))}「${V.rank}を${last.n}枚」`:'まだ札は出ていません';
+  msg=V.turn===me?(net?.sent===V.seq?'送っています…':V.must?'札を持つのはあなただけ。「うそだ！」と言うしかありません':last?'札を出すか、「うそだ！」と言うか':`${V.rank}のつもりで1〜3枚出してください`):`${name(V.turn)}が考えています`;
+ }else if(ph==='reveal'){const s=V.shown;mid=s.cards.map(c=>card(c,'flip'+(c===V.rank||c==='W'?'':' bad'))).join('');
+  say=s.lie?`${esc(name(s.of))}のうそ！`:`${esc(name(s.of))}は本物だった`;msg=`${name(s.by)}の「うそだ！」は${s.lie?'当たり':'はずれ'}。${name(V.loser)}が食べます`;
+ }else if(ph==='eat'){const mineEat=V.loser===me&&net?.sent!==V.seq;mid=`<div class="plate">${Array.from({length:6},(_,i)=>`<button data-i="${i}" aria-label="シュークリーム${i+1}" class="${V.p[V.loser].eaten.includes(i)?'gone':''}" ${mineEat?'':'disabled'}>${puff()}</button>`).join('')}</div>`;
+  const k=6-V.p[V.loser].eaten.length;say=`${k}個のうち1個が激辛`;msg=V.loser===me?'どれか1つ食べてください':`${name(V.loser)}がシュークリームを選んでいます`;
+ }else if(V.ate){mid=`<div class="ate">${bite(V.ate.hot)}<span class="hand">${V.ate.hot?'激辛だ！':'甘い！'}</span></div>`;say=`${esc(name(V.loser))}は${V.ate.hot?'脱落':'セーフ'}`;msg=ph==='over'?`${name(V.winner)}の勝ち`:V.ate.hot?'':'次の回へ進みます';}
+ if(me>=0&&V.p[me].out&&ph!=='over'&&ph!=='result')msg+='（あなたは脱落。続きを見ています）';
+ if(me<0)msg='対戦を見ています。次の対戦から入れます';
+ if(net?.lost)msg='部屋の主とつながるのを待っています';
+ $('mid').innerHTML=mid;$('say').innerHTML=say;$('msg').textContent=msg;
+ $('mid').querySelectorAll('button:not(:disabled)').forEach(b=>b.onclick=()=>doAct({t:'eat',i:+b.dataset.i}));
+ $('cards').innerHTML=V.hand.map((c,i)=>`<button class="card ${c}" aria-pressed="${sel.has(i)}" aria-label="${c==='W'?'葉っぱ':c}" ${myTurn&&!V.must?'':'disabled'}>${c==='W'?leaf+'<small>葉っぱ</small>':c}</button>`).join('');
+ [...$('cards').children].forEach((b,i)=>b.onclick=()=>{if(sel.has(i))sel.delete(i);else{if(sel.size>=3){$('msg').textContent='出せるのは3枚までです';return;}sel.add(i);}b.setAttribute('aria-pressed',sel.has(i));acts(myTurn);});
+ acts(myTurn);
+ if(fresh){const first=heard<0;heard=V.seq;if(!first)sound(ph==='reveal'?'reveal':ph==='result'?(V.ate.hot?'hot':'safe'):ph==='over'?'over':ph==='play'&&V.turn===me?'turn':ph==='play'&&last?'play':'');if(ph==='over')setTimeout(showEnd,first?0:900);else if($('end').open)$('end').close();}
+}
+function acts(t){$('acts').hidden=V.me<0;$('call').disabled=!t||!V.plays.length;$('play').disabled=!t||!sel.size;$('play').textContent=sel.size?`${V.rank}を${sel.size}枚出す`:'札を出す';}
+$('call').onclick=()=>doAct({t:'call'});$('play').onclick=()=>doAct({t:'play',ix:[...sel]});
+function showEnd(){if(V?.phase!=='over'||$('end').open||$('dlg').open||$('wait').open)return;const w=V.winner;$('ef').innerHTML=face(w);$('et').textContent=w===V.me?'あなたの勝ち':`${V.p[w].name}の勝ち`;$('ed').textContent=w===V.me?'みごとに化かしきりました。':'激辛シュークリームにご用心。';
+ const guest=net&&!G;$('ea').disabled=!!guest;$('ea').textContent=guest?'部屋の主を待っています':'もう一度';$('em').textContent=net?'部屋を出る':'メニュー';$('end').showModal();}
+$('ea').onclick=()=>{$('end').close();if(net)startNet();else begin();};$('em').onclick=()=>{$('end').close();if(net)begin();openMenu();};$('end').oncancel=e=>e.preventDefault();
+/* ---- メニュー ---- */
+function opts(){const n=$('mode').value==='net';$('onet').hidden=!n;$('ocpu').hidden=n;$('new').textContent=n?'部屋を作る':'始める';}
+function openMenu(){for(const k of ['num','lvl','nick'])$(k).value=set[k];$('snd').textContent=set.snd?'音あり':'音なし';$('nerr').textContent='';$('mode').value=net?'net':'cpu';$('rules').open=!set.seen;$('close').textContent=net?'部屋に戻る':'閉じる';opts();if(!$('dlg').open)$('dlg').showModal();}
+const grab=()=>{for(const k of ['num','lvl'])set[k]=$(k).value;set.nick=nickOf($('nick').value);set.seen=true;save(LS,'uso-set',set);};
+$('menu').onclick=openMenu;$('mode').onchange=opts;$('close').onclick=()=>{grab();$('dlg').close();};$('dlg').onclose=()=>{set.seen=true;save(LS,'uso-set',set);if(V?.phase==='over')showEnd();};
+$('snd').onclick=()=>{set.snd=!set.snd;$('snd').textContent=set.snd?'音あり':'音なし';save(LS,'uso-set',set);};
+$('new').onclick=()=>{grab();if($('mode').value==='net')host();else{$('dlg').close();begin();}};
+/* ---- オンライン ----
+   部屋を作った人のページがルールを動かし、ほかの人には、その席から見えることだけを送る。
+   ほかの人は操作だけを送り返す。切れた人の代わりは、戻るまでコンピューターがする。 */
+const ROOM=window.Peer&&window.PoolRoom,NO='オンライン対戦につながりません。通信環境を確かめて、もう一度お試しください。';let trip=0;
+const token=()=>Array.from(crypto.getRandomValues(new Uint32Array(3)),v=>v.toString(36)).join('');
+const fail=m=>{if($('wait').open)$('wait').close();if(net)leave();if(!G)begin();openMenu();$('mode').value='net';opts();$('nerr').textContent=m;};
+function waiting(t,c='',d=''){if($('dlg').open)$('dlg').close();if($('end').open)$('end').close();$('wt').textContent=t;$('code2').textContent=c;$('code2').hidden=!c;$('wd').textContent=d;$('who').innerHTML='';for(const i of ['inv','srow','fillbox'])$(i).hidden=true;$('inv').textContent='招待リンクを送る';if(!$('wait').open)$('wait').showModal();}
+const people=L=>$('who').innerHTML=L.map((n,i)=>`<li>${face(i)}${esc(n)}</li>`).join('');
+const keep=()=>save(SS,'uso-net',net?{code:net.code,host:net.host,tok:net.tok,ot:net.ot,m:net.m,G:net.host?G:null,who,lvl}:null);
+const names=N=>[set.nick||'部屋の主',...N.m.map((m,i)=>m.nick||`ゲスト${i+1}`)];
+function lobby(){const N=net,L=names(N);waiting('部屋ができました',N.code,L.length<2?'番号か招待リンクを相手に送ってください。送ったらこの画面に戻り、開いたままにしてください。':'');people(L);$('inv').hidden=false;$('fillbox').hidden=false;$('srow').hidden=false;ready();}
+function ready(){$('start').disabled=net?.m.length<1;$('start').textContent=net?.m.length<1?'相手を待っています':'この人数で始める';}
+function startNet(){const N=net;if(!N?.host)return;N.m=N.m.filter(m=>!m.off);if(!N.m.length){G=V=null;lobby();return;}
+ const L=names(N);who=[null,...N.m.map(m=>({tok:m.tok,off:false}))];if($('fill').checked)for(const f of FOES)if(L.length<4){L.push(f);who.push(1);}
+ lvl=2;heard=0;G=new Uso(L);if($('wait').open)$('wait').close();changed();}
+$('start').onclick=startNet;
+const shape=(mine,them)=>{const N=net;if(!N?.host)return mine;const tok=them?.tok,i=who.findIndex(w=>w&&w.tok===tok);return{role:'h',tok:N.tok,bye:mine.bye,n:mine.n,names:names(N),full:!!tok&&!N.m.some(m=>m.tok===tok),v:G&&tok?G.view(i):null};};
+function hostPeers(ps){const N=net;let ch=false;
+ for(const m of N.m){const p=ps.find(p=>p.presence.tok===m.tok);if(p?.presence.bye)m.bye=true;if(p&&!p.presence.bye){m.bye=false;m.seen=Date.now();}
+  const off=m.bye||Date.now()-m.seen>9000;if(off!==m.off){m.off=off;ch=true;const w=who.find(w=>w&&w.tok===m.tok);if(w){w.off=off;if(G)plan();}}}
+ if(!G&&N.m.some(m=>m.off)){N.m=N.m.filter(m=>!m.off);ch=true;}
+ for(const {presence:P} of ps){if(typeof P.tok!=='string'||P.tok.length>40||P.role!=='g'||P.bye)continue;let m=N.m.find(m=>m.tok===P.tok);
+  if(!m){if(N.m.length>=3){const k=G?N.m.findIndex(m=>m.off&&!who.some(w=>w&&w.tok===m.tok)):-1;if(k<0)continue;N.m.splice(k,1);}N.m.push(m={tok:P.tok,nick:nickOf(P.nick),seen:Date.now(),off:false});ch=true;}
+  const a=P.act,i=who.findIndex(w=>w&&w.tok===P.tok);if(G&&a&&i>0&&a.q===G.seq&&!who[i].off&&G.act(i,a))changed();}
+ if(ch){if(!G&&$('wait').open)lobby();N.r.presence({n:Math.random()});keep();}}
+const okView=v=>v&&typeof v==='object'&&Array.isArray(v.p)&&v.p.length>=2&&v.p.length<=4&&v.p.every(q=>Array.isArray(q.eaten)&&typeof q.n==='number'&&q.n>=0&&q.n<=5)&&Array.isArray(v.plays)&&v.plays.every(x=>v.p[x.by]&&typeof x.n==='number')&&Array.isArray(v.hand)&&[...v.hand,...(v.shown?.cards??[])].every(c=>['A','K','Q','W'].includes(c))&&USO_RANKS.includes(v.rank)&&Number.isInteger(v.me)&&!!v.p[v.turn];
+function guestPeers(ps){const N=net,h=ps.find(p=>p.presence.role==='h'&&(!N.ot||p.presence.tok===N.ot));
+ if(!h){if(N.ot&&!N.gt)N.gt=setTimeout(()=>{N.lost=true;if(net===N)draw();},3000);return;}
+ clearTimeout(N.gt);N.gt=null;N.lost=false;const P=h.presence;if(!N.ot){N.ot=P.tok;keep();}
+ if(P.bye)return fail('部屋が閉じられました。');if(P.full)return fail('その部屋はいっぱいです。');
+ if(okView(P.v)){if($('wait').open)$('wait').close();V=P.v;draw();}
+ else if(Array.isArray(P.names)){V=null;waiting('部屋に入りました',N.code,'部屋の主が始めるのを待っています。');people(P.names.slice(0,4));}}
+async function enter(o){const r=await ROOM.join('uso-'+o.code,{host:o.host,resume:!!o.back,view:o.host?shape:undefined});if(!r)return null;if(net)leave();
+ const N=net={r,ot:null,m:[],sent:-1,...o};if(!N.host){clearTimeout(timer);G=null;V=null;heard=-1;}
+ r.presence({role:N.host?'h':'g',tok:N.tok,nick:set.nick});r.onPeers(c=>{if(net===N)(N.host?hostPeers:guestPeers)(c.peers.filter(p=>typeof p.presence?.tok==='string'));});
+ if(N.host)N.iv=setInterval(()=>{if(net===N)hostPeers(r.peers().filter(p=>typeof p.presence?.tok==='string'));},2500);keep();return N;}
+function leave(){const N=net;if(!N)return;net=null;clearInterval(N.iv);clearTimeout(N.gt);clearTimeout(timer);G=V=null;heard=-1;save(SS,'uso-net',null);N.r.presence({bye:1});setTimeout(()=>N.r.leave(),700);if($('wait').open)$('wait').close();}
+async function host(){const t=++trip;waiting('部屋を作っています');try{if(!ROOM)return fail(NO);let N;for(let i=0;i<5&&!N;i++){N=await enter({code:String(1000+usoRnd(9000)),host:true,tok:token()});if(t!==trip){if(N&&net===N){leave();begin();}return;}}if(!N)return fail(NO);clearTimeout(timer);G=V=null;heard=-1;who=[];lobby();}catch{if(t===trip)fail(NO);}}
+async function join(code,back){if(!/^\d{4}$/.test(code)){$('nerr').textContent='4けたの番号を入れてください';return;}const t=++trip;waiting(back?'対戦に戻っています':'部屋に入っています',code);
+ try{if(!ROOM)return fail(NO);const N=await enter({code,host:false,tok:back?.tok??token(),ot:back?.ot??null});if(t!==trip){if(net===N){leave();begin();}return;}const got=()=>V||$('wt').textContent==='部屋に入りました';
+  setTimeout(()=>{if(net===N&&!got()&&N.r.state==='missing')fail('その番号の部屋が見つかりません。部屋の主が画面を開いているか確かめてください。');},back?15000:6000);setTimeout(()=>{if(net===N&&!got())fail('部屋とつながりませんでした。Wi-Fiとモバイル通信を切り替えてお試しください。');},25000);}catch{if(t===trip)fail(NO);}}
+$('join').onclick=()=>{grab();join($('code').value.trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)));};$('code').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('join').click();}};
+$('wx').onclick=()=>{trip++;if(net)leave();if($('wait').open)$('wait').close();if(!G)begin();};$('wait').oncancel=e=>{e.preventDefault();$('wx').click();};
+$('inv').onclick=async()=>{const url=location.href.split('#')[0]+'#'+net.code;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)return await navigator.share({title:'化かし食堂',text:'化かし食堂で遊ぼう',url});}catch(e){if(e.name==='AbortError')return;}try{await navigator.clipboard.writeText(url);$('inv').textContent='コピーしました';}catch{$('wd').textContent=url;}};
+function invited(){const c=location.hash.slice(1);if(!/^\d{4}$/.test(c))return false;history.replaceState(null,'',location.pathname+location.search);if(net)return false;openMenu();$('mode').value='net';opts();$('code').value=c;$('inv0').hidden=false;$('join').className='go';return true;}
+addEventListener('hashchange',invited);
+async function resume(s){if(!s.host)return join(s.code,s);const t=++trip;waiting('部屋に戻っています',s.code);try{if(!ROOM)return fail(NO);const g=s.G&&new Uso(null,s.G),m=s.m.map(x=>({...x,seen:Date.now()}));const N=await enter({code:s.code,host:true,tok:s.tok,m,back:true});if(t!==trip){if(N&&net===N){leave();begin();}return;}if(!N)return fail('部屋に戻れませんでした。');
+  who=s.who;lvl=s.lvl;if(g){G=g;$('wait').close();changed();}else lobby();}catch{if(t===trip){save(SS,'uso-net',null);fail('部屋に戻れませんでした。');}}}
+/* ---- 開始 ---- */
+const s0=load(SS,'uso-net'),g0=load(LS,'uso-game');
+if(s0?.code)resume(s0);
+else{try{if(!g0?.G)throw 0;who=g0.who;lvl=g0.lvl;G=new Uso(null,g0.G);changed();}catch{begin();}
+ if(!invited()&&!set.seen)openMenu();}
+}
+</script></body></html>

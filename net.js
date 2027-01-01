@@ -20,7 +20,8 @@ window.PoolRoom = (() => {
     });
   }
 
-  async function join(name, { host, resume } = {}) {
+  // view(mine, theirs), if given, decides what each connected page may see of our presence.
+  async function join(name, { host, resume, view } = {}) {
     const id = PREFIX + name;
     let peer = await openPeer(host ? id : undefined);
     // After a reload the server can hold the old code for a while.
@@ -33,11 +34,12 @@ window.PoolRoom = (() => {
     const list = () => [...links.values()].filter(l => l.presence).map(l => ({ peer: l.c.peer, sameTab: false, kind: 'viewer', presence: l.presence }));
     const tell = () => { const peers = list(); for (const f of listeners) f({ peers }); };
     const post = (c, m) => { if (c.open) try { c.send(m); } catch {} };
-    const flush = () => { timer = null; for (const l of links.values()) post(l.c, { p: mine }); };
+    const show = l => post(l.c, { p: view ? view(mine, l.presence) : mine });
+    const flush = () => { timer = null; for (const l of links.values()) show(l); };
 
     function drop(c) { if (!links.delete(c)) return; try { c.close(); } catch {} if (!dead) { tell(); if (!host) setTimeout(dial, 1000); } }
     function attach(c) {
-      c.on('open', () => { if (dead) return c.close(); if (dialing === c) dialing = null; room.state = 'open'; links.set(c, { c, presence: null, seen: Date.now() }); post(c, { p: mine }); });
+      c.on('open', () => { if (dead) return c.close(); if (dialing === c) dialing = null; room.state = 'open'; const l = { c, presence: null, seen: Date.now() }; links.set(c, l); show(l); });
       c.on('data', m => {
         const l = links.get(c); if (dead || !l || !m || typeof m !== 'object') return;
         l.seen = Date.now();
