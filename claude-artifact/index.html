@@ -94,6 +94,7 @@ main{margin:0 2px}#tune{padding-top:4px}#tune button,#reel{height:44px}#dock{pad
 <div id="net" hidden><label for="nick">あなたの名前（相手に表示されます）</label><input id="nick" maxlength="12" autocomplete="off" placeholder="例：たろう">
 <label for="code">相手の部屋に入る</label><div class="in"><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4けたの番号"><button id="join">入る</button></div><div id="open"></div><p id="nerr" role="alert"></p></div>
 <label class="ck" for="guide"><input type="checkbox" id="guide" checked>狙いのガイド線を表示</label>
+<label class="ck" for="mark"><input type="checkbox" id="mark" checked>次に狙う球を光らせる</label>
 <label for="lens">狙う所の拡大窓</label><select id="lens"><option value="0">オフ</option><option value="2">2倍</option><option value="3">3倍</option><option value="4">4倍</option><option value="6">6倍</option><option value="8">8倍</option></select>
 <div class="row"><button id="close">閉じる</button><button id="new" class="go">ゲーム開始</button></div>
 <details><summary>操作とルール</summary><ul>
@@ -101,6 +102,7 @@ main{margin:0 2px}#tune{padding-top:4px}#tune button,#reel{height:44px}#dock{pad
 <li>リールを左右になぞると、さらに細かく調整できる。狙っている間は、当たる所が丸い窓に大きく映る。倍率とオン・オフはメニューで選べる。</li>
 <li>「拡大」か2本指（マウスはホイール）でズーム。ショットすると全体に戻る。</li>
 <li>下のキューを右に引いて離すとショット。左端まで戻すと取り消し。</li>
+<li>金色に光る球が、次に最初に当てる球。エイトボールでは組が決まると光る。メニューで消せる。</li>
 <li>白い球の絵で撞点を指定。上は押し球、下は引き球、左右はひねり。</li>
 <li>キーボード：左右で狙い（Shiftで大きく）、上下で強さ、スペースでショット、WASDで撞点。</li>
 <li>ナインボール：一番小さい番号に最初に当てる。9番を落とせば勝ち。</li>
@@ -226,7 +228,7 @@ function* think(G,lvl){
  return best;}
 /* ---- Game state ---- */
 const store={get(){try{return JSON.parse(localStorage.getItem('pool-set'))||{};}catch{return{};}},put(){try{localStorage.setItem('pool-set',JSON.stringify(set));}catch{}}};
-const set=Object.assign({mode:'nine',opp:'1',guide:true,snd:true,loupe:0},store.get());
+const set=Object.assign({mode:'nine',opp:'1',guide:true,snd:true,loupe:0,mark:true},store.get());
 let net=null,rs=null;
 let G,ang=0,pw=0,sx=0,sy=0,ph='aim',ev,lg,drops=[],cpu=null,tm=0,wins=[0,0],drag=null,hist=[],saved=null,dirty=true,note='',bad=false;
 const ball=(n,x,y)=>{const a=random()*6.3,t=random()*.9,s=sin(t/2);return{n,x,y,on:true,vx:0,vy:0,wx:0,wy:0,wz:0,q:[cos(t/2),s*cos(a),s*sin(a),0]};};
@@ -243,7 +245,7 @@ function rack(first=0,mode=set.mode,opp=set.opp){
  B.sort((a,b)=>a.n-b.n);
  G={mode,opp,B,turn:first,grp:[null,null],got:[[],[]],brk:true,hand:true};
  hist=[];drops=[];note='';bad=false;turn();}
-function turn(){clearTimeout(endT);hideWin();ph='aim';pw=0;sx=sy=0;cpu=null;
+function turn(){clearTimeout(endT);hideWin();markT=performance.now();ph='aim';pw=0;sx=sy=0;cpu=null;
  for(const b of G.B)b.vx=b.vy=b.wx=b.wy=b.wz=0;
  if(G.hand&&!G.brk&&!G.B[0].on){G.B[0].on=true;place(50,50);}
  if(G.brk&&G.hand)ang=0;else{const t=legal(G)[0],b=G.B.find(b=>b.n===t);if(b)ang=Math.atan2(b.y-G.B[0].y,b.x-G.B[0].x);}
@@ -382,15 +384,23 @@ function draw(){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
  g.save();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#2f0a15';g.fill();g.clip();
  sc=want;OX=x-u[0]*sc;OY=y-u[1]*sc;lens=true;scene();lens=false;[sc,OX,OY]=o;g.restore();
  g.setTransform(1,0,0,1,0,0);g.strokeStyle='#f7c928';g.lineWidth=3*dpr;g.beginPath();g.arc(x,y,r,0,7);g.stroke();}
+/* A gold halo on the balls to hit first. It pulses as the turn starts, then stays still.
+   On an open eight-ball table nearly every ball is allowed, so none is marked. */
+let markT=0;
+function marks(r){if(!set.mark||ph!=='aim'||G.mode==='free'||(G.mode==='eight'&&G.grp[G.turn]==null))return;
+ const l=legal(G),age=(performance.now()-markT)/1000,k=age<4?.5-.5*cos(age*PI*2/1.0):0;
+ for(const b of G.B)if(b.on&&l.includes(b.n)){const [x,y]=P(b.x,b.y),q=r*(1.9+.55*k),h=g.createRadialGradient(x,y,r*.9,x,y,q);h.addColorStop(0,'#ffe14dee');h.addColorStop(1,'#ffe14d00');
+  g.fillStyle=h;g.beginPath();g.arc(x,y,q,0,7);g.fill();g.strokeStyle='#ffe14d';g.lineWidth=max(2*dpr,r*.16);g.beginPath();g.arc(x,y,r*(1.3+.25*k),0,7);g.stroke();}}
 function scene(){
  g.setTransform(1,0,0,1,0,0);g.drawImage(bg,OX,OY,TW()*sc,TH()*sc);
  const r=R*sc;
  for(const d of drops){const k=min(1,d.t/.22),[x,y]=P(d.x+(d.p[0]-d.x)*k,d.y+(d.p[1]-d.y)*k),s=sprite(d.b),q=s.width*(1-.3*k);g.globalAlpha=1-k*k;g.drawImage(s,x-q/2,y-q/2,q,q);g.globalAlpha=1;}
  g.fillStyle='#00182a66';for(const b of G.B)if(b.on){const [x,y]=P(b.x,b.y);g.beginPath();g.ellipse(x+r*.38,y+r*.5,r*1.02,r*.95,.7,0,7);g.fill();}
+ marks(r);
  if(can()&&set.guide&&drag!=='ball')guide();
  for(const b of G.B)if(b.on){const [x,y]=P(b.x,b.y),s=sprite(b);g.drawImage(s,x-s.width/2,y-s.height/2);}
  const c=G.B[0];
- if(G.hand&&can()){const [x,y]=P(c.x,c.y);g.strokeStyle='#f7c928';g.lineWidth=max(2,.5*sc);g.setLineDash([sc*1.6,sc*1.2]);g.beginPath();g.arc(x,y,r*1.8,0,7);g.stroke();g.setLineDash([]);}
+ if(G.hand&&can()){const [x,y]=P(c.x,c.y);g.strokeStyle='#fff';g.lineWidth=max(2,.5*sc);g.setLineDash([sc*1.6,sc*1.2]);g.beginPath();g.arc(x,y,r*1.8,0,7);g.stroke();g.setLineDash([]);}
  if((ph==='aim'||ph==='cue')&&c.on&&drag!=='ball'&&!lens&&!(isCpu()&&!cpu?.s)){const back=ph==='cue'?pw*24*(1-tm/.08)+R:pw*24+R+1.2;
   world(g);g.translate(c.x,c.y);g.rotate(ang);g.translate(-back,sx*R);
   const st=(a,b,wa,wb,f)=>{g.fillStyle=f;g.beginPath();g.moveTo(-a,-wa);g.lineTo(-b,-wb);g.lineTo(-b,wb);g.lineTo(-a,wa);g.fill();};
@@ -403,10 +413,7 @@ function scene(){
    ringing modes [Hz, seconds to fade, level] of the thing that was struck. */
 let ac=null,late=0,bufs=null,out=null,rollG=null,lastHit=0;
 const MODEL={
- // Hard resin, not wood: almost nothing below 3 kHz, and the high modes ring as long as the
- // lower ones. They come in close pairs because two balls of nearly equal size sound together.
- hit:{len:.14,noise:[.0004,.5,.95],modes:[[820,.0022,.16],[3180,.012,.42],[3245,.011,.3],[4790,.016,.8],[4885,.015,.6],[6620,.014,.62],[6760,.013,.42],[9150,.010,.36],[12300,.006,.2]]},
- rack:{len:.06,noise:[.0004,.5,.95],modes:[[820,.0022,.2],[3600,.006,.5],[5150,.007,.8],[7050,.006,.6],[9700,.004,.35]]},
+ hit:{len:.07,noise:[.0011,.9,.55],modes:[[1150,.0045,.35],[2480,.0062,.8],[3720,.0052,.75],[5350,.0038,.55],[7900,.0024,.35],[11200,.0014,.2]]},
  cue:{len:.16,noise:[.0035,.55,.16],modes:[[240,.02,.5],[620,.014,.8],[1180,.009,.6],[2150,.005,.3],[3600,.0025,.15]]},
  bump:{len:.3,noise:[.012,.6,.035],modes:[[78,.05,.9],[132,.036,.7],[215,.02,.4],[410,.009,.2]]},
  drop:{len:.35,noise:[.009,.6,.06],modes:[[105,.045,.8],[190,.034,.6],[365,.018,.4],[820,.008,.22],[1700,.004,.12]]}};
@@ -427,11 +434,11 @@ function play(c,k,t,gain,cut,pan,rate=1){const s=c.createBufferSource(),f=c.crea
  f.type='lowpass';f.frequency.value=min(cut,c.sampleRate*.45);f.Q.value=.3;q.gain.value=gain;let e=s.connect(f).connect(q);if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan;e=e.connect(p);}e.connect(out);s.start(t);}
 function voice(c,k,v,t,pan){ // harder impacts are louder and brighter
  const x=min(1,v/420);
- if(k==='hit'||k==='rack')play(c,k,t,.8*x**.8,5200+14000*x**.5,pan);
+ if(k==='hit')play(c,'hit',t,.9*x**.85,1800+15000*x**.6,pan);
  else if(k==='cue')play(c,'cue',t,.14+.6*x,1400+6500*x,pan);
  else if(k==='bump')play(c,'bump',t,.75*x**.9,350+1500*x,pan);
- else{play(c,'drop',t+.03,.45+.3*x,900+2200*x,pan);play(c,'drop',t+.12,.3,1300,pan,1.15);play(c,'hit',t+.19,.06,5200,pan,.9);play(c,'drop',t+.24,.13,900,pan,.9);}}
-function snd(k,v,b){if(!set.snd||!ac||ac.state!=='running'||v<4)return;const t=ac.currentTime+late;if(k==='hit'){const gap=t-lastHit;if(abs(gap)<.0015)return;if(gap<.025)k='rack';lastHit=t;}
+ else{play(c,'drop',t+.03,.45+.3*x,900+2200*x,pan);play(c,'drop',t+.12,.3,1300,pan,1.15);play(c,'hit',t+.19,.07,2600,pan,.8);play(c,'drop',t+.24,.13,900,pan,.9);}}
+function snd(k,v,b){if(!set.snd||!ac||ac.state!=='running'||v<4)return;const t=ac.currentTime+late;if(k==='hit'){if(abs(t-lastHit)<.0015)return;lastHit=t;}
  voice(ac,k,v,t,max(-.6,min(.6,(P(b.x,b.y)[0]/cv.width-.5)*1.2)));}
 /* The winner's music: a chord that slides up with the words, then a few coins. */
 let party=null;
@@ -463,6 +470,7 @@ function frame(t){requestAnimationFrame(frame);const dt=min(.04,(t-pt)/1000||0);
  if(va){va.t+=dt;const k=min(1,va.t/.35),e=k*k*(3-2*k),v=va,m=(a,b)=>a+(b-a)*e;view(m(v.z0,v.z),m(v.u0,v.u),m(v.v0,v.v));if(k===1)va=null;}
  if(lensT&&t>lensT){lensT=0;dirty=true;}
  if(net&&net.ot&&can())sendLive();
+ if(ph==='aim'&&set.mark&&t-markT<4100)dirty=true;
  if(coins)drawCoins(dt);
  if(dirty){dirty=false;draw();}}
 /* ---- Input ---- */
@@ -513,10 +521,11 @@ addEventListener('keydown',e=>{if(!$('win').hidden){if([' ','Enter','Escape'].in
  if($('dlg').open||$('end').open||$('wait').open||!can()||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key,s=e.shiftKey?.03:.0012;
  if(k===' '&&document.activeElement.tagName==='BUTTON'&&document.activeElement!==se)return;
  const f={ArrowLeft:()=>nud(-s),ArrowRight:()=>nud(s),ArrowUp:()=>{pw=min(1,pw+.02);bar();},ArrowDown:()=>{pw=max(0,pw-.02);bar();},' ':shoot,w:()=>spn(sx,sy+.05),s:()=>spn(sx,sy-.05),a:()=>spn(sx-.05,sy),d:()=>spn(sx+.05,sy)}[k];if(f){e.preventDefault();f();}});
-const fill=()=>{$('mode').value=set.mode;$('opp').value=set.opp;$('guide').checked=set.guide;$('lens').value=set.loupe;$('lens').disabled=!set.guide;$('opp').disabled=set.mode==='free';$('nick').value=set.nick||'';if(net){$('mode').value=G.mode;$('opp').value='n';}$('nerr').textContent='';opts();};
+const fill=()=>{$('mode').value=set.mode;$('opp').value=set.opp;$('guide').checked=set.guide;$('mark').checked=set.mark;$('lens').value=set.loupe;$('lens').disabled=!set.guide;$('opp').disabled=set.mode==='free';$('nick').value=set.nick||'';if(net){$('mode').value=G.mode;$('opp').value='n';}$('nerr').textContent='';opts();};
 const opts=()=>{const n=$('mode').value!=='free'&&$('opp').value==='n';$('net').hidden=!n;$('new').textContent=net?'退出して新しく始める':n?'部屋を作る':'ゲーム開始';if(n)tables();};
 $('menu').onclick=()=>{fill();$('dlg').showModal();};$('close').onclick=()=>$('dlg').close();
 $('mode').onchange=()=>{$('opp').disabled=$('mode').value==='free';opts();};$('opp').onchange=opts;
+$('mark').onchange=()=>{set.mark=$('mark').checked;store.put();dirty=true;};
 $('guide').onchange=()=>{set.guide=$('guide').checked;$('lens').disabled=!set.guide;store.put();dirty=true;};
 $('lens').onchange=()=>{set.loupe=+$('lens').value;store.put();lensT=1e15;dirty=true;};
 $('dlg').onclose=()=>{if(lensT>1e14)lensT=performance.now()+2500;}; // show the new size for a moment
