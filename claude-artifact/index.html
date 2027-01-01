@@ -83,10 +83,11 @@ main{margin:0 2px}#tune{padding-top:4px}#tune button,#reel{height:44px}#dock{pad
 <div id="net" hidden><label for="nick">あなたの名前（相手に表示されます）</label><input id="nick" maxlength="12" autocomplete="off" placeholder="例：たろう">
 <label for="code">相手の部屋に入る</label><div class="in"><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4けたの番号"><button id="join">入る</button></div><div id="open"></div><p id="nerr" role="alert"></p></div>
 <label class="ck" for="guide"><input type="checkbox" id="guide" checked>狙いのガイド線を表示</label>
+<label for="lens">狙う所の拡大窓</label><select id="lens"><option value="0">オフ</option><option value="2">2倍</option><option value="3">3倍</option><option value="4">4倍</option><option value="6">6倍</option><option value="8">8倍</option></select>
 <div class="row"><button id="close">閉じる</button><button id="new" class="go">ゲーム開始</button></div>
 <details><summary>操作とルール</summary><ul>
 <li>台をタップするとその方向を狙う。狙いの線の近くをなぞると、ゆっくり細かく動く。</li>
-<li>リールを左右になぞると、さらに細かく調整できる。狙っている間は、当たる所が丸い窓に大きく映る。</li>
+<li>リールを左右になぞると、さらに細かく調整できる。狙っている間は、当たる所が丸い窓に大きく映る。倍率とオン・オフはメニューで選べる。</li>
 <li>「拡大」か2本指（マウスはホイール）でズーム。ショットすると全体に戻る。</li>
 <li>下のキューを右に引いて離すとショット。左端まで戻すと取り消し。</li>
 <li>白い球の絵で撞点を指定。上は押し球、下は引き球、左右はひねり。</li>
@@ -213,7 +214,7 @@ function* think(G,lvl){
  return best;}
 /* ---- Game state ---- */
 const store={get(){try{return JSON.parse(localStorage.getItem('pool-set'))||{};}catch{return{};}},put(){try{localStorage.setItem('pool-set',JSON.stringify(set));}catch{}}};
-const set=Object.assign({mode:'nine',opp:'1',guide:true,snd:true},store.get());
+const set=Object.assign({mode:'nine',opp:'1',guide:true,snd:true,lens:4},store.get());
 let net=null,rs=null;
 let G,ang=0,pw=0,sx=0,sy=0,ph='aim',ev,lg,drops=[],cpu=null,tm=0,wins=[0,0],drag=null,hist=[],saved=null,dirty=true,note='',bad=false;
 const ball=(n,x,y)=>{const a=random()*6.3,t=random()*.9,s=sin(t/2);return{n,x,y,on:true,vx:0,vy:0,wx:0,wy:0,wz:0,q:[cos(t/2),s*cos(a),s*sin(a),0]};};
@@ -328,7 +329,7 @@ const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),TX=[];
 for(let n=0;n<16;n++){const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,48,48);x.fillStyle='#111';x.font=`700 ${n>9?30:36}px Arial,sans-serif`;x.textAlign='center';x.textBaseline='middle';if(n)x.fillText(n,24,26);if(n===6||n===9)x.fillRect(15,40,18,3);TX.push(x.getImageData(0,0,48,48).data);}
 const sprites=new Map(),big=new Map();let lens=false;
 function sprite(b){const S=lens?big:sprites;let s=S.get(b.n);const key=b.q.join()+(lens?sc:'');if(s&&s.key===key)return s.c;
- const r=R*sc,N=Math.ceil(r)*2+2;if(!s){const c=document.createElement('canvas');c.width=c.height=N;s={c,x:c.getContext('2d'),im:null};s.im=s.x.createImageData(N,N);S.set(b.n,s);}
+ const r=R*sc,N=Math.ceil(r)*2+2;if(!s||s.c.width!==N){const c=document.createElement('canvas');c.width=c.height=N;s={c,x:c.getContext('2d'),im:null};s.im=s.x.createImageData(N,N);S.set(b.n,s);}
  s.key=key;const d=s.im.data,[w,x,y,z]=b.q,cl=hex(col(b.n)),T=TX[b.n],n=b.n;
  const m=[1-2*(y*y+z*z),2*(x*y+w*z),2*(x*z-w*y),2*(x*y-w*z),1-2*(x*x+z*z),2*(y*z+w*x),2*(x*z+w*y),2*(y*z-w*x),1-2*(x*x+y*y)];
  for(let j=0,o=0;j<N;j++)for(let i=0;i<N;i++,o+=4){const X=(i+.5-N/2)/r,Y=(j+.5-N/2)/r,l=X*X+Y*Y,e=(1-sqrt(l))*r+.5;if(e<=0){d[o+3]=0;continue;}
@@ -352,9 +353,9 @@ function guide(){const {c,dx,dy,hit,x,y}=cast();world(g);g.lineWidth=.35;g.strok
  g.setTransform(1,0,0,1,0,0);}
 let lensT=0,finger=null;
 function draw(){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);scene();
- const now=performance.now();if(!can()||!set.guide||drag==='ball'||(drag!=='aim'&&now>lensT))return;
- const k=cast(),q=P(k.x,k.y),want=30*dpr/R;if(sc>want*.7)return; // already big enough
- const r=min(68*dpr,cv.width*.2,cv.height*.24),e=r+5*dpr,cb=P(k.c.x,k.c.y),far=(x,y)=>min(hypot(x-q[0],y-q[1]),hypot(x-cb[0],y-cb[1]),finger?hypot(x-finger[0],y-finger[1]):1e9);
+ const now=performance.now();if(!can()||!set.guide||!set.lens||drag==='ball'||(drag!=='aim'&&now>lensT))return;
+ const k=cast(),q=P(k.x,k.y),want=base*set.lens;if(sc>want*.8)return; // the table itself is already about this big
+ const r=min(max(68*dpr,min(110*dpr,want*R*2.1)),cv.width*.24,cv.height*.24),e=r+5*dpr,cb=P(k.c.x,k.c.y),far=(x,y)=>min(hypot(x-q[0],y-q[1]),hypot(x-cb[0],y-cb[1]),finger?hypot(x-finger[0],y-finger[1]):1e9);
  const [x,y]=[[e,e],[cv.width-e,e],[e,cv.height-e],[cv.width-e,cv.height-e]].sort((a,b)=>far(...b)-far(...a))[0],o=[sc,OX,OY],u=unit(k.x+(k.hit?(k.hit.x-k.x)/2:0),k.y+(k.hit?(k.hit.y-k.y)/2:0));
  g.save();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#2f0a15';g.fill();g.clip();
  sc=want;OX=x-u[0]*sc;OY=y-u[1]*sc;lens=true;scene();lens=false;[sc,OX,OY]=o;g.restore();
@@ -443,11 +444,13 @@ for(const [id,s] of [['fl',-1],['fr',1]]){let iv;const b=$(id),stop=()=>clearInt
 addEventListener('keydown',e=>{if($('dlg').open||$('end').open||$('wait').open||!can()||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key,s=e.shiftKey?.03:.0012;
  if(k===' '&&document.activeElement.tagName==='BUTTON'&&document.activeElement!==se)return;
  const f={ArrowLeft:()=>nud(-s),ArrowRight:()=>nud(s),ArrowUp:()=>{pw=min(1,pw+.02);bar();},ArrowDown:()=>{pw=max(0,pw-.02);bar();},' ':shoot,w:()=>spn(sx,sy+.05),s:()=>spn(sx,sy-.05),a:()=>spn(sx-.05,sy),d:()=>spn(sx+.05,sy)}[k];if(f){e.preventDefault();f();}});
-const fill=()=>{$('mode').value=set.mode;$('opp').value=set.opp;$('guide').checked=set.guide;$('opp').disabled=set.mode==='free';$('nick').value=set.nick||'';if(net){$('mode').value=G.mode;$('opp').value='n';}$('nerr').textContent='';opts();};
+const fill=()=>{$('mode').value=set.mode;$('opp').value=set.opp;$('guide').checked=set.guide;$('lens').value=set.lens;$('lens').disabled=!set.guide;$('opp').disabled=set.mode==='free';$('nick').value=set.nick||'';if(net){$('mode').value=G.mode;$('opp').value='n';}$('nerr').textContent='';opts();};
 const opts=()=>{const n=$('mode').value!=='free'&&$('opp').value==='n';$('net').hidden=!n;$('new').textContent=net?'退出して新しく始める':n?'部屋を作る':'ゲーム開始';if(n)tables();};
 $('menu').onclick=()=>{fill();$('dlg').showModal();};$('close').onclick=()=>$('dlg').close();
 $('mode').onchange=()=>{$('opp').disabled=$('mode').value==='free';opts();};$('opp').onchange=opts;
-$('guide').onchange=()=>{set.guide=$('guide').checked;store.put();dirty=true;};
+$('guide').onchange=()=>{set.guide=$('guide').checked;$('lens').disabled=!set.guide;store.put();dirty=true;};
+$('lens').onchange=()=>{set.lens=+$('lens').value;store.put();lensT=1e15;dirty=true;};
+$('dlg').onclose=()=>{if(lensT>1e14)lensT=performance.now()+2500;}; // show the new size for a moment
 $('new').onclick=()=>{if(net)leave(true);if($('mode').value!=='free'&&$('opp').value==='n'){host();return;}
  const o=set.mode+set.opp;set.mode=$('mode').value;set.opp=$('opp').value;if(o!==set.mode+set.opp)wins=[0,0];store.put();$('dlg').close();rack();};
 $('ea').onclick=()=>{if(!net)return $('end').close();net.again=net.n;$('ea').disabled=true;$('ea').textContent='相手を待っています';net.r.presence({again:net.n}).catch(()=>{});rematch();};$('em').onclick=()=>{if(net){leave();return;}$('end').close();$('menu').click();};
