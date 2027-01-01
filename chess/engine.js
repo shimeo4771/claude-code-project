@@ -61,7 +61,7 @@ class Chess {
     }
     return out;
   }
-  make(m) { // false (and undone) when it leaves the own king in check
+  make(m, loose = false) { // false (and undone) when it leaves the own king in check, unless loose
     const b = this.b, me = this.turn, f = mFrom(m), t = mTo(m), fl = mFlag(m), p = b[f], cs = fl === EP ? t + (me ? -16 : 16) : t, cap = b[cs];
     this.stack.push([m, cap, this.castle, this.ep, this.half, this.lo, this.hi]);
     if (cap) this.take(cs); this.take(f); this.put(t, mPromo(m) ? mPromo(m) + me * 8 : p);
@@ -71,7 +71,7 @@ class Chess {
     if (fl === DOUBLE && [t - 1, t + 1].some(s => !(s & 136) && b[s] === 1 + (1 - me) * 8)) { this.ep = f + t >> 1; this.flip(Z_EP + this.ep); }
     this.half = cap || (p & 7) === 1 ? 0 : this.half + 1; if (me) this.full++;
     this.turn = 1 - me; this.flip(Z_TURN);
-    if (this.check(me)) { this.undo(); return false; }
+    if (!loose && this.check(me)) { this.undo(); return false; }
     return true;
   }
   undo() {
@@ -84,6 +84,10 @@ class Chess {
     return m;
   }
   legal() { return this.moves().filter(m => { if (!this.make(m)) return false; this.undo(); return true; }); }
+  // Under the loose rule a player may overlook a threat to the king, which can then be taken.
+  options(loose) { return loose ? this.gone() ? [] : this.moves() : this.legal(); }
+  gone() { const k = this.kings[this.turn]; return this.b[k] !== 6 + this.turn * 8; }
+  kingCatch() { const k = this.kings[1 - this.turn]; return this.moves(true).find(m => mTo(m) === k) || 0; }
   repeats() { let n = 0; for (let i = this.stack.length - 2, k = this.half - 2; i >= 0 && k >= 0; i -= 2, k -= 2) if (this.stack[i][5] === this.lo && this.stack[i][6] === this.hi) n++; return n; }
   bare(side) { return !this.b.some((p, s) => !(s & 136) && p && p >> 3 === side && (p & 7) !== 6); }
   dead() { // no one can ever mate
@@ -92,6 +96,8 @@ class Chess {
     const col = ([, s]) => (s >> 4) + s & 1; return l.every(x => (x[0] & 7) === 3 && col(x) === col(l[0]));
   }
   result() { // null, or {r: reason, w: winner or -1}
+    if (this.gone()) return { r: 'king', w: 1 - this.turn };
+    if (this.check(1 - this.turn)) return null; // the king can be taken: play on and see
     if (!this.legal().length) return this.check() ? { r: 'mate', w: 1 - this.turn } : { r: 'stale', w: -1 };
     if (this.dead()) return { r: 'dead', w: -1 }; if (this.repeats() >= 2) return { r: 'three', w: -1 }; if (this.half >= 100) return { r: 'fifty', w: -1 };
     return null;
@@ -105,7 +111,7 @@ class Chess {
       const q = !same.length ? '' : !same.some(x => (x & 15) === (f & 15)) ? sqName(f)[0] : !same.some(x => x >> 4 === f >> 4) ? sqName(f)[1] : sqName(f);
       s = '..NBRQK'[k] + q + (cap ? 'x' : '') + sqName(t);
     }
-    this.make(m); if (this.check()) s += this.legal().length ? '+' : '#'; this.undo(); return s;
+    this.make(m, true); if (this.gone()) s += '#'; else if (this.check()) s += this.legal().length || this.check(1 - this.turn) ? '+' : '#'; this.undo(); return s;
   }
 }
 
@@ -192,6 +198,7 @@ function search(g, d, a, z, ply, nul) {
 // Levels 1-3 look a fixed, short way ahead and misjudge a little; 4 and 5 think for a set time.
 const LEVELS = [null, { d: 1, err: 170, slip: .3 }, { d: 2, err: 75, slip: .1 }, { d: 3, err: 28, slip: 0 }, { ms: 500 }, { ms: 2200 }];
 function think(g, level) {
+  const prize = g.kingCatch(); if (prize) return { m: prize, s: MATE, d: 1 };
   const L = LEVELS[level], root = g.legal(), ply0 = g.stack.length; nodes = 0; killers.fill(0); for (let i = 0; i < heur.length; i++) heur[i] >>= 3;
   if (!root.length) return null; if (root.length === 1) return { m: root[0], s: 0, d: 0 };
   if (L.d) {
@@ -217,4 +224,4 @@ function think(g, level) {
   return best;
 }
 if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope)
-  onmessage = ({ data: { id, moves, level } }) => { const g = new Chess(); for (const m of moves) g.make(m); const r = think(g, level); postMessage({ id, m: r && r.m, s: r && r.s, d: r && r.d, nodes }); };
+  onmessage = ({ data: { id, moves, level } }) => { const g = new Chess(); for (const m of moves) g.make(m, true); const r = think(g, level); postMessage({ id, m: r && r.m, s: r && r.s, d: r && r.d, nodes }); };
