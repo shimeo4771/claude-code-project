@@ -4,6 +4,7 @@
 - チェス：https://shimeo4771.github.io/claude-code-project/chess/
 - 将棋：https://shimeo4771.github.io/claude-code-project/shogi/
 - SHORT FUSE：https://shimeo4771.github.io/claude-code-project/uso/
+- ヘンテコ積み：https://shimeo4771.github.io/claude-code-project/tsumi/
 - 〆〆会社：https://shimeo4771.github.io/claude-code-project/shimeshime/
 
 ## ビリヤード対戦
@@ -32,6 +33,14 @@
 
 - `shogi/index.html` 画面と対局の進行
 - `shogi/engine.js` ルールと思考エンジン
+
+## ヘンテコ積み
+
+変な物を順番に台へ積み、落とした人から抜けていくゲームです。2〜5人で、コンピューター戦、1台を回して遊ぶ対戦、4けたの番号を使ったオンライン対戦ができます。
+
+- `tsumi/index.html` 画面、音、オンライン対戦
+- `tsumi/engine.js` 物の動き、ルール、コンピューターの考え方
+- `tsumi/pieces.js` 積む物の絵と形（まとめて大きさを変えるのは `K`）
 
 ## SHORT FUSE
 
