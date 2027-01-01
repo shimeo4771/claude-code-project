@@ -158,7 +158,7 @@ body.duel:not(.d3) #table{background:radial-gradient(#6b1a1c,#25070b);animation:
 <div class="row"><button id="wx">やめる</button><button id="inv" hidden>招待リンクを送る</button></div><div class="row" id="srow" hidden><button id="start" class="go">この人数で始める</button></div></dialog>
 <dialog id="shop" aria-labelledby="sh"><div class="top"><h2 id="sh">店</h2><span id="sc"></span></div><div id="try"></div><div class="tabs" id="st"></div><div class="mb" id="si"></div><p id="sm" role="status"></p><div class="row"><button id="sx">閉じる</button><button id="sb" class="go"></button></div></dialog>
 <dialog id="end"><div id="ef"></div><h2 id="et"></h2><p id="ed"></p><button id="ec"></button><div class="row"><button id="em">メニュー</button><button id="ea" class="go">もう一度</button></div></dialog>
-<script src="three.min.js"></script><script src="shop.js?v=2"></script><script src="stage.js?v=6"></script><script src="music.js?v=3"></script><script src="../peerjs.min.js"></script><script src="../net.js?v=3"></script><script src="engine.js?v=6"></script>
+<script src="three.min.js"></script><script src="shop.js?v=2"></script><script src="stage.js?v=6"></script><script src="music.js?v=4"></script><script src="../peerjs.min.js"></script><script src="../net.js?v=3"></script><script src="engine.js?v=6"></script>
 <script>
 {
 const $=i=>document.getElementById(i),load=(s,k)=>{try{return JSON.parse(s.getItem(k));}catch{return null;}},save=(s,k,v)=>{try{v?s.setItem(k,JSON.stringify(v)):s.removeItem(k);}catch{}};
@@ -229,20 +229,29 @@ const EMOS=[['煽る',{liar:['はいウソ〜！','laugh'],shown:['顔に出て�
  ['きもち',{doki:['どきどき！','doki'],doubt:['うそでしょ？','doubt'],fear:['ひぃぃ……','fear'],mad:['むかつく！','mad'],cry:['ひどいよぉ','cry'],yay:['やったー！','yay'],phew:['たすかった〜','cry'],love:['だいすき！','love'],dizzy:['酔っぱらった〜','dizzy'],sleep:['はやくして〜','sleep']}]];
 const EMO=Object.assign({},...EMOS.map(x=>x[1]));
 /* ---- 音 ---- */
-let ac,bgm=null;addEventListener('pointerdown',()=>{try{ac??=new AudioContext();if(ac.state!=='running')ac.resume();music();}catch{}});
+let ac,bgm=null,fx=null,stuck=false,wakeT=0,clock=[0,0];
+/* iPhone は電話や別アプリのあとで音を止め、再開に失敗したり、鳴っているふりのまま止まったりする。
+   触るたびに確かめ、だめなら次に触ったときに音の仕組みごと作り直す */
+function wake(){try{
+ if(ac&&ac.state==='running'&&clock[0]===ac.currentTime&&performance.now()-clock[1]>400)stuck=true;
+ if(stuck||ac?.state==='closed'){bgm?.on(false);bgm=null;ac.close?.().catch(()=>{});ac=null;stuck=false;}
+ if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();fx=ac.createGain();fx.gain.value=.9;const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=8;c.attack.value=.002;c.release.value=.12;fx.connect(c).connect(ac.destination);clock=[-1,0];}
+ const a=ac;if(a.state!=='running'){a.resume().catch(()=>{});clearTimeout(wakeT);wakeT=setTimeout(()=>{if(ac===a&&a.state!=='running'&&!document.hidden)stuck=true;},700);}else if(performance.now()-clock[1]>400)clock=[a.currentTime,performance.now()];
+ music();}catch{}}
+for(const e of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(e,wake,{passive:true,capture:true});
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume().catch(()=>{});}); // 画面を閉じたら止める
 function music(){if(!ac||!window.Music)return;if(set.bgm)bgm??=Music(ac);bgm?.on(set.bgm);score();}
 const score=()=>bgm?.mood(!V?'play':V.phase==='eat'||V.phase==='reveal'&&hush?'tense':V.phase==='result'&&(hush||V.ate?.hot)?'sip':V.phase==='over'?'end':V.duel?'duel':'play');
-function tone(t,f,d,g=.12,type='sine',to=f){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d);}
-function hiss(t,d,f,g){const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain();s.buffer=b;q.type='bandpass';q.frequency.value=f;v.gain.value=g;s.connect(q).connect(v).connect(ac.destination);s.start(t);}
-function sound(k,n=0){if(!set.snd||ac?.state!=='running')return;const t=ac.currentTime+.01;
+function tone(t,f,d,g=.12,type='sine',to=f){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(fx);o.start(t);o.stop(t+d);}
+function hiss(t,d,f,g){const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain();s.buffer=b;q.type='bandpass';q.frequency.value=f;v.gain.value=g;s.connect(q).connect(v).connect(fx);s.start(t);}
+function sound(k,n=0){if(!set.snd||ac?.state!=='running')return;const t=ac.currentTime+.01;if(k!=='deal')bgm?.duck(k==='sip'?2.2:k==='hot'||k==='duel'?1.6:.45);
  if(k==='noren'){for(const d of[.05,.14,.3])hiss(t+d,.05,3800,1);tone(t+.34,118,1.1,.07,'sawtooth',116);}if(k==='slam'){tone(t,150,.28,.5,'sine',40);hiss(t,.12,500,1.4);}
- if(k==='play'){hiss(t,.09,1900,.7);tone(t+.46,130,.14,.3,'sine',55);}if(k==='deal')for(let i=0;i<5;i++)hiss(t+i*.13,.07,2300,.45);
+ if(k==='play'){hiss(t,.09,1900,.7);tone(t+.46,130,.14,.3,'sine',55);}if(k==='deal')for(let i=0;i<5;i++)hiss(t+i*.13,.07,2300,1.1);
  if(k==='call'){hiss(t,.3,900,1.2);tone(t+.24,140,.35,.5,'sine',38);tone(t,300,.22,.16,'square',520);tone(t+.05,150,.3,.25,'triangle',90);for(let i=0;i<n;i++)hiss(t+1.67+i*.5,.11,1500,.9);}if(k==='reveal'){tone(t,196,.35,.13,'triangle');tone(t,277,.35,.1,'triangle');}
  if(k==='sip'){hiss(t+.42,.3,4200,1.6);for(let i=0;i<34;i++)hiss(t+.5+i*.054,.06,3200+Math.random()*3600,.35+i*.016);for(let i=0;i<9;i++)tone(t+.6+i*.2*(1-i*.028),900,.04,.07,'square');}
  if(k==='safe'){hiss(t,.25,1800,.8);tone(t+.06,300,.14,.3,'sine',900);tone(t+.24,660,.14);tone(t+.37,880,.25);}if(k==='hot'){hiss(t,1.3,130,5);hiss(t,.35,900,1.6);tone(t,110,1.1,.6,'sine',26);for(let i=0;i<6;i++)hiss(t+.5+i*.13,.06,500+Math.random()*900,.5);}
  if(k.startsWith('emo-'))({taunt(){for(let i=0;i<5;i++)tone(t+i*.09,i%2?420:560,.08,.1,'square');},laugh(){for(let i=0;i<5;i++)tone(t+i*.11,520-i*40,.08,.13,'triangle',380-i*30);},doubt(){tone(t,260,.35,.14,'triangle',430);},fear(){for(let i=0;i<7;i++)tone(t+i*.06,880+(i%2)*90,.05,.06);},mad(){tone(t,130,.35,.16,'sawtooth',90);},doki(){for(let i=0;i<3;i++){tone(t+i*.6,120,.13,.4,'sine',60);tone(t+i*.6+.17,105,.15,.34,'sine',52);}},yay(){[523,659,784].forEach((f,i)=>tone(t+i*.08,f,.16,.12,'triangle'));},love(){tone(t,660,.2,.1,'sine',880);tone(t+.2,880,.35,.1,'sine',1100);},away(){[780,880,780,990].forEach((f,i)=>tone(t+i*.15,f,.13,.07));},gik(){tone(t,900,.07,.14,'square');tone(t+.09,220,.3,.14,'sawtooth',140);},sleep(){for(let i=0;i<2;i++)tone(t+i*.6,95,.45,.14,'sawtooth',65);},dizzy(){for(let i=0;i<5;i++)tone(t+i*.16,i%2?300:420,.18,.09,'triangle',i%2?420:300);},cry(){tone(t,620,.3,.11,'triangle',440);tone(t+.33,560,.4,.11,'triangle',330);}})[k.slice(4)]?.();
- if(k==='over')[523,659,784,1047].forEach((f,i)=>tone(t+i*.13,f,.3,.13,'triangle'));if(k==='turn')tone(t,740,.16,.07);if(k==='duel'){for(const d of[0,.95]){tone(t+d,82,.9,.5,'sine',36);hiss(t+d,.35,700,1.6);tone(t+d,233,.7,.08,'sawtooth',220);tone(t+d,277,.7,.08,'sawtooth',262);}for(let i=0;i<16;i++)hiss(t+1.1+i*.05,.05,900+i*140,.2+i*.05);tone(t+1.9,65,1.6,.7,'sine',30);hiss(t+1.9,1.1,380,2.6);for(const f of[131,156,185,262])tone(t+1.9,f,1.4,.09,'sawtooth',f*.985);}if(k==='coin'){tone(t,1319,.05,.07,'square');tone(t+.05,1976,.16,.06,'square');}if(k==='buy'){[988,1319,1568,2093].forEach((f,i)=>tone(t+i*.07,f,.14,.08,'square'));}}
+ if(k==='over')[523,659,784,1047].forEach((f,i)=>tone(t+i*.13,f,.3,.13,'triangle'));if(k==='turn'){tone(t,740,.16,.2);tone(t+.1,988,.2,.2);}if(k==='duel'){for(const d of[0,.95]){tone(t+d,82,.9,.5,'sine',36);hiss(t+d,.35,700,1.6);tone(t+d,233,.7,.08,'sawtooth',220);tone(t+d,277,.7,.08,'sawtooth',262);}for(let i=0;i<16;i++)hiss(t+1.1+i*.05,.05,900+i*140,.2+i*.05);tone(t+1.9,65,1.6,.7,'sine',30);hiss(t+1.9,1.1,380,2.6);for(const f of[131,156,185,262])tone(t+1.9,f,1.4,.09,'sawtooth',f*.985);}if(k==='coin'){tone(t,1319,.05,.14,'square');tone(t+.05,1976,.16,.13,'square');}if(k==='buy'){[988,1319,1568,2093].forEach((f,i)=>tone(t+i*.07,f,.14,.08,'square'));}}
 /* ---- 状態 ----
    G：ルール本体（自分が部屋の主か、コンピューター戦のときだけ持つ）。V：自分に見える局面。 */
 let G=null,V=null,who=[],timer=0,sel=new Set(),heard=-1,net=null,lvl=2;

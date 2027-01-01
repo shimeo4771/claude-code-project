@@ -135,7 +135,12 @@ const cm=u=>Math.max(0,Math.round(-u/4));
 for(const p of P){const X=p.outline.map(q=>q[0]),Y=p.outline.map(q=>q[1]);p.bx=(Math.min(...X)+Math.max(...X))/2;p.by=(Math.min(...Y)+Math.max(...Y))/2;p.sz=Math.max(Math.max(...X)-Math.min(...X),Math.max(...Y)-Math.min(...Y));}
 
 /* ---- 音 ---- */
-let ac,noise;const wake=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});}catch{}};
+let ac,noise,stuck=false,wakeT=0,clock=[0,0];
+/* iPhone は電話や別アプリのあとで音が止まったままになることがある。触るたびに確かめ、だめなら作り直す */
+function wake(){try{if(ac&&ac.state==='running'&&clock[0]===ac.currentTime&&performance.now()-clock[1]>400)stuck=true;
+ if(stuck||ac?.state==='closed'){ac.close?.().catch(()=>{});ac=null;stuck=false;}
+ if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();clock=[-1,0];}
+ const a=ac;if(a.state!=='running'){a.resume().catch(()=>{});clearTimeout(wakeT);wakeT=setTimeout(()=>{if(ac===a&&a.state!=='running'&&!document.hidden)stuck=true;},700);}else if(performance.now()-clock[1]>400)clock=[a.currentTime,performance.now()];}catch{}}
 for(const e of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(e,wake,{passive:true});
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume().catch(()=>{});});
 function tone(t,f,d,g=.12,type='sine',to=f){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(g,t+.006);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d+.02);}
