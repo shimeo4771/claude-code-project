@@ -41,7 +41,7 @@ const css = `@font-face{font-family:U;font-weight:400;src:url(file://${F}/BIZUDP
 .pt{break-inside:avoid;background:var(--p);padding:2.5mm 4mm;margin-bottom:2.5mm;display:flex;gap:6mm;align-items:center;justify-content:space-between}.pt>div:first-child{flex:1;min-width:0}.pt h4{font-size:11.5pt}.pt .fig,.ex .fig{flex:none;max-width:82mm;background:#fff}.pt .fig{padding:1.5mm}
 .ex{break-inside:avoid;border:.25mm solid #999;margin-bottom:3mm}.eq{display:flex;gap:4mm;padding:2mm 4mm;border-bottom:.2mm solid #999}.eq>b{color:var(--b);white-space:nowrap}.eb{display:flex;gap:6mm;padding:2mm 4mm;justify-content:space-between;align-items:center}.eb>div:first-child{flex:1;min-width:0}.ea b{color:#c0341d}
 .mk{break-inside:avoid}.mk td,.mk th{border:.2mm solid #999;padding:1.2mm 2.5mm;text-align:left;font-size:10pt;vertical-align:middle}.mk th{background:#f3f3f3}.mk td:last-child{width:45%}.br{break-inside:avoid;border:.4mm solid var(--b);padding:2.5mm 4mm;margin-top:4mm}.br b{color:var(--b)}
-.st:has(.fr),.ea:has(.fr){margin:.7mm 0}.a .st:has(.fr),.av:has(.fr){margin:1.2mm 0}
+.st:has(.fr),.ea:has(.fr){margin:.7mm 0}.a .st:has(.fr),.av:has(.fr){margin:.5mm 0}
 .cols{columns:2;column-gap:9mm}.a{break-inside:avoid;display:grid;grid-template-columns:8mm 1fr;padding:1mm 0;border-bottom:.15mm solid #ccc;font-size:10pt;line-height:1.55}.av{color:#c0341d;font-weight:700;font-size:11pt}.av small{color:#444;font-weight:400;margin-left:3mm}`;
 (async () => {
   const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 794, height: 1123 } });
