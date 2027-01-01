@@ -1,6 +1,7 @@
 /* 化かし食堂：ルールとコンピューターの考え方。画面には触らない。
-   カードは 'AS' のように、A・K・Q（6枚ずつ）か W（何にでもなるジョーカー、2枚）と、飾りのマークの2文字。 */
+   カードは 'AS' のように、A・K・Q（6枚ずつ。5人が生きているあいだは8枚ずつ）か W（何にでもなるジョーカー、2枚）と、飾りのマークの2文字。 */
 const USO_RANKS = ['A', 'K', 'Q'], USO_PUFFS = 6;
+const usoEach = live => live > 4 ? 8 : 6; // A・K・Q それぞれの枚数
 const usoRnd = n => Math.floor(Math.random() * n);
 
 class Uso {
@@ -12,7 +13,8 @@ class Uso {
     this.deal(usoRnd(names.length));
   }
   deal(first) {
-    const deck = [...USO_RANKS.flatMap(r => [...'SHDCSH'].map(s => r + s)), 'WR', 'WB'];
+    const each = usoEach(this.p.filter(q => !q.out).length);
+    const deck = [...USO_RANKS.flatMap(r => [...'SHDCSHDC'.slice(0, each)].map(s => r + s)), 'WR', 'WB'];
     for (let i = deck.length - 1; i > 0; i--) { const j = usoRnd(i + 1); [deck[i], deck[j]] = [deck[j], deck[i]]; }
     this.rank = USO_RANKS[usoRnd(3)];
     const order = c => c[0] === this.rank ? 0 : c[0] === 'W' ? 1 : 2 + USO_RANKS.indexOf(c[0]);
@@ -76,11 +78,11 @@ class Uso {
   }
 }
 
-/* x枚以上が本物である確率（15枚のうち k 枚が本物のとき、5枚引いて） */
-function usoChance(k, x) {
-  const c = (n, r) => { if (r < 0 || r > n) return 0; let v = 1; for (let i = 1; i <= r; i++) v = v * (n - r + i) / i; return v; };
-  let s = 0; for (let i = x; i <= 5; i++) s += c(k, i) * c(15 - k, 5 - i);
-  return s / c(15, 5);
+/* x枚以上が本物である確率（自分の手札をのぞく n 枚のうち k 枚が本物のとき、5枚引いて） */
+function usoChance(k, x, n = 15) {
+  const c = (m, r) => { if (r < 0 || r > m) return 0; let v = 1; for (let i = 1; i <= r; i++) v = v * (m - r + i) / i; return v; };
+  let s = 0; for (let i = x; i <= 5; i++) s += c(k, i) * c(n - k, 5 - i);
+  return s / c(n, 5);
 }
 /* コンピューターの手。自分の席から見えること（view）だけで決める。level：1 やさしい、2 ふつう、3 つよい */
 function usoBot(v, level) {
@@ -90,8 +92,9 @@ function usoBot(v, level) {
   const good = [], junk = []; v.hand.forEach((c, i) => (real(c) ? good : junk).push(i));
   const last = v.plays.at(-1);
   if (last) {
+    const each = usoEach(v.p.filter(q => !q.out).length);
     const claimed = v.plays.filter(x => x.by === last.by).reduce((s, x) => s + x.n, 0);
-    const doubt = 1 - usoChance(8 - v.dealt.filter(real).length, claimed);
+    const doubt = 1 - usoChance(each + 2 - v.dealt.filter(real).length, claimed, each * 3 - 3);
     const noise = (Math.random() - .5) * [0, .9, .4, .15][level];
     if (doubt >= .999 && level > 1 || doubt + noise > (good.length ? .62 : .42)) return { t: 'call' };
   }
