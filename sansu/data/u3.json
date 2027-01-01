@@ -1,0 +1,295 @@
+{
+ "title": "計算の順序とくふう",
+ "goal": "計算の順序ときまりを使い、正しく楽に計算します。□や文字xの式も確かめます。",
+ "points": [
+  {
+   "heading": "順序は「かっこの中 → ×と÷ → ＋と－」",
+   "body": "100円のパン1個と80円のジュース3本の代金は\n100 + 80 × 3 = 100 + 240 = 340（円）です。\n**80 × 3 は「3本分の代金」というひとまとまり**なので、先に計算します。先にたしたいときは、かっこをつけます。×と÷だけ、＋と－だけの式は、左から順に計算します。",
+   "fig": "<svg style='min-width:192px' width='192' height='112' viewBox='0 0 192 112'><text x='46' y='20' font-size='14' text-anchor='middle' fill='#1a1a1a'>100</text><text x='78' y='20' font-size='14' text-anchor='middle' fill='#1a1a1a'>＋</text><text x='112' y='20' font-size='14' text-anchor='middle' fill='#1a1a1a'>80</text><text x='142' y='20' font-size='14' text-anchor='middle' fill='#1a1a1a'>×</text><text x='170' y='20' font-size='14' text-anchor='middle' fill='#1a1a1a'>3</text><path d='M98 27 v6 H180 v-6' fill='none' stroke='#14588f' stroke-width='1.5'/><text x='139' y='50' font-size='13' text-anchor='middle' fill='#14588f' font-weight='700'>① 240円</text><path d='M30 27 V60 H139 V56' fill='none' stroke='#1a1a1a' stroke-width='1.3'/><line x1='84' y1='60' x2='84' y2='68' stroke='#1a1a1a' stroke-width='1.3'/><text x='84' y='86' font-size='13' text-anchor='middle' fill='#1a1a1a'>② 100＋240</text><text x='84' y='105' font-size='12' text-anchor='middle' fill='#1a1a1a'>パン1個とジュース3本の代金</text></svg>"
+  },
+  {
+   "heading": "順番を変えてよい計算",
+   "body": "**交かんのきまり**　a + b = b + a、　a × b = b × a\n**結合のきまり**　(a + b) + c = a + (b + c)\n　　　　　　　(a × b) × c = a × (b × c)\n右の図は、たてに数えても横に数えても同じ個数です。だから、かける順番を変えても答えは同じです。ひき算とわり算では使えません。",
+   "fig": "<svg style='min-width:200px' width='200' height='112' viewBox='0 0 200 112'><circle cx='40' cy='20' r='7' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><circle cx='40' cy='44' r='7' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><circle cx='40' cy='68' r='7' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><circle cx='70' cy='20' r='7' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><circle cx='70' cy='44' r='7' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><circle cx='70' cy='68' r='7' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><circle cx='100' cy='20' r='7' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><circle cx='100' cy='44' r='7' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><circle cx='100' cy='68' r='7' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><circle cx='130' cy='20' r='7' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><circle cx='130' cy='44' r='7' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><circle cx='130' cy='68' r='7' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><circle cx='160' cy='20' r='7' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><circle cx='160' cy='44' r='7' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><circle cx='160' cy='68' r='7' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><rect x='27' y='7' width='26' height='74' rx='10' fill='none' stroke='#14588f' stroke-width='1.8'/><text x='100' y='102' font-size='13' text-anchor='middle' fill='#1a1a1a'>3個ずつ5列 ＝ 5個ずつ3行</text></svg>"
+  },
+  {
+   "heading": "分配のきまり",
+   "body": "(a + b) × c = a × c + b × c\n(a － b) × c = a × c － b × c\n右の長方形は、全体で見ると (10 + 4) × 6、2つに分けて見ると 10 × 6 + 4 × 6 です。**同じ面積なので、答えも同じ**です。",
+   "fig": "<svg style='min-width:250px' width='250' height='132' viewBox='0 0 250 132'><text x='110' y='16' font-size='13' text-anchor='middle' fill='#1a1a1a'>10</text><text x='208' y='16' font-size='13' text-anchor='middle' fill='#1a1a1a'>4</text><line x1='40' y1='22' x2='180' y2='22' stroke='#14588f' stroke-width='1.3'/><line x1='180' y1='18' x2='180' y2='26' stroke='#14588f' stroke-width='1.3'/><line x1='40' y1='18' x2='40' y2='26' stroke='#14588f' stroke-width='1.3'/><line x1='180' y1='22' x2='236' y2='22' stroke='#14588f' stroke-width='1.3'/><line x1='236' y1='18' x2='236' y2='26' stroke='#14588f' stroke-width='1.3'/><rect x='40' y='32' width='140' height='84' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.3'/><rect x='180' y='32' width='56' height='84' fill='#fff' stroke='#1a1a1a' stroke-width='1.3'/><text x='110' y='79' font-size='13' text-anchor='middle' fill='#1a1a1a'>10×6</text><text x='208' y='79' font-size='13' text-anchor='middle' fill='#1a1a1a'>4×6</text><text x='24' y='79' font-size='13' text-anchor='middle' fill='#1a1a1a'>6</text></svg>"
+  },
+  {
+   "heading": "□は、逆の計算で求める",
+   "body": "□ × 6 = 42 は、6倍する前にもどして\n□ = 42 ÷ 6 = 7 です。\n□が後ろにあるひき算とわり算は、注意が必要です。\n20 － □ = 8 → □ = 20 － 8 = 12\n18 ÷ □ = 3 → □ = 18 ÷ 3 = 6",
+   "fig": "<svg style='min-width:210px' width='210' height='96' viewBox='0 0 210 96'><rect x='14' y='32' width='44' height='32' fill='#fff' stroke='#1a1a1a' stroke-width='1.3'/><text x='36' y='53' font-size='14' text-anchor='middle' fill='#1a1a1a'>□</text><rect x='152' y='32' width='44' height='32' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.3'/><text x='174' y='53' font-size='14' text-anchor='middle' fill='#1a1a1a'>42</text><line x1='64' y1='40' x2='140' y2='40' stroke='#1a1a1a' stroke-width='1.3'/><polygon points='146,40 138,36 138,44' fill='#1a1a1a'/><text x='105' y='30' font-size='13' text-anchor='middle' fill='#1a1a1a'>×6</text><line x1='146' y1='56' x2='70' y2='56' stroke='#14588f' stroke-width='1.3'/><polygon points='64,56 72,52 72,60' fill='#14588f'/><text x='105' y='76' font-size='13' text-anchor='middle' fill='#14588f' font-weight='700'>÷6</text></svg>"
+  },
+  {
+   "heading": "文字xを使った式",
+   "body": "いろいろに変わる数や、まだわからない数は、xやyで表せます。1冊x円のノート5冊の代金がy円なら\nx × 5 = y です。xに数をあてはめて計算すると、それに対応するyの値がわかります。",
+   "fig": "<svg style='min-width:232px' width='232' height='84' viewBox='0 0 232 84'><rect x='8' y='10' width='216' height='64' fill='#fff' stroke='#1a1a1a' stroke-width='1.3'/><rect x='8' y='10' width='78' height='64' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.3'/><line x1='8' y1='42' x2='224' y2='42' stroke='#1a1a1a' stroke-width='1.3'/><text x='109' y='31' font-size='13' text-anchor='middle' fill='#1a1a1a'>100</text><text x='109' y='63' font-size='13' text-anchor='middle' fill='#1a1a1a'>500</text><line x1='132' y1='10' x2='132' y2='74' stroke='#1a1a1a' stroke-width='1.3'/><text x='155' y='31' font-size='13' text-anchor='middle' fill='#1a1a1a'>110</text><text x='155' y='63' font-size='13' text-anchor='middle' fill='#1a1a1a'>550</text><line x1='178' y1='10' x2='178' y2='74' stroke='#1a1a1a' stroke-width='1.3'/><text x='201' y='31' font-size='13' text-anchor='middle' fill='#1a1a1a'>120</text><text x='201' y='63' font-size='13' text-anchor='middle' fill='#1a1a1a'>600</text><text x='47' y='31' font-size='13' text-anchor='middle' fill='#1a1a1a'>x（円）</text><text x='47' y='63' font-size='13' text-anchor='middle' fill='#1a1a1a'>y（円）</text></svg>"
+  }
+ ],
+ "examples": [
+  {
+   "q": "40 － (3 + 5) × 4 を計算しましょう。",
+   "steps": [
+    "かっこの中を先に計算して　40 － 8 × 4",
+    "かけ算を先に計算して　40 － 32"
+   ],
+   "answer": "8",
+   "fig": ""
+  },
+  {
+   "q": "くふうして計算しましょう。　(1) 25 × 17 × 4　　(2) 98 × 6",
+   "steps": [
+    "(1) 25 × 4 = 100 を先に作ります。　25 × 4 × 17 = 100 × 17",
+    "(2) 98 を 100 － 2 と見ます。　(100 － 2) × 6 = 600 － 12"
+   ],
+   "answer": "(1) 1700　　(2) 588",
+   "fig": ""
+  },
+  {
+   "q": "□ × 7 + 8 = 50 の□にあてはまる数を求めましょう。",
+   "steps": [
+    "最後にした計算から、順にもどします。",
+    "8をたす前は　50 － 8 = 42",
+    "7をかける前は　42 ÷ 7 = 6"
+   ],
+   "answer": "6",
+   "fig": "<svg style='min-width:262px' width='262' height='90' viewBox='0 0 262 90'><rect x='6' y='30' width='40' height='30' fill='#fff' stroke='#1a1a1a' stroke-width='1.3'/><text x='26' y='50' font-size='14' text-anchor='middle' fill='#1a1a1a'>□</text><rect x='111' y='30' width='40' height='30' fill='#fff' stroke='#1a1a1a' stroke-width='1.3'/><rect x='216' y='30' width='40' height='30' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.3'/><text x='236' y='50' font-size='14' text-anchor='middle' fill='#1a1a1a'>50</text><line x1='50' y1='38' x2='101' y2='38' stroke='#1a1a1a' stroke-width='1.3'/><polygon points='107,38 99,34 99,42' fill='#1a1a1a'/><line x1='155' y1='38' x2='206' y2='38' stroke='#1a1a1a' stroke-width='1.3'/><polygon points='212,38 204,34 204,42' fill='#1a1a1a'/><text x='78' y='28' font-size='13' text-anchor='middle' fill='#1a1a1a'>×7</text><text x='183' y='28' font-size='13' text-anchor='middle' fill='#1a1a1a'>＋8</text><line x1='107' y1='53' x2='56' y2='53' stroke='#14588f' stroke-width='1.3'/><polygon points='50,53 58,49 58,57' fill='#14588f'/><line x1='212' y1='53' x2='161' y2='53' stroke='#14588f' stroke-width='1.3'/><polygon points='155,53 163,49 163,57' fill='#14588f'/><text x='78' y='74' font-size='13' text-anchor='middle' fill='#14588f' font-weight='700'>÷7</text><text x='183' y='74' font-size='13' text-anchor='middle' fill='#14588f' font-weight='700'>－8</text></svg>"
+  },
+  {
+   "q": "1本x円のペン4本と、80円の消しゴム1個を買います。代金をy円とします。\n(1) xとyの関係を表す式は？　(2) xの値が120のときのyの値は？",
+   "steps": [
+    "(1) ペンの代金 + 消しゴムの代金 = 全部の代金",
+    "(2) xに120をあてはめて　120 × 4 + 80"
+   ],
+   "answer": "(1) x × 4 + 80 = y　　(2) 560",
+   "fig": "<svg style='min-width:280px' width='280' height='84' viewBox='0 0 280 84'><path d='M10 30 v-6 H270 v6' fill='none' stroke='#1a1a1a' stroke-width='1.3'/><text x='140' y='16' font-size='13' text-anchor='middle' fill='#1a1a1a'>y円</text><rect x='10' y='34' width='50' height='26' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.3'/><text x='35' y='52' font-size='13' text-anchor='middle' fill='#1a1a1a'>x円</text><rect x='60' y='34' width='50' height='26' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.3'/><text x='85' y='52' font-size='13' text-anchor='middle' fill='#1a1a1a'>x円</text><rect x='110' y='34' width='50' height='26' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.3'/><text x='135' y='52' font-size='13' text-anchor='middle' fill='#1a1a1a'>x円</text><rect x='160' y='34' width='50' height='26' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.3'/><text x='185' y='52' font-size='13' text-anchor='middle' fill='#1a1a1a'>x円</text><rect x='210' y='34' width='60' height='26' fill='#fff' stroke='#1a1a1a' stroke-width='1.3'/><text x='240' y='52' font-size='13' text-anchor='middle' fill='#1a1a1a'>80円</text><path d='M10 63 v6 H209 v-6' fill='none' stroke='#1a1a1a' stroke-width='1.5'/><text x='110' y='83' font-size='12' text-anchor='middle' fill='#1a1a1a'>ペン4本</text></svg>"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "12 + 8 × 2 = 20 × 2 = 40",
+   "right": "12 + 16 = 28",
+   "why": "たし算よりかけ算が先です。左から順に計算するのは、＋と－だけ、×と÷だけのときです。"
+  },
+  {
+   "wrong": "60 ÷ 4 × 3 = 60 ÷ 12 = 5",
+   "right": "15 × 3 = 45",
+   "why": "×と÷だけの式は左から順です。4 × 3 が先なのは 60 ÷ (4 × 3) です。"
+  },
+  {
+   "wrong": "30 － □ = 12 だから\n□ = 30 + 12 = 42",
+   "right": "□ = 30 － 12 = 18",
+   "why": "30から□をひいた残りが12です。□は30より小さいはずなので、42はおかしいと気づけます。"
+  }
+ ],
+ "bridge": "中学では、x × 4 を 4x と書き、3(x + 2) = 3x + 6 のように分配のきまりを使います。わからない数を求める考え方は「方程式」につながります。",
+ "basic": [
+  {
+   "q": "18 + 6 × 7 を計算しましょう。",
+   "answer": "60",
+   "steps": [
+    "かけ算が先　18 + 42 = 60"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "72 ÷ 8 × 3 を計算しましょう。",
+   "answer": "27",
+   "steps": [
+    "左から順に　9 × 3 = 27"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "90 － (6 + 8) × 5 を計算しましょう。",
+   "answer": "20",
+   "steps": [
+    "かっこの中が先　90 － 14 × 5",
+    "= 90 － 70 = 20"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "くふうして計算しましょう。\n4 × 37 × 25",
+   "answer": "3700",
+   "steps": [
+    "4 × 25 = 100 を先に作る",
+    "100 × 37 = 3700"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "くふうして計算しましょう。\n103 × 9",
+   "answer": "927",
+   "steps": [
+    "(100 + 3) × 9",
+    "= 900 + 27 = 927"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "くふうして計算しましょう。\n36 × 7 + 64 × 7",
+   "answer": "700",
+   "steps": [
+    "(36 + 64) × 7",
+    "= 100 × 7 = 700"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "□にあてはまる数を求めましょう。\n54 － □ = 17",
+   "answer": "37",
+   "steps": [
+    "□ = 54 － 17 = 37",
+    "確かめ　54 － 37 = 17"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "□にあてはまる数を求めましょう。\n□ × 8 － 12 = 60",
+   "answer": "9",
+   "steps": [
+    "12をひく前は　60 + 12 = 72",
+    "8をかける前は　72 ÷ 8 = 9"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "1個x円のりんご3個を、150円のかごに入れて買います。代金をy円として、xとyの関係を式に表しましょう。",
+   "answer": "x × 3 + 150 = y",
+   "steps": [
+    "りんごの代金は　x × 3（円）",
+    "それにかごの代金150円をたす",
+    "y = x × 3 + 150、150 + x × 3 = y でも正解です。"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "9の式で、xの値が120のとき、yの値を求めましょう。",
+   "answer": "510",
+   "steps": [
+    "120 × 3 + 150",
+    "= 360 + 150 = 510"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  }
+ ],
+ "practice": [
+  {
+   "q": "48 ÷ (6 + 2 × 5) を計算しましょう。",
+   "answer": "3",
+   "steps": [
+    "かっこの中もかけ算が先　6 + 10 = 16",
+    "48 ÷ 16 = 3"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "くふうして計算しましょう。\n6.8 + 7.5 + 3.2",
+   "answer": "17.5",
+   "steps": [
+    "6.8 + 3.2 = 10 を先に作る",
+    "10 + 7.5 = 17.5"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "くふうして計算しましょう。\n({5/6} + {3/8}) × 24",
+   "answer": "29",
+   "steps": [
+    "分配のきまりで　{5/6} × 24 + {3/8} × 24",
+    "= 20 + 9 = 29"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "□にあてはまる数を求めましょう。\n(□ + 7) × 5 = 85",
+   "answer": "10",
+   "steps": [
+    "5をかける前は　85 ÷ 5 = 17",
+    "7をたす前は　17 － 7 = 10"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "1本120円のジュースと1個95円のおかしを1組にして、4組買います。1000円出したときのおつりは何円ですか。一つの式に表して求めましょう。",
+   "answer": "140円",
+   "steps": [
+    "1組の代金は　120 + 95（円）",
+    "1000 － (120 + 95) × 4",
+    "= 1000 － 215 × 4",
+    "= 1000 － 860 = 140"
+   ],
+   "space": "m",
+   "wide": true,
+   "fig": ""
+  },
+  {
+   "q": "長さ12 cmのろうそくに火をつけると、1分間に0.4 cmずつ短くなります。火をつけてからx分後の残りの長さをy cmとして、xとyの関係を式に表しましょう。",
+   "answer": "12 － 0.4 × x = y",
+   "steps": [
+    "x分間に短くなる長さは　0.4 × x（cm）",
+    "残りの長さ = はじめの長さ － 短くなった長さ",
+    "y = 12 － 0.4 × x でも正解です。"
+   ],
+   "space": "s",
+   "wide": true,
+   "fig": ""
+  },
+  {
+   "q": "16のろうそくの残りの長さが4 cmになるのは、火をつけてから何分後ですか。",
+   "answer": "20分後",
+   "steps": [
+    "12 － 0.4 × x = 4",
+    "0.4 × x = 12 － 4 = 8",
+    "x = 8 ÷ 0.4 = 20"
+   ],
+   "space": "m",
+   "wide": true,
+   "fig": ""
+  },
+  {
+   "q": "ある数に6をかけてから15をひくところを、まちがえて、6でわってから15をたしたので、答えが23になりました。正しく計算したときの答えを求めましょう。",
+   "answer": "273",
+   "steps": [
+    "ある数を□とすると　□ ÷ 6 + 15 = 23",
+    "□ ÷ 6 = 23 － 15 = 8",
+    "□ = 8 × 6 = 48",
+    "正しい計算は　48 × 6 － 15 = 273"
+   ],
+   "space": "l",
+   "wide": true,
+   "fig": ""
+  }
+ ]
+}

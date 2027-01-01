@@ -1,0 +1,291 @@
+{
+ "title": "図形の面積・体積・角度",
+ "goal": "面積・体積の公式の理由と、角度、対称（たいしょう）な図形を確かめます。",
+ "points": [
+  {
+   "heading": "平行四辺形は「長方形に直す」と分かる",
+   "body": "平行四辺形 = 底辺 × 高さ\n三角形 = 底辺 × 高さ ÷ 2\n台形 =（上底 + 下底）× 高さ ÷ 2\nひし形 = 対角線 × 対角線 ÷ 2\n三角形は、平行四辺形の半分です。",
+   "fig": "<svg width='290' height='100' viewBox='0 0 290 100' xmlns='http://www.w3.org/2000/svg'><polygon points='15,75 45,15 45,75' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><polygon points='15,75 45,15 165,15 135,75' fill='none' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><line x1='45' y1='15' x2='45' y2='75' stroke='#14588f' stroke-width='1.3' stroke-dasharray='4 3'/><polygon points='135,75 165,15 165,75' fill='#e9f1f8' stroke='#14588f' stroke-width='1' stroke-linejoin='round' stroke-dasharray='4 3'/><text x='51' y='50' font-size='13' text-anchor='start' fill='#1a1a1a'>高さ</text><text x='82' y='94' font-size='13' text-anchor='middle' fill='#1a1a1a'>底辺</text><polygon points='190,75 215,15 255,75' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><polygon points='215,15 280,15 255,75' fill='none' stroke='#14588f' stroke-width='1' stroke-linejoin='round' stroke-dasharray='4 3'/><text x='222' y='58' font-size='13' text-anchor='middle' fill='#1a1a1a'>半分</text><text x='222' y='94' font-size='13' text-anchor='middle' fill='#1a1a1a'>底辺</text></svg>"
+  },
+  {
+   "heading": "円周と円の面積",
+   "body": "円周 = 直径 × 3.14\n円の面積 = 半径 × 半径 × 3.14\n円を細かく切って並べると、たてが半径、横が円周の半分の長方形に近づきます。",
+   "fig": "<svg width='290' height='104' viewBox='0 0 290 104' xmlns='http://www.w3.org/2000/svg'><path d='M46 52L86 52A40 40 0 0 1 80.6 72Z' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><path d='M46 52L80.6 72A40 40 0 0 1 66 86.6Z' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><path d='M46 52L66 86.6A40 40 0 0 1 46 92Z' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><path d='M46 52L46 92A40 40 0 0 1 26 86.6Z' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><path d='M46 52L26 86.6A40 40 0 0 1 11.4 72Z' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><path d='M46 52L11.4 72A40 40 0 0 1 6 52Z' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><path d='M46 52L6 52A40 40 0 0 1 11.4 32Z' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><path d='M46 52L11.4 32A40 40 0 0 1 26 17.4Z' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><path d='M46 52L26 17.4A40 40 0 0 1 46 12Z' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><path d='M46 52L46 12A40 40 0 0 1 66 17.4Z' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><path d='M46 52L66 17.4A40 40 0 0 1 80.6 32Z' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><path d='M46 52L80.6 32A40 40 0 0 1 86 52Z' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><path d='M134.4 32L124 70.6A40 40 0 0 0 144.7 70.6Z' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><path d='M144.7 70.6L134.4 32A40 40 0 0 1 155.1 32Z' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><path d='M155.1 32L144.7 70.6A40 40 0 0 0 165.4 70.6Z' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><path d='M165.4 70.6L155.1 32A40 40 0 0 1 175.8 32Z' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><path d='M175.8 32L165.4 70.6A40 40 0 0 0 186.1 70.6Z' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><path d='M186.1 70.6L175.8 32A40 40 0 0 1 196.5 32Z' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><path d='M196.5 32L186.1 70.6A40 40 0 0 0 206.8 70.6Z' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><path d='M206.8 70.6L196.5 32A40 40 0 0 1 217.2 32Z' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><path d='M217.2 32L206.8 70.6A40 40 0 0 0 227.5 70.6Z' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><path d='M227.5 70.6L217.2 32A40 40 0 0 1 237.9 32Z' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><path d='M237.9 32L227.5 70.6A40 40 0 0 0 248.2 70.6Z' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><path d='M248.2 70.6L237.9 32A40 40 0 0 1 258.6 32Z' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><text x='105' y='57' font-size='14' text-anchor='middle' fill='#1a1a1a'>→</text><text x='186.1' y='90.6' font-size='13' text-anchor='middle' fill='#1a1a1a'>円周の半分</text><text x='260.2' y='57' font-size='13' text-anchor='start' fill='#1a1a1a'>半径</text></svg>"
+  },
+  {
+   "heading": "角柱・円柱の体積 = 底面積 × 高さ",
+   "body": "高さ1cmの分の体積は、底面積と同じ数になります。それが高さの分だけ積み重なると考えます。底面がどんな形でも同じです。",
+   "fig": "<svg width='255' height='104' viewBox='0 0 255 104' xmlns='http://www.w3.org/2000/svg'><polygon points='15,32 85,32 85,92 15,92' fill='#fff' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><line x1='15' y1='92' x2='55' y2='76' stroke='#1a1a1a' stroke-width='1' stroke-dasharray='4 3'/><line x1='85' y1='92' x2='55' y2='76' stroke='#1a1a1a' stroke-width='1' stroke-dasharray='4 3'/><line x1='55' y1='32' x2='55' y2='76' stroke='#1a1a1a' stroke-width='1' stroke-dasharray='4 3'/><polygon points='15,32 85,32 55,14' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><text x='94' y='67' font-size='13' text-anchor='start' fill='#1a1a1a'>高さ</text><path d='M140 22V88A35 11 0 0 0 210 88V22' fill='#fff' stroke='#1a1a1a' stroke-width='1.5'/><path d='M140 88A35 11 0 0 1 210 88' fill='none' stroke='#1a1a1a' stroke-width='1' stroke-dasharray='4 3'/><ellipse cx='175' cy='22' rx='35' ry='11' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5'/><text x='175' y='26' font-size='12' text-anchor='middle' fill='#1a1a1a'>底面</text><text x='219' y='63' font-size='13' text-anchor='start' fill='#1a1a1a'>高さ</text></svg>"
+  },
+  {
+   "heading": "三角形の角の和は180°、四角形は360°",
+   "body": "三角形の3つの角を切って1点に集めると、一直線になります。四角形は、対角線で三角形2つに分けられるので、180° × 2 = 360° です。",
+   "fig": "<svg width='285' height='98' viewBox='0 0 285 98' xmlns='http://www.w3.org/2000/svg'><polygon points='15,82 105,82 45,22' fill='none' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><path d='M42 82A27 27 0 0 0 27.1 57.9L15 82Z' fill='#e9f1f8' stroke='#14588f' stroke-width='1.3'/><text x='29.5' y='77.6' font-size='13' text-anchor='middle' fill='#1a1a1a'>ア</text><path d='M73 82A32 32 0 0 1 82.4 59.4L105 82Z' fill='#e9f1f8' stroke='#14588f' stroke-width='1.3'/><text x='84.7' y='78.1' font-size='13' text-anchor='middle' fill='#1a1a1a'>イ</text><path d='M33.8 44.4A25 25 0 0 0 62.7 39.7L45 22Z' fill='#e9f1f8' stroke='#14588f' stroke-width='1.3'/><text x='47.4' y='41.3' font-size='13' text-anchor='middle' fill='#1a1a1a'>ウ</text><text x='135' y='62' font-size='14' text-anchor='middle' fill='#1a1a1a'>→</text><path d='M171 82A44 44 0 0 1 183.9 50.9L215 82Z' fill='#e9f1f8' stroke='#14588f' stroke-width='1.3'/><text x='187.3' y='75' font-size='13' text-anchor='middle' fill='#1a1a1a'>イ</text><path d='M183.9 50.9A44 44 0 0 1 234.7 42.6L215 82Z' fill='#e9f1f8' stroke='#14588f' stroke-width='1.3'/><text x='210.2' y='56.9' font-size='13' text-anchor='middle' fill='#1a1a1a'>ウ</text><path d='M234.7 42.6A44 44 0 0 1 259 82L215 82Z' fill='#e9f1f8' stroke='#14588f' stroke-width='1.3'/><text x='240.5' y='70.7' font-size='13' text-anchor='middle' fill='#1a1a1a'>ア</text><line x1='155' y1='82' x2='275' y2='82' stroke='#1a1a1a' stroke-width='1.5'/></svg>"
+  },
+  {
+   "heading": "線対称（せんたいしょう）と点対称",
+   "body": "**線対称**：1本の直線を折り目にして折ると、ぴったり重なる形。折り目を「対称のじく」といいます。\n**点対称**：1つの点Oを中心に180°回すと、もとの形に重なる形。",
+   "fig": "<svg width='275' height='112' viewBox='0 0 275 112' xmlns='http://www.w3.org/2000/svg'><polygon points='45,18 85,18 110,78 20,78' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><line x1='65' y1='6' x2='65' y2='88' stroke='#14588f' stroke-width='1.5' stroke-dasharray='4 3'/><text x='65' y='106' font-size='13' text-anchor='middle' fill='#1a1a1a'>線対称</text><polygon points='165,78 195,18 245,18 215,78' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><line x1='165' y1='78' x2='245' y2='18' stroke='#14588f' stroke-width='1.3' stroke-dasharray='4 3'/><line x1='195' y1='18' x2='215' y2='78' stroke='#14588f' stroke-width='1.3' stroke-dasharray='4 3'/><circle cx='205' cy='48' r='2.5' fill='#1a1a1a'/><text x='211' y='35' font-size='13' text-anchor='middle' fill='#1a1a1a'>O</text><text x='205' y='106' font-size='13' text-anchor='middle' fill='#1a1a1a'>点対称</text></svg>"
+  }
+ ],
+ "examples": [
+  {
+   "q": "正六角形に対称のじくは何本ありますか。また、正六角形は点対称な図形ですか。",
+   "steps": [
+    "向かい合う頂点を結ぶ直線が3本、向かい合う辺の真ん中を結ぶ直線が3本。",
+    "180°回すと重なるので、点対称です。"
+   ],
+   "answer": "6本、点対称な図形です",
+   "fig": "<svg width='90' height='70' viewBox='0 0 90 70' xmlns='http://www.w3.org/2000/svg'><polygon points='45,2 73.6,18.5 73.6,51.5 45,68 16.4,51.5 16.4,18.5' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/></svg>"
+  },
+  {
+   "q": "1辺10cmの正方形に、円の{1/4}をかきました。色の部分の面積は何cm²ですか。",
+   "steps": [
+    "正方形から、円の{1/4}をひきます。",
+    "正方形　10 × 10 = 100",
+    "円の{1/4}　10 × 10 × 3.14 ÷ 4 = 78.5",
+    "100 − 78.5 = 21.5"
+   ],
+   "answer": "21.5cm²",
+   "fig": "<svg width='162' height='124' viewBox='0 0 162 124' xmlns='http://www.w3.org/2000/svg'><polygon points='15,4 115,4 115,104 15,104' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><path d='M15 104V4A100 100 0 0 1 115 104Z' fill='#fff' stroke='#1a1a1a' stroke-width='1.3'/><polygon points='15,4 115,4 115,104 15,104' fill='none' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><text x='121' y='59' font-size='13' text-anchor='start' fill='#1a1a1a'>10cm</text><text x='65' y='118' font-size='13' text-anchor='middle' fill='#1a1a1a'>10cm</text></svg>"
+  },
+  {
+   "q": "右下の図の三角柱の体積を求めましょう。",
+   "steps": [
+    "底面は三角形です。まず底面積を求めます。",
+    "6 × 4 ÷ 2 = 12",
+    "底面積 × 高さ = 12 × 10 = 120"
+   ],
+   "answer": "120cm³",
+   "fig": "<svg width='262' height='108' viewBox='0 0 262 108' xmlns='http://www.w3.org/2000/svg'><line x1='60' y1='86' x2='152' y2='62' stroke='#1a1a1a' stroke-width='1' stroke-dasharray='4 3'/><line x1='152' y1='62' x2='236' y2='62' stroke='#1a1a1a' stroke-width='1' stroke-dasharray='4 3'/><line x1='152' y1='62' x2='200' y2='6' stroke='#1a1a1a' stroke-width='1' stroke-dasharray='4 3'/><polygon points='60,86 144,86 108,30' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><line x1='144' y1='86' x2='236' y2='62' stroke='#1a1a1a' stroke-width='1.5'/><line x1='108' y1='30' x2='200' y2='6' stroke='#1a1a1a' stroke-width='1.5'/><line x1='236' y1='62' x2='200' y2='6' stroke='#1a1a1a' stroke-width='1.5'/><line x1='108' y1='30' x2='108' y2='86' stroke='#1a1a1a' stroke-width='1.3' stroke-dasharray='4 3'/><path d='M115 86L115 79L108 79' fill='none' stroke='#1a1a1a' stroke-width='1'/><text x='102' y='102' font-size='13' text-anchor='middle' fill='#1a1a1a'>6cm</text><line x1='48' y1='30' x2='48' y2='86' stroke='#1a1a1a' stroke-width='1'/><line x1='44' y1='30' x2='52' y2='30' stroke='#1a1a1a' stroke-width='1'/><line x1='44' y1='86' x2='52' y2='86' stroke='#1a1a1a' stroke-width='1'/><text x='41' y='63' font-size='13' text-anchor='end' fill='#1a1a1a'>4cm</text><text x='198' y='88' font-size='13' text-anchor='start' fill='#1a1a1a'>10cm</text></svg>"
+  },
+  {
+   "q": "右下の図は二等辺三角形です。アの角度を求めましょう。",
+   "steps": [
+    "二等辺三角形は、2つの角が等しくなります。",
+    "残り2つの角の和　180° − 40° = 140°",
+    "140° ÷ 2 = 70°"
+   ],
+   "answer": "70°",
+   "fig": "<svg width='120' height='112' viewBox='0 0 120 112' xmlns='http://www.w3.org/2000/svg'><polygon points='60,10 27.5,99.3 92.5,99.3' fill='none' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><path d='M53.8 26.9A18 18 0 0 0 66.2 26.9' fill='none' stroke='#14588f' stroke-width='1.3'/><text x='60' y='58.5' font-size='13' text-anchor='middle' fill='#1a1a1a'>40°</text><line x1='31.3' y1='74.4' x2='40.7' y2='77.8' stroke='#1a1a1a' stroke-width='1.3'/><line x1='79.3' y1='77.8' x2='88.7' y2='74.4' stroke='#1a1a1a' stroke-width='1.3'/><path d='M32 87.1A13 13 0 0 1 40.5 99.3' fill='none' stroke='#14588f' stroke-width='1.3'/><text x='47.2' y='90' font-size='13' text-anchor='middle' fill='#1a1a1a'>ア</text></svg>"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "半径5cmの円の面積\n5 × 2 × 3.14 = 31.4（cm²）",
+   "right": "78.5cm²",
+   "why": "5 × 2 × 3.14 は円周の長さです。面積は 5 × 5 × 3.14 で求めます。"
+  },
+  {
+   "wrong": "底辺6cm、高さ5cmの三角形の面積\n6 × 5 = 30（cm²）",
+   "right": "15cm²",
+   "why": "6 × 5 は平行四辺形の面積です。三角形はその半分なので、さらに2でわります。"
+  },
+  {
+   "wrong": "平行四辺形は線対称な図形である",
+   "right": "点対称な図形",
+   "why": "対角線で折っても、ふつうは重なりません。線対称にもなるのは、長方形やひし形など特別なときです。"
+  }
+ ],
+ "bridge": "中1では、円周率を3.14のかわりに文字 π（パイ）で表します。おうぎ形の面積や、角すい・円すい・球の体積も学びます。中2では、三角形の角の和が180°になる理由を、図形の性質を使ってすじ道を立てて説明します。",
+ "basic": [
+  {
+   "q": "平行四辺形の面積を求めましょう。",
+   "answer": "54cm²",
+   "steps": [
+    "底辺 × 高さ = 9 × 6 = 54",
+    "7cmはななめの辺なので、使いません。"
+   ],
+   "fig": "<svg width='215' height='101' viewBox='0 0 215 101' xmlns='http://www.w3.org/2000/svg'><polygon points='40,80 139,80 179,14 79,14' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><line x1='79' y1='14' x2='79' y2='80' stroke='#1a1a1a' stroke-width='1.3' stroke-dasharray='4 3'/><path d='M86 80L86 73L79 73' fill='none' stroke='#1a1a1a' stroke-width='1'/><text x='84' y='50' font-size='13' text-anchor='start' fill='#1a1a1a'>6cm</text><text x='90' y='97' font-size='13' text-anchor='middle' fill='#1a1a1a'>9cm</text><text x='54' y='43' font-size='13' text-anchor='end' fill='#1a1a1a'>7cm</text></svg>",
+   "space": "s",
+   "wide": false
+  },
+  {
+   "q": "三角形の面積を求めましょう。",
+   "answer": "42cm²",
+   "steps": [
+    "底辺 × 高さ ÷ 2 = 12 × 7 ÷ 2 = 42"
+   ],
+   "fig": "<svg width='180' height='101' viewBox='0 0 180 101' xmlns='http://www.w3.org/2000/svg'><polygon points='25,80 145,80 65,10' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><line x1='65' y1='10' x2='65' y2='80' stroke='#1a1a1a' stroke-width='1.3' stroke-dasharray='4 3'/><path d='M72 80L72 73L65 73' fill='none' stroke='#1a1a1a' stroke-width='1'/><text x='70' y='60' font-size='13' text-anchor='start' fill='#1a1a1a'>7cm</text><text x='85' y='97' font-size='13' text-anchor='middle' fill='#1a1a1a'>12cm</text></svg>",
+   "space": "s",
+   "wide": false
+  },
+  {
+   "q": "台形の面積を求めましょう。",
+   "answer": "48cm²",
+   "steps": [
+    "（上底 + 下底）× 高さ ÷ 2",
+    "（5 + 11）× 6 ÷ 2 = 48"
+   ],
+   "fig": "<svg width='180' height='106' viewBox='0 0 180 106' xmlns='http://www.w3.org/2000/svg'><polygon points='25,84 146,84 105,18 50,18' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><line x1='50' y1='18' x2='50' y2='84' stroke='#1a1a1a' stroke-width='1.3' stroke-dasharray='4 3'/><path d='M57 84L57 77L50 77' fill='none' stroke='#1a1a1a' stroke-width='1'/><text x='55' y='56' font-size='13' text-anchor='start' fill='#1a1a1a'>6cm</text><text x='86' y='100' font-size='13' text-anchor='middle' fill='#1a1a1a'>11cm</text><text x='78' y='12' font-size='13' text-anchor='middle' fill='#1a1a1a'>5cm</text></svg>",
+   "space": "s",
+   "wide": false
+  },
+  {
+   "q": "ひし形の面積を求めましょう。",
+   "answer": "35cm²",
+   "steps": [
+    "対角線 × 対角線 ÷ 2 = 10 × 7 ÷ 2 = 35"
+   ],
+   "fig": "<svg width='195' height='110' viewBox='0 0 195 110' xmlns='http://www.w3.org/2000/svg'><polygon points='20,42 70,7 120,42 70,77' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><line x1='20' y1='42' x2='120' y2='42' stroke='#1a1a1a' stroke-width='1.3' stroke-dasharray='4 3'/><line x1='70' y1='7' x2='70' y2='77' stroke='#1a1a1a' stroke-width='1.3' stroke-dasharray='4 3'/><line x1='20' y1='88' x2='120' y2='88' stroke='#1a1a1a' stroke-width='1'/><line x1='20' y1='84' x2='20' y2='92' stroke='#1a1a1a' stroke-width='1'/><line x1='120' y1='84' x2='120' y2='92' stroke='#1a1a1a' stroke-width='1'/><text x='70' y='104' font-size='13' text-anchor='middle' fill='#1a1a1a'>10cm</text><line x1='135' y1='7' x2='135' y2='77' stroke='#1a1a1a' stroke-width='1'/><line x1='131' y1='7' x2='139' y2='7' stroke='#1a1a1a' stroke-width='1'/><line x1='131' y1='77' x2='139' y2='77' stroke='#1a1a1a' stroke-width='1'/><text x='142' y='47' font-size='13' text-anchor='start' fill='#1a1a1a'>7cm</text></svg>",
+   "space": "s",
+   "wide": false
+  },
+  {
+   "q": "円周と面積を求めましょう。円周率は3.14とします（この後の問題も同じ）。",
+   "answer": "円周 18.84cm　面積 28.26cm²",
+   "steps": [
+    "円周　6 × 3.14 = 18.84",
+    "半径は 6 ÷ 2 = 3",
+    "面積　3 × 3 × 3.14 = 28.26"
+   ],
+   "fig": "<svg width='100' height='80' viewBox='0 0 100 80' xmlns='http://www.w3.org/2000/svg'><circle cx='50' cy='40' r='36' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5'/><line x1='14' y1='40' x2='86' y2='40' stroke='#1a1a1a' stroke-width='1.3'/><circle cx='50' cy='40' r='2.2' fill='#1a1a1a'/><text x='50' y='33' font-size='13' text-anchor='middle' fill='#1a1a1a'>6cm</text></svg>",
+   "space": "s",
+   "wide": false
+  },
+  {
+   "q": "円柱の体積を求めましょう。",
+   "answer": "502.4cm³",
+   "steps": [
+    "底面積　4 × 4 × 3.14 = 50.24",
+    "50.24 × 10 = 502.4"
+   ],
+   "fig": "<svg width='150' height='104' viewBox='0 0 150 104' xmlns='http://www.w3.org/2000/svg'><path d='M22 24V92A28 9 0 0 0 78 92V24' fill='#fff' stroke='#1a1a1a' stroke-width='1.5'/><path d='M22 92A28 9 0 0 1 78 92' fill='none' stroke='#1a1a1a' stroke-width='1' stroke-dasharray='4 3'/><ellipse cx='50' cy='24' rx='28' ry='9' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5'/><circle cx='50' cy='24' r='2' fill='#1a1a1a'/><line x1='50' y1='24' x2='78' y2='24' stroke='#1a1a1a' stroke-width='1.3'/><text x='83' y='21' font-size='13' text-anchor='start' fill='#1a1a1a'>4cm</text><text x='85' y='64' font-size='13' text-anchor='start' fill='#1a1a1a'>10cm</text></svg>",
+   "space": "s",
+   "wide": false
+  },
+  {
+   "q": "三角柱の体積を求めましょう。",
+   "answer": "180cm³",
+   "steps": [
+    "底面積　8 × 5 ÷ 2 = 20",
+    "20 × 9 = 180"
+   ],
+   "fig": "<svg width='262' height='99' viewBox='0 0 262 99' xmlns='http://www.w3.org/2000/svg'><line x1='60' y1='80' x2='135' y2='56' stroke='#1a1a1a' stroke-width='1' stroke-dasharray='4 3'/><line x1='135' y1='56' x2='215' y2='56' stroke='#1a1a1a' stroke-width='1' stroke-dasharray='4 3'/><line x1='135' y1='56' x2='183' y2='6' stroke='#1a1a1a' stroke-width='1' stroke-dasharray='4 3'/><polygon points='60,80 140,80 108,30' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><line x1='140' y1='80' x2='215' y2='56' stroke='#1a1a1a' stroke-width='1.5'/><line x1='108' y1='30' x2='183' y2='6' stroke='#1a1a1a' stroke-width='1.5'/><line x1='215' y1='56' x2='183' y2='6' stroke='#1a1a1a' stroke-width='1.5'/><line x1='108' y1='30' x2='108' y2='80' stroke='#1a1a1a' stroke-width='1.3' stroke-dasharray='4 3'/><path d='M115 80L115 73L108 73' fill='none' stroke='#1a1a1a' stroke-width='1'/><text x='100' y='96' font-size='13' text-anchor='middle' fill='#1a1a1a'>8cm</text><line x1='48' y1='30' x2='48' y2='80' stroke='#1a1a1a' stroke-width='1'/><line x1='44' y1='30' x2='52' y2='30' stroke='#1a1a1a' stroke-width='1'/><line x1='44' y1='80' x2='52' y2='80' stroke='#1a1a1a' stroke-width='1'/><text x='41' y='60' font-size='13' text-anchor='end' fill='#1a1a1a'>5cm</text><text x='185.5' y='82' font-size='13' text-anchor='start' fill='#1a1a1a'>9cm</text></svg>",
+   "space": "s",
+   "wide": false
+  },
+  {
+   "q": "アの角度を求めましょう。",
+   "answer": "77°",
+   "steps": [
+    "55° + 48° = 103°",
+    "180° − 103° = 77°"
+   ],
+   "fig": "<svg width='170' height='100' viewBox='0 0 170 100' xmlns='http://www.w3.org/2000/svg'><polygon points='15,92 150,92 74.1,7.7' fill='none' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><path d='M29 92A14 14 0 0 0 23 80.5' fill='none' stroke='#14588f' stroke-width='1.3'/><text x='41.6' y='82.6' font-size='13' text-anchor='middle' fill='#1a1a1a'>55°</text><path d='M136 92A14 14 0 0 1 140.6 81.6' fill='none' stroke='#14588f' stroke-width='1.3'/><text x='118.9' y='82.7' font-size='13' text-anchor='middle' fill='#1a1a1a'>48°</text><path d='M66.6 18.3A13 13 0 0 0 82.8 17.3' fill='none' stroke='#14588f' stroke-width='1.3'/><text x='75.6' y='37.1' font-size='13' text-anchor='middle' fill='#1a1a1a'>ア</text></svg>",
+   "space": "s",
+   "wide": false
+  },
+  {
+   "q": "アの角度を求めましょう。",
+   "answer": "70°",
+   "steps": [
+    "四角形の角の和は360°です。",
+    "115° + 80° + 95° = 290°",
+    "360° − 290° = 70°"
+   ],
+   "fig": "<svg width='165' height='94' viewBox='0 0 165 94' xmlns='http://www.w3.org/2000/svg'><polygon points='44.6,24.3 141.7,15.9 135,92 20,92' fill='none' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><path d='M40.9 34.7A11 11 0 0 0 55.6 23.4' fill='none' stroke='#14588f' stroke-width='1.3'/><text x='59.8' y='48.7' font-size='13' text-anchor='middle' fill='#1a1a1a'>115°</text><path d='M130.7 16.8A11 11 0 0 0 140.7 26.8' fill='none' stroke='#14588f' stroke-width='1.3'/><text x='123.3' y='38.7' font-size='13' text-anchor='middle' fill='#1a1a1a'>80°</text><path d='M136 81A11 11 0 0 0 124 92' fill='none' stroke='#14588f' stroke-width='1.3'/><text x='117.4' y='77.3' font-size='13' text-anchor='middle' fill='#1a1a1a'>95°</text><path d='M24.4 79.8A13 13 0 0 1 33 92' fill='none' stroke='#14588f' stroke-width='1.3'/><text x='39.7' y='82.7' font-size='13' text-anchor='middle' fill='#1a1a1a'>ア</text></svg>",
+   "space": "s",
+   "wide": false
+  },
+  {
+   "q": "あてはまる図形をすべて選びましょう。\n(1) 線対称（たいしょう）　(2) 点対称",
+   "answer": "(1) ア、ウ、エ　(2) イ、ウ",
+   "steps": [
+    "ア 正三角形、エ 正五角形は、線対称だけ。",
+    "イ 平行四辺形は、点対称だけ。",
+    "ウ 長方形は、線対称でも点対称でもあります。"
+   ],
+   "fig": "<svg width='290' height='88' viewBox='0 0 290 88' xmlns='http://www.w3.org/2000/svg'><polygon points='37,15 67.3,67.5 6.7,67.5' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><polygon points='76,70 92,38 150,38 134,70' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><polygon points='158,30 214,30 214,70 158,70' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><polygon points='254,18 280.6,37.3 270.5,68.7 237.5,68.7 227.4,37.3' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><text x='37' y='85' font-size='13' text-anchor='middle' fill='#1a1a1a'>ア</text><text x='113' y='85' font-size='13' text-anchor='middle' fill='#1a1a1a'>イ</text><text x='186' y='85' font-size='13' text-anchor='middle' fill='#1a1a1a'>ウ</text><text x='254' y='85' font-size='13' text-anchor='middle' fill='#1a1a1a'>エ</text></svg>",
+   "space": "s",
+   "wide": false
+  }
+ ],
+ "practice": [
+  {
+   "q": "1辺12cmの正方形の中に、ぴったり入る円をかきました。色をつけた部分の面積を求めましょう。円周率は3.14とします。",
+   "answer": "30.96cm²",
+   "steps": [
+    "正方形　12 × 12 = 144",
+    "円の半径は 12 ÷ 2 = 6",
+    "円　6 × 6 × 3.14 = 113.04",
+    "144 − 113.04 = 30.96"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": "<svg width='160' height='122' viewBox='0 0 160 122' xmlns='http://www.w3.org/2000/svg'><polygon points='10,6 106,6 106,102 10,102' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><circle cx='58' cy='54' r='48' fill='#fff' stroke='#1a1a1a' stroke-width='1.5'/><text x='58' y='118' font-size='13' text-anchor='middle' fill='#1a1a1a'>12cm</text><text x='112' y='59' font-size='13' text-anchor='start' fill='#1a1a1a'>12cm</text></svg>"
+  },
+  {
+   "q": "図のような立体の体積を求めましょう。色をつけた面を底面と考えます。角はすべて直角です。",
+   "answer": "280cm³",
+   "steps": [
+    "底面は、長方形から右上の長方形を切り取った形です。",
+    "8 × 10 − 4 ×（10 − 4）= 56",
+    "高さは5cmなので、56 × 5 = 280"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": "<svg width='215' height='120' viewBox='0 0 215 120' xmlns='http://www.w3.org/2000/svg'><polygon points='40,26 76,26 106,6 70,6' fill='#fff' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><polygon points='76,26 76,62 106,42 106,6' fill='#fff' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><polygon points='76,62 130,62 160,42 106,42' fill='#fff' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><polygon points='130,62 130,98 160,78 160,42' fill='#fff' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><polygon points='40,26 76,26 76,62 130,62 130,98 40,98' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><text x='35' y='67' font-size='13' text-anchor='end' fill='#1a1a1a'>8cm</text><text x='85' y='114' font-size='13' text-anchor='middle' fill='#1a1a1a'>10cm</text><text x='58' y='41' font-size='13' text-anchor='middle' fill='#1a1a1a'>4cm</text><text x='112' y='84' font-size='13' text-anchor='middle' fill='#1a1a1a'>4cm</text><text x='152' y='96' font-size='13' text-anchor='start' fill='#1a1a1a'>5cm</text></svg>"
+  },
+  {
+   "q": "底面の直径が20cmの円柱の形をした水そうに、深さ15cmまで水を入れました。水は何Lですか。\n1L = 1000cm³ です。",
+   "answer": "4.71L",
+   "steps": [
+    "半径　20 ÷ 2 = 10",
+    "10 × 10 × 3.14 × 15 = 4710（cm³）",
+    "4710 ÷ 1000 = 4.71"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "正五角形の1つの角の大きさは何度ですか。対角線で三角形に分けて考えましょう。",
+   "answer": "108°",
+   "steps": [
+    "1つの頂点から対角線をひくと、三角形3つに分かれます。",
+    "180° × 3 = 540°",
+    "5つの角は等しいので、540° ÷ 5 = 108°"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": "<svg width='110' height='88' viewBox='0 0 110 88' xmlns='http://www.w3.org/2000/svg'><polygon points='55,5 94.9,34 79.7,81 30.3,81 15.1,34' fill='none' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/></svg>"
+  },
+  {
+   "q": "三角形ABCは、AB = AC の二等辺三角形です。ア、イの角度を求めましょう。",
+   "answer": "ア 50°　イ 115°",
+   "steps": [
+    "Cの角はBの角と等しく、65°",
+    "ア　180° − 65° × 2 = 50°",
+    "イ　一直線は180°なので、180° − 65° = 115°"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": "<svg width='175' height='116' viewBox='0 0 175 116' xmlns='http://www.w3.org/2000/svg'><polygon points='62,20 27.3,94.3 96.7,94.3' fill='none' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><line x1='96.7' y1='94.3' x2='150' y2='94.3' stroke='#1a1a1a' stroke-width='1.5'/><line x1='40.1' y1='55' x2='49.2' y2='59.3' stroke='#1a1a1a' stroke-width='1.3'/><line x1='74.8' y1='59.3' x2='83.9' y2='55' stroke='#1a1a1a' stroke-width='1.3'/><path d='M32.8 82.5A13 13 0 0 1 40.3 94.3' fill='none' stroke='#14588f' stroke-width='1.3'/><text x='55.2' y='81.1' font-size='13' text-anchor='middle' fill='#1a1a1a'>65°</text><path d='M56.5 31.8A13 13 0 0 0 67.5 31.8' fill='none' stroke='#14588f' stroke-width='1.3'/><text x='62' y='49.5' font-size='13' text-anchor='middle' fill='#1a1a1a'>ア</text><path d='M91.2 82.5A13 13 0 0 1 109.7 94.3' fill='none' stroke='#14588f' stroke-width='1.3'/><text x='110.1' y='77.7' font-size='13' text-anchor='middle' fill='#1a1a1a'>イ</text><text x='62' y='13' font-size='13' text-anchor='middle' fill='#1a1a1a'>A</text><text x='23.3' y='108.3' font-size='13' text-anchor='middle' fill='#1a1a1a'>B</text><text x='96.7' y='109.3' font-size='13' text-anchor='middle' fill='#1a1a1a'>C</text><text x='154' y='109.3' font-size='13' text-anchor='middle' fill='#1a1a1a'>D</text></svg>"
+  },
+  {
+   "q": "線対称（たいしょう）な図形です。\n(1) 点Bに対応する点はどれですか。\n(2) 辺BCの長さは何cmですか。\n(3) 直線BFの長さは何cmですか。",
+   "answer": "(1) 点F　(2) 4cm　(3) 6cm",
+   "steps": [
+    "(2) 辺BCに対応する辺は辺FE。対応する辺の長さは等しいので4cm。",
+    "(3) 点Bと点Fは、対称のじくから同じきょりにあるので、3 × 2 = 6"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": "<svg width='190' height='132' viewBox='0 0 190 132' xmlns='http://www.w3.org/2000/svg'><polygon points='95,22 134,50 119,100 95,84 71,100 56,50' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5' stroke-linejoin='round'/><line x1='95' y1='6' x2='95' y2='124' stroke='#14588f' stroke-width='1.5' stroke-dasharray='4 3'/><line x1='95' y1='50' x2='134' y2='50' stroke='#1a1a1a' stroke-width='1.3' stroke-dasharray='4 3'/><path d='M101 50L101 44L95 44' fill='none' stroke='#1a1a1a' stroke-width='1'/><text x='112.5' y='66' font-size='12' text-anchor='middle' fill='#1a1a1a'>3cm</text><text x='56' y='82' font-size='13' text-anchor='end' fill='#1a1a1a'>4cm</text><text x='105' y='18' font-size='13' text-anchor='middle' fill='#1a1a1a'>A</text><text x='144' y='54' font-size='13' text-anchor='middle' fill='#1a1a1a'>B</text><text x='127' y='113' font-size='13' text-anchor='middle' fill='#1a1a1a'>C</text><text x='84' y='80' font-size='13' text-anchor='middle' fill='#1a1a1a'>D</text><text x='62' y='113' font-size='13' text-anchor='middle' fill='#1a1a1a'>E</text><text x='46' y='54' font-size='13' text-anchor='middle' fill='#1a1a1a'>F</text><text x='100' y='129' font-size='12' text-anchor='start' fill='#14588f'>対称のじく</text></svg>"
+  },
+  {
+   "q": "長さ50mの直線2本と、直径30mの半円\n2つでできたトラックがあります。\n(1) このトラック1周は何mですか。\n(2) 1m外側（点線）を1周すると、トラック\n　1周より何m長くなりますか。",
+   "answer": "(1) 194.2m　(2) 6.28m",
+   "steps": [
+    "(1) 半円2つで円1つ分。50 × 2 + 30 × 3.14 = 194.2",
+    "(2) 外側の半円の直径は 30 + 1 × 2 = 32（m）",
+    "50 × 2 + 32 × 3.14 = 200.48",
+    "200.48 − 194.2 = 6.28（2 × 3.14 と同じです）"
+   ],
+   "space": "l",
+   "wide": true,
+   "fig": "<svg width='290' height='120' viewBox='0 0 290 120' xmlns='http://www.w3.org/2000/svg'><path d='M50 12H180A47.0 47.0 0 0 1 180 106H50A47.0 47.0 0 0 1 50 12Z' fill='none' stroke='#14588f' stroke-width='1.3' stroke-dasharray='4 3'/><path d='M50 20H180A39.0 39.0 0 0 1 180 98H50A39.0 39.0 0 0 1 50 20Z' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.8'/><line x1='50' y1='20' x2='50' y2='98' stroke='#1a1a1a' stroke-width='1.3' stroke-dasharray='4 3'/><line x1='180' y1='20' x2='180' y2='98' stroke='#1a1a1a' stroke-width='1.3' stroke-dasharray='4 3'/><text x='115' y='37' font-size='13' text-anchor='middle' fill='#1a1a1a'>50m</text><text x='57' y='64' font-size='13' text-anchor='start' fill='#1a1a1a'>30m</text><text x='233' y='64' font-size='12' text-anchor='start' fill='#14588f'>1m外側</text></svg>"
+  }
+ ]
+}

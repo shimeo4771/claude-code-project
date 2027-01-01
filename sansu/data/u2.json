@@ -1,0 +1,273 @@
+{
+ "title": "分数の計算",
+ "goal": "約分・通分、分数の四則計算、帯分数や小数が混じった計算を確かめます。",
+ "points": [
+  {
+   "heading": "約分と通分：大きさは変わらない",
+   "body": "分母と分子に同じ数をかけても、同じ数でわっても、大きさは同じです。\n「1こ分」の大きさをそろえるのが**通分**です。\n{1/6} + {1/4} = {2/12} + {3/12} = {5/12}",
+   "fig": "<svg width='240' height='90' viewBox='0 0 240 90'><text x='18' y='20' font-size='13' text-anchor='middle' fill='#1a1a1a'>2</text><line x1='10' y1='24' x2='26' y2='24' stroke='#1a1a1a' stroke-width='1'/><text x='18' y='37' font-size='13' text-anchor='middle' fill='#1a1a1a'>3</text><rect x='44.0' y='8' width='60.0' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='104.0' y='8' width='60.0' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='164.0' y='8' width='60.0' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><text x='18' y='64' font-size='13' text-anchor='middle' fill='#1a1a1a'>4</text><line x1='10' y1='68' x2='26' y2='68' stroke='#1a1a1a' stroke-width='1'/><text x='18' y='81' font-size='13' text-anchor='middle' fill='#1a1a1a'>6</text><rect x='44.0' y='52' width='30.0' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='74.0' y='52' width='30.0' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='104.0' y='52' width='30.0' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='134.0' y='52' width='30.0' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='164.0' y='52' width='30.0' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><rect x='194.0' y='52' width='30.0' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><line x1='164' y1='2' x2='164' y2='86' stroke='#14588f' stroke-width='1.8' stroke-dasharray='4 3'/></svg>"
+  },
+  {
+   "heading": "帯分数と仮分数",
+   "body": "1は{4/4}なので、{1 3/4} = {4/4} + {3/4} = {7/4}\n分子は 4 × 1 + 3 = 7 で求められます。",
+   "fig": "<svg width='260' height='72' viewBox='0 0 260 72'><rect x='10.0' y='8' width='28.0' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='38.0' y='8' width='28.0' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='66.0' y='8' width='28.0' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='94.0' y='8' width='28.0' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='136.0' y='8' width='28.0' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='164.0' y='8' width='28.0' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='192.0' y='8' width='28.0' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='220.0' y='8' width='28.0' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><text x='66' y='54' font-size='13' text-anchor='middle' fill='#1a1a1a'>1</text><text x='178' y='48' font-size='12' text-anchor='middle' fill='#1a1a1a'>3</text><line x1='170' y1='52' x2='186' y2='52' stroke='#1a1a1a' stroke-width='1'/><text x='178' y='64' font-size='12' text-anchor='middle' fill='#1a1a1a'>4</text><text x='129' y='56' font-size='12' text-anchor='middle' fill='#1a1a1a'>と</text></svg>"
+  },
+  {
+   "heading": "かけ算：分母どうし、分子どうしをかける",
+   "body": "{2/3} × {4/5} = {2×4/3×5} = {8/15}\n1 m²を 3 × 5 = 15こに分けた、2 × 4 = 8こ分だからです。帯分数は、先に仮分数になおします。",
+   "fig": "<svg width='190' height='122' viewBox='0 0 190 122'><rect x='70' y='40' width='15' height='25' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='70' y='65' width='15' height='25' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='70' y='90' width='15' height='25' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><rect x='85' y='40' width='15' height='25' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='85' y='65' width='15' height='25' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='85' y='90' width='15' height='25' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><rect x='100' y='40' width='15' height='25' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='100' y='65' width='15' height='25' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='100' y='90' width='15' height='25' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><rect x='115' y='40' width='15' height='25' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='115' y='65' width='15' height='25' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='115' y='90' width='15' height='25' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><rect x='130' y='40' width='15' height='25' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><rect x='130' y='65' width='15' height='25' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><rect x='130' y='90' width='15' height='25' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><rect x='70' y='40' width='60' height='50' fill='none' stroke='#14588f' stroke-width='2.4'/><line x1='100' y1='34' x2='75' y2='34' stroke='#14588f' stroke-width='1.5'/><polygon points='77,30 77,38 70,34' fill='#14588f'/><line x1='100' y1='34' x2='125' y2='34' stroke='#14588f' stroke-width='1.5'/><polygon points='123,30 123,38 130,34' fill='#14588f'/><line x1='61' y1='65' x2='61' y2='45' stroke='#14588f' stroke-width='1.5'/><polygon points='57,47 65,47 61,40' fill='#14588f'/><line x1='61' y1='65' x2='61' y2='85' stroke='#14588f' stroke-width='1.5'/><polygon points='57,83 65,83 61,90' fill='#14588f'/><text x='94' y='11' font-size='13' text-anchor='middle' fill='#14588f'>4</text><line x1='86' y1='15' x2='102' y2='15' stroke='#14588f' stroke-width='1'/><text x='94' y='28' font-size='13' text-anchor='middle' fill='#14588f'>5</text><text x='106' y='20' font-size='12' text-anchor='start' fill='#14588f'>m</text><text x='32' y='61' font-size='13' text-anchor='middle' fill='#14588f'>2</text><line x1='24' y1='65' x2='40' y2='65' stroke='#14588f' stroke-width='1'/><text x='32' y='78' font-size='13' text-anchor='middle' fill='#14588f'>3</text><text x='42' y='70' font-size='12' text-anchor='start' fill='#14588f'>m</text><text x='151' y='82' font-size='12' text-anchor='start' fill='#1a1a1a'>1 m</text></svg>"
+  },
+  {
+   "heading": "わり算：わる数の逆数をかける",
+   "body": "2つの数の積が1になるとき、一方をもう一方の**逆数**といいます。{2/5}の逆数は{5/2}です。\n{3/4} ÷ {2/5} の両方に{5/2}をかけると、商は同じでわる数が1になり、{3/4} × {5/2} です。",
+   "fig": ""
+  },
+  {
+   "heading": "小数と分数が混じった計算：分数にそろえる",
+   "body": "0.3 = {3/10}、0.25 = {25/100} = {1/4} のように、小数は分数になおせます。\n{1/3} = 0.333… は小数できちんと表せないので、分数にそろえると確実です。",
+   "fig": ""
+  }
+ ],
+ "examples": [
+  {
+   "q": "{5/6} + {3/10} を計算しましょう。",
+   "steps": [
+    "分母は、6と10の最小公倍数30にそろえます。",
+    "{5/6} + {3/10} = {25/30} + {9/30} = {34/30} = {17/15}"
+   ],
+   "answer": "{17/15}（{1 2/15}）",
+   "fig": ""
+  },
+  {
+   "q": "{3 1/4} − {1 2/3} を計算しましょう。",
+   "steps": [
+    "仮分数になおしてから通分します。",
+    "{3 1/4} − {1 2/3} = {13/4} − {5/3} = {39/12} − {20/12} = {19/12}"
+   ],
+   "answer": "{19/12}（{1 7/12}）",
+   "fig": ""
+  },
+  {
+   "q": "計算しましょう。　(1) {1 1/6} × {9/14}　　(2) {8/9} ÷ {2 2/3}",
+   "steps": [
+    "(1) {7/6} × {9/14} = {7×9/6×14} = {1×3/2×2}（7と14、9と6を約分）",
+    "(2) {8/9} ÷ {8/3} = {8/9} × {3/8} = {8×3/9×8} = {1×1/3×1}（8と8、3と9を約分）"
+   ],
+   "answer": "(1) {3/4}　(2) {1/3}",
+   "fig": ""
+  },
+  {
+   "q": "0.6 ÷ {9/10} × {5/4} を計算しましょう。",
+   "steps": [
+    "0.6 = {6/10} = {3/5} とし、わり算をかけ算になおして1つの分数にまとめます。",
+    "{3/5} × {10/9} × {5/4} = {3×10×5/5×9×4} = {150/180} = {5/6}　（とちゅうで約分すると楽です。）"
+   ],
+   "answer": "{5/6}",
+   "fig": ""
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "{3/4} + {1/6} = {4/10}",
+   "right": "{11/12}",
+   "why": "{1/4}と{1/6}では「1こ分」の大きさがちがいます。通分して {9/12} + {2/12} とします。"
+  },
+  {
+   "wrong": "{5 1/3} − {2 2/3} = {3 1/3}",
+   "right": "{8/3}（{2 2/3}）",
+   "why": "{2/3}から{1/3}をひくのではありません。仮分数にすると {16/3} − {8/3} です。"
+  },
+  {
+   "wrong": "{4/5} ÷ {2/3} = {5/4} × {2/3}",
+   "right": "{4/5} × {3/2} = {6/5}",
+   "why": "逆数にするのは、わる数（÷の後ろの数）だけです。"
+  }
+ ],
+ "bridge": "中1の「正の数・負の数」でも、わり算は逆数をかける計算になおします。文字を使った式では帯分数を使わず、{3/2}のように仮分数で書きます。通分や約分は、文字式や方程式でも使います。",
+ "basic": [
+  {
+   "q": "{28/42} を約分しましょう。",
+   "answer": "{2/3}",
+   "steps": [
+    "分母と分子を、最大公約数14でわります。"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "{5/8} と {7/12} を通分して、大きい方の分数を答えましょう。",
+   "answer": "{5/8}",
+   "steps": [
+    "8と12の最小公倍数は24",
+    "{5/8} = {15/24}、{7/12} = {14/24}"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "(1) {17/5} を帯分数になおしましょう。\n(2) {2 3/7} を仮分数になおしましょう。",
+   "answer": "(1) {3 2/5}　(2) {17/7}",
+   "steps": [
+    "(1) 17 ÷ 5 = 3 あまり 2",
+    "(2) 7 × 2 + 3 = 17"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "次の数の逆数を求めましょう。\n(1) {1 2/5}　　　(2) 0.7",
+   "answer": "(1) {5/7}　(2) {10/7}（{1 3/7}）",
+   "steps": [
+    "(1) {1 2/5} = {7/5} の分母と分子を入れかえます。",
+    "(2) 0.7 = {7/10}"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "{1/6} + {7/10} を計算しましょう。",
+   "answer": "{13/15}",
+   "steps": [
+    "{5/30} + {21/30} = {26/30}　2で約分します。"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "{4 1/6} − {2 3/8} を計算しましょう。",
+   "answer": "{43/24}（{1 19/24}）",
+   "steps": [
+    "{25/6} − {19/8} = {100/24} − {57/24}"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "{5/12} × {8/15} を計算しましょう。",
+   "answer": "{2/9}",
+   "steps": [
+    "{5×8/12×15} = {1×2/3×3}",
+    "5と15、8と12を約分します。"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "{2 1/4} × {1 5/9} を計算しましょう。",
+   "answer": "{7/2}（{3 1/2}）",
+   "steps": [
+    "{9/4} × {14/9} = {9×14/4×9} = {1×7/2×1}"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "{5/6} ÷ {10/21} を計算しましょう。",
+   "answer": "{7/4}（{1 3/4}）",
+   "steps": [
+    "{5/6} × {21/10} = {5×21/6×10} = {1×7/2×2}"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "0.75 × {2/9} ÷ {5/6} を計算しましょう。",
+   "answer": "{1/5}",
+   "steps": [
+    "0.75 = {75/100} = {3/4}",
+    "{3/4} × {2/9} × {6/5} = {3×2×6/4×9×5} = {36/180}"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  }
+ ],
+ "practice": [
+  {
+   "q": "0.8 − {1/3} + {5/6} を計算しましょう。",
+   "answer": "{13/10}（{1 3/10}）",
+   "steps": [
+    "{24/30} − {10/30} + {25/30} = {39/30}　3で約分します。",
+    "1.3でも正解です。"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "{5/6} ÷ 1.25 × {2 2/5} を計算しましょう。",
+   "answer": "{8/5}（{1 3/5}）",
+   "steps": [
+    "1.25 = {125/100} = {5/4}",
+    "{5/6} × {4/5} × {12/5} = {5×4×12/6×5×5} = {240/150}",
+    "30で約分します。1.6でも正解です。"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "牛乳が{1 1/2} Lあります。朝に{2/5} L、夜に{1/4} L飲みました。残りは何Lですか。",
+   "answer": "{17/20} L",
+   "steps": [
+    "{3/2} − {2/5} − {1/4} = {30/20} − {8/20} − {5/20} = {17/20}"
+   ],
+   "space": "m",
+   "wide": true,
+   "fig": ""
+  },
+  {
+   "q": "1 dLで{5/6} m²のかべをぬれるペンキがあります。このペンキ{2 2/5} dLでは、何m²のかべをぬれますか。",
+   "answer": "2 m²",
+   "steps": [
+    "1 dLでぬれる面積 × ペンキの量",
+    "{5/6} × {12/5} = {5×12/6×5} = 2"
+   ],
+   "space": "m",
+   "wide": true,
+   "fig": ""
+  },
+  {
+   "q": "長さ{4 1/2} mのテープを、{3/8} mずつ切ります。{3/8} mのテープは何本できますか。",
+   "answer": "12本",
+   "steps": [
+    "{4 1/2} ÷ {3/8} = {9/2} × {8/3} = {9×8/2×3} = 12"
+   ],
+   "space": "m",
+   "wide": true,
+   "fig": ""
+  },
+  {
+   "q": "畑全体の{5/6}をやさい畑にしました。そのやさい畑の{3/10}には、トマトを植えます。トマトを植えるのは、畑全体の何分のいくつですか。",
+   "answer": "{1/4}",
+   "steps": [
+    "「{5/6}の{3/10}」なので、かけ算です。",
+    "{5/6} × {3/10} = {5×3/6×10} = {1×1/2×2}"
+   ],
+   "space": "s",
+   "wide": true,
+   "fig": "<svg style='max-width:none' width='216' height='122' viewBox='0 0 216 122'><rect x='10.0' y='24' width='30.0' height='76' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='40.0' y='24' width='30.0' height='76' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='70.0' y='24' width='30.0' height='76' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='100.0' y='24' width='30.0' height='76' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='130.0' y='24' width='30.0' height='76' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='160.0' y='24' width='30.0' height='76' fill='#fff' stroke='#1a1a1a' stroke-width='1'/><line x1='10' y1='18' x2='160' y2='18' stroke='#14588f' stroke-width='1'/><line x1='10' y1='14' x2='10' y2='22' stroke='#14588f' stroke-width='1'/><line x1='160' y1='14' x2='160' y2='22' stroke='#14588f' stroke-width='1'/><text x='85' y='11' font-size='12' text-anchor='middle' fill='#1a1a1a'>やさい畑</text><line x1='10' y1='106' x2='190' y2='106' stroke='#1a1a1a' stroke-width='1'/><line x1='10' y1='102' x2='10' y2='110' stroke='#1a1a1a' stroke-width='1'/><line x1='190' y1='102' x2='190' y2='110' stroke='#1a1a1a' stroke-width='1'/><text x='100' y='120' font-size='12' text-anchor='middle' fill='#1a1a1a'>畑全体</text></svg>"
+  },
+  {
+   "q": "{15/4} にかけても、{25/6} にかけても、積が整数になる分数があります。そのような分数のうち、いちばん小さいものを求めましょう。ただし、0は考えません。",
+   "answer": "{12/5}（{2 2/5}）",
+   "steps": [
+    "分子は、4と6の最小公倍数で12（分母が消える）",
+    "分母は、15と25の最大公約数で5（分子と約分できる）",
+    "確かめ：{15/4} × {12/5} = 9、{25/6} × {12/5} = 10"
+   ],
+   "space": "l",
+   "wide": true,
+   "fig": ""
+  }
+ ]
+}

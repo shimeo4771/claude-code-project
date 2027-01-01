@@ -1,0 +1,292 @@
+{
+ "title": "比と比例・反比例",
+ "goal": "割合を「2：3」のように表す比と、ともなって変わる2つの量の関係を確かめます。表・式・グラフを結びつけて考えます。",
+ "points": [
+  {
+   "heading": "等しい比と、比をかんたんにすること",
+   "body": "a：bの両方に同じ数をかけても、同じ数でわっても、比は変わりません。分け方の細かさが変わるだけだからです。a ÷ b の商を**比の値**といいます。\n**整数**は最大公約数でわり、**小数**は10倍や100倍、**分数**は分母の公倍数をかけて、できるだけ小さい整数の比にします。",
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='270' height='112' viewBox='0 0 270 112' style='min-width:270px'><text x='50' y='31' font-size='13' text-anchor='end' fill='#1a1a1a' font-weight='700'>2：3</text><rect x='62' y='12' width='40' height='30' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><rect x='102' y='12' width='40' height='30' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><rect x='142' y='12' width='40' height='30' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><rect x='182' y='12' width='40' height='30' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><rect x='222' y='12' width='40' height='30' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='50' y='83' font-size='13' text-anchor='end' fill='#1a1a1a' font-weight='700'>4：6</text><rect x='62' y='64' width='20' height='30' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><rect x='82' y='64' width='20' height='30' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><rect x='102' y='64' width='20' height='30' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><rect x='122' y='64' width='20' height='30' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><rect x='142' y='64' width='20' height='30' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><rect x='162' y='64' width='20' height='30' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><rect x='182' y='64' width='20' height='30' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><rect x='202' y='64' width='20' height='30' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><rect x='222' y='64' width='20' height='30' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><rect x='242' y='64' width='20' height='30' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><line x1='142' y1='6' x2='142' y2='100' stroke='#14588f' stroke-width='2' stroke-dasharray='5 4'/></svg>"
+  },
+  {
+   "heading": "全体を比で分ける",
+   "body": "3：5に分けるときは、全体を3 ＋ 5 ＝ 8（つ分）とみます。だから、それぞれ全体の {3/8} と {5/8} です。\nわる数は、3や5ではなく**合計の8**です。",
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='270' height='100' viewBox='0 0 270 100' style='min-width:270px'><text x='135' y='14' font-size='13' text-anchor='middle' fill='#1a1a1a'>全体 8つ分</text><line x1='15' y1='22' x2='255' y2='22' stroke='#14588f' stroke-width='1.2'/><line x1='15' y1='17' x2='15' y2='27' stroke='#14588f' stroke-width='1.2'/><line x1='255' y1='17' x2='255' y2='27' stroke='#14588f' stroke-width='1.2'/><rect x='15' y='32' width='30' height='34' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><rect x='45' y='32' width='30' height='34' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><rect x='75' y='32' width='30' height='34' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><rect x='105' y='32' width='30' height='34' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><rect x='135' y='32' width='30' height='34' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><rect x='165' y='32' width='30' height='34' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><rect x='195' y='32' width='30' height='34' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><rect x='225' y='32' width='30' height='34' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='60' y='84' font-size='13' text-anchor='middle' fill='#1a1a1a'>3つ分</text><text x='180' y='84' font-size='13' text-anchor='middle' fill='#1a1a1a'>5つ分</text></svg>"
+  },
+  {
+   "heading": "比例は、xが2倍になるとyも2倍",
+   "body": "**y ＝ 決まった数 × x**\ny ÷ x がいつも同じです。右の図は y ＝ 2 × x のグラフです。xが1増えるごとに、yはいつも2ずつ増えるので、まっすぐな線になります。xが0ならyも0なので、**0の点を通る直線**です。",
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='210' height='152' viewBox='0 0 210 152' style='min-width:210px'><line x1='62.4' y1='24' x2='62.4' y2='128' stroke='#bbb' stroke-width='0.7'/><line x1='90.8' y1='24' x2='90.8' y2='128' stroke='#bbb' stroke-width='0.7'/><line x1='119.2' y1='24' x2='119.2' y2='128' stroke='#bbb' stroke-width='0.7'/><line x1='147.6' y1='24' x2='147.6' y2='128' stroke='#bbb' stroke-width='0.7'/><line x1='176.0' y1='24' x2='176.0' y2='128' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='107.2' x2='176' y2='107.2' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='86.4' x2='176' y2='86.4' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='65.6' x2='176' y2='65.6' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='44.8' x2='176' y2='44.8' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='24.0' x2='176' y2='24.0' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='18' x2='34' y2='128' stroke='#1a1a1a' stroke-width='1.5'/><line x1='34' y1='128' x2='182' y2='128' stroke='#1a1a1a' stroke-width='1.5'/><text x='26' y='142' font-size='13' text-anchor='middle' fill='#1a1a1a'>0</text><text x='62.4' y='144' font-size='13' text-anchor='middle' fill='#1a1a1a'>1</text><text x='90.8' y='144' font-size='13' text-anchor='middle' fill='#1a1a1a'>2</text><text x='119.2' y='144' font-size='13' text-anchor='middle' fill='#1a1a1a'>3</text><text x='147.6' y='144' font-size='13' text-anchor='middle' fill='#1a1a1a'>4</text><text x='176.0' y='144' font-size='13' text-anchor='middle' fill='#1a1a1a'>5</text><text x='29' y='111.7' font-size='13' text-anchor='end' fill='#1a1a1a'>2</text><text x='29' y='90.9' font-size='13' text-anchor='end' fill='#1a1a1a'>4</text><text x='29' y='70.1' font-size='13' text-anchor='end' fill='#1a1a1a'>6</text><text x='29' y='49.3' font-size='13' text-anchor='end' fill='#1a1a1a'>8</text><text x='29' y='28.5' font-size='13' text-anchor='end' fill='#1a1a1a'>10</text><text x='6' y='12' font-size='13' text-anchor='start' fill='#1a1a1a'>y</text><text x='196' y='132' font-size='13' text-anchor='end' fill='#1a1a1a'>x</text><line x1='34.0' y1='128.0' x2='176.0' y2='24.0' stroke='#14588f' stroke-width='2.4'/><circle cx='62.4' cy='107.2' r='4' fill='#14588f'/><circle cx='90.8' cy='86.4' r='4' fill='#14588f'/><circle cx='119.2' cy='65.6' r='4' fill='#14588f'/><circle cx='147.6' cy='44.8' r='4' fill='#14588f'/></svg>"
+  },
+  {
+   "heading": "反比例は、xが2倍になるとyは半分",
+   "body": "**y ＝ 決まった数 ÷ x**\nx × y がいつも同じです。右の図は y ＝ 12 ÷ x のグラフです。xが増えるほど、yの減り方は小さくなるので、直線ではなく**なめらかな曲線**になります。",
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='210' height='152' viewBox='0 0 210 152' style='min-width:210px'><line x1='45.833333333333336' y1='24' x2='45.833333333333336' y2='128' stroke='#bbb' stroke-width='0.7'/><line x1='57.66666666666667' y1='24' x2='57.66666666666667' y2='128' stroke='#bbb' stroke-width='0.7'/><line x1='69.5' y1='24' x2='69.5' y2='128' stroke='#bbb' stroke-width='0.7'/><line x1='81.33333333333334' y1='24' x2='81.33333333333334' y2='128' stroke='#bbb' stroke-width='0.7'/><line x1='93.16666666666666' y1='24' x2='93.16666666666666' y2='128' stroke='#bbb' stroke-width='0.7'/><line x1='105.0' y1='24' x2='105.0' y2='128' stroke='#bbb' stroke-width='0.7'/><line x1='116.83333333333333' y1='24' x2='116.83333333333333' y2='128' stroke='#bbb' stroke-width='0.7'/><line x1='128.66666666666669' y1='24' x2='128.66666666666669' y2='128' stroke='#bbb' stroke-width='0.7'/><line x1='140.5' y1='24' x2='140.5' y2='128' stroke='#bbb' stroke-width='0.7'/><line x1='152.33333333333331' y1='24' x2='152.33333333333331' y2='128' stroke='#bbb' stroke-width='0.7'/><line x1='164.16666666666666' y1='24' x2='164.16666666666666' y2='128' stroke='#bbb' stroke-width='0.7'/><line x1='176.0' y1='24' x2='176.0' y2='128' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='119.33333333333333' x2='176' y2='119.33333333333333' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='110.66666666666667' x2='176' y2='110.66666666666667' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='102.0' x2='176' y2='102.0' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='93.33333333333334' x2='176' y2='93.33333333333334' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='84.66666666666666' x2='176' y2='84.66666666666666' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='76.0' x2='176' y2='76.0' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='67.33333333333334' x2='176' y2='67.33333333333334' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='58.66666666666667' x2='176' y2='58.66666666666667' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='50.0' x2='176' y2='50.0' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='41.33333333333333' x2='176' y2='41.33333333333333' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='32.66666666666667' x2='176' y2='32.66666666666667' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='24.0' x2='176' y2='24.0' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='18' x2='34' y2='128' stroke='#1a1a1a' stroke-width='1.5'/><line x1='34' y1='128' x2='182' y2='128' stroke='#1a1a1a' stroke-width='1.5'/><text x='26' y='142' font-size='13' text-anchor='middle' fill='#1a1a1a'>0</text><text x='57.7' y='144' font-size='13' text-anchor='middle' fill='#1a1a1a'>2</text><text x='81.3' y='144' font-size='13' text-anchor='middle' fill='#1a1a1a'>4</text><text x='105.0' y='144' font-size='13' text-anchor='middle' fill='#1a1a1a'>6</text><text x='128.7' y='144' font-size='13' text-anchor='middle' fill='#1a1a1a'>8</text><text x='152.3' y='144' font-size='13' text-anchor='middle' fill='#1a1a1a'>10</text><text x='176.0' y='144' font-size='13' text-anchor='middle' fill='#1a1a1a'>12</text><text x='29' y='115.2' font-size='13' text-anchor='end' fill='#1a1a1a'>2</text><text x='29' y='97.8' font-size='13' text-anchor='end' fill='#1a1a1a'>4</text><text x='29' y='80.5' font-size='13' text-anchor='end' fill='#1a1a1a'>6</text><text x='29' y='63.2' font-size='13' text-anchor='end' fill='#1a1a1a'>8</text><text x='29' y='45.8' font-size='13' text-anchor='end' fill='#1a1a1a'>10</text><text x='29' y='28.5' font-size='13' text-anchor='end' fill='#1a1a1a'>12</text><text x='6' y='12' font-size='13' text-anchor='start' fill='#1a1a1a'>y</text><text x='196' y='132' font-size='13' text-anchor='end' fill='#1a1a1a'>x</text><polyline points='45.8,24.0 47.6,37.6 49.4,48.0 51.2,56.3 52.9,63.0 54.7,68.6 56.5,73.3 58.3,77.3 60.0,80.7 61.8,83.7 63.6,86.4 65.4,88.8 67.1,90.9 68.9,92.7 70.7,94.5 72.5,96.0 74.2,97.4 76.0,98.7 77.8,99.9 79.6,101.0 81.3,102.0 83.1,102.9 84.9,103.8 86.7,104.6 88.4,105.4 90.2,106.1 92.0,106.8 93.8,107.4 95.5,108.0 97.3,108.6 99.1,109.1 100.9,109.6 102.6,110.1 104.4,110.5 106.2,111.0 108.0,111.4 109.7,111.8 111.5,112.1 113.3,112.5 115.1,112.8 116.8,113.1 118.6,113.5 120.4,113.8 122.2,114.0 123.9,114.3 125.7,114.6 127.5,114.8 129.3,115.1 131.0,115.3 132.8,115.5 134.6,115.8 136.4,116.0 138.1,116.2 139.9,116.4 141.7,116.6 143.5,116.8 145.2,116.9 147.0,117.1 148.8,117.3 150.6,117.4 152.3,117.6 154.1,117.8 155.9,117.9 157.7,118.0 159.4,118.2 161.2,118.3 163.0,118.5 164.8,118.6 166.5,118.7 168.3,118.8 170.1,119.0 171.9,119.1 173.6,119.2 175.4,119.3' fill='none' stroke='#14588f' stroke-width='2.4'/><circle cx='45.8' cy='24.0' r='4' fill='#14588f'/><circle cx='57.7' cy='76.0' r='4' fill='#14588f'/><circle cx='69.5' cy='93.3' r='4' fill='#14588f'/><circle cx='81.3' cy='102.0' r='4' fill='#14588f'/><circle cx='105.0' cy='110.7' r='4' fill='#14588f'/><circle cx='176.0' cy='119.3' r='4' fill='#14588f'/></svg>"
+  },
+  {
+   "heading": "縮尺は、地図の上の長さと実際の長さの比",
+   "body": "縮尺 {1/25000}（1：25000）では、実際の長さを25000でわった長さでかいてあります。\n**実際の長さ ＝ 地図の上の長さ × 25000**\n同じ単位で計算し、最後にmやkmに直します。",
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='250' height='100' viewBox='0 0 250 100' style='min-width:250px'><text x='125' y='16' font-size='13' text-anchor='middle' fill='#1a1a1a'>地図の上</text><line x1='106' y1='28' x2='144' y2='28' stroke='#14588f' stroke-width='4'/><text x='125' y='48' font-size='13' text-anchor='middle' fill='#1a1a1a' font-weight='700'>1 cm</text><line x1='10' y1='66' x2='240' y2='66' stroke='#1a1a1a' stroke-width='2'/><line x1='10' y1='60' x2='10' y2='72' stroke='#1a1a1a' stroke-width='1.2'/><line x1='240' y1='60' x2='240' y2='72' stroke='#1a1a1a' stroke-width='1.2'/><text x='125' y='84' font-size='13' text-anchor='middle' fill='#1a1a1a'>実際の長さ 250 m</text><text x='125' y='98' font-size='12' text-anchor='middle' fill='#1a1a1a'>(25000 cm)</text></svg>"
+  }
+ ],
+ "examples": [
+  {
+   "q": "(1)と(2)の比をかんたんにし、(3)のxを求めましょう。\n(1) 0.6：1.5　　(2) {2/3}：{4/5}　　(3) 4：7 ＝ 20：x",
+   "steps": [
+    "(1) 10倍して 6：15、3でわります。　(2) 15倍して 10：12、2でわります。",
+    "(3) 20は4の5倍なので、x ＝ 7 × 5"
+   ],
+   "answer": "(1) 2：5　(2) 5：6　(3) 35",
+   "fig": ""
+  },
+  {
+   "q": "牛乳と紅茶を3：5で混ぜたミルクティー1200 mLに、牛乳は何mL入っていますか。",
+   "steps": [
+    "全体は 3 ＋ 5 ＝ 8（つ分）",
+    "牛乳は全体の {3/8} なので、1200 × {3/8} ＝ 450"
+   ],
+   "answer": "450 mL",
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='262' height='62' viewBox='0 0 262 62' style='min-width:262px'><rect x='10' y='8' width='30' height='30' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><rect x='40' y='8' width='30' height='30' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><rect x='70' y='8' width='30' height='30' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><rect x='100' y='8' width='30' height='30' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><rect x='130' y='8' width='30' height='30' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><rect x='160' y='8' width='30' height='30' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><rect x='190' y='8' width='30' height='30' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><rect x='220' y='8' width='30' height='30' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='55' y='56' font-size='13' text-anchor='middle' fill='#1a1a1a'>牛乳</text><text x='175' y='56' font-size='13' text-anchor='middle' fill='#1a1a1a'>紅茶</text></svg>"
+  },
+  {
+   "q": "右の表の(1)と(2)について、yをそれぞれxの式で表しましょう。",
+   "steps": [
+    "(1) y ÷ x がいつも4なので、比例です。",
+    "(2) x × y がいつも24なので、反比例です。"
+   ],
+   "answer": "(1) y ＝ 4 × x　(2) y ＝ 24 ÷ x",
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='234' height='82' viewBox='0 0 234 82' style='min-width:234px'><rect x='2' y='2' width='70' height='26' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><text x='37' y='20' font-size='13' text-anchor='middle' fill='#1a1a1a'>x</text><rect x='72' y='2' width='40' height='26' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='92' y='20' font-size='13' text-anchor='middle' fill='#1a1a1a'>1</text><rect x='112' y='2' width='40' height='26' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='132' y='20' font-size='13' text-anchor='middle' fill='#1a1a1a'>2</text><rect x='152' y='2' width='40' height='26' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='172' y='20' font-size='13' text-anchor='middle' fill='#1a1a1a'>3</text><rect x='192' y='2' width='40' height='26' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='212' y='20' font-size='13' text-anchor='middle' fill='#1a1a1a'>4</text><rect x='2' y='28' width='70' height='26' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><text x='37' y='46' font-size='13' text-anchor='middle' fill='#1a1a1a'>(1)のy</text><rect x='72' y='28' width='40' height='26' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='92' y='46' font-size='13' text-anchor='middle' fill='#1a1a1a'>4</text><rect x='112' y='28' width='40' height='26' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='132' y='46' font-size='13' text-anchor='middle' fill='#1a1a1a'>8</text><rect x='152' y='28' width='40' height='26' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='172' y='46' font-size='13' text-anchor='middle' fill='#1a1a1a'>12</text><rect x='192' y='28' width='40' height='26' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='212' y='46' font-size='13' text-anchor='middle' fill='#1a1a1a'>16</text><rect x='2' y='54' width='70' height='26' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><text x='37' y='72' font-size='13' text-anchor='middle' fill='#1a1a1a'>(2)のy</text><rect x='72' y='54' width='40' height='26' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='92' y='72' font-size='13' text-anchor='middle' fill='#1a1a1a'>24</text><rect x='112' y='54' width='40' height='26' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='132' y='72' font-size='13' text-anchor='middle' fill='#1a1a1a'>12</text><rect x='152' y='54' width='40' height='26' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='172' y='72' font-size='13' text-anchor='middle' fill='#1a1a1a'>8</text><rect x='192' y='54' width='40' height='26' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='212' y='72' font-size='13' text-anchor='middle' fill='#1a1a1a'>6</text></svg>"
+  },
+  {
+   "q": "縮尺 {1/25000} の地図で6 cmの道のりは、実際には何kmですか。",
+   "steps": [
+    "6 × 25000 ＝ 150000（cm）　　150000 cm ＝ 1500 m ＝ 1.5 km"
+   ],
+   "answer": "1.5 km",
+   "fig": ""
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "0.4：3 ＝ 4：3",
+   "right": "0.4：3 ＝ 4：30",
+   "why": "片方だけを10倍すると、比が変わります。"
+  },
+  {
+   "wrong": "兄15才、弟12才。いっしょに\n増えるから、比例する。",
+   "right": "比例ではない",
+   "why": "兄が2倍の30才のとき、弟は27才です。12才の2倍にはなりません。"
+  },
+  {
+   "wrong": "1：50000の地図で4 cm\n→ 200000 km",
+   "right": "200000 cm\n＝ 2 km",
+   "why": "cmの長さに50000をかけた答えの単位は、cmのままです。"
+  }
+ ],
+ "bridge": "中学では、比例を y ＝ ax、反比例を y ＝ {a/x} と文字で表し、aを比例定数といいます。xやyが負の数になる場合も考えるので、グラフは左や下にも広がります。比は、3年生の「相似な図形」でも使います。",
+ "basic": [
+  {
+   "q": "18：24の比をかんたんにしましょう。",
+   "answer": "3：4",
+   "steps": [
+    "18と24の最大公約数6で、両方をわります。"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "0.9：2.1の比をかんたんにしましょう。",
+   "answer": "3：7",
+   "steps": [
+    "10倍して 9：21",
+    "両方を3でわります。"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "{3/4}：{5/6} の比をかんたんにしましょう。",
+   "answer": "9：10",
+   "steps": [
+    "分母の最小公倍数12をかけます。",
+    "{3/4} × 12 ＝ 9、{5/6} × 12 ＝ 10"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "5：8 ＝ x：56のxの数を求めましょう。",
+   "answer": "35",
+   "steps": [
+    "56は8の7倍です。",
+    "x ＝ 5 × 7 ＝ 35"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "14：21の比の値を求めましょう。",
+   "answer": "{2/3}",
+   "steps": [
+    "14 ÷ 21 ＝ {14/21} ＝ {2/3}"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "84枚の色紙を、姉と妹で4：3になるように分けます。姉は何枚ですか。",
+   "answer": "48枚",
+   "steps": [
+    "全体は 4 ＋ 3 ＝ 7（つ分）",
+    "84 × {4/7} ＝ 48"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "針金の長さx mと重さy gの関係です。yをxの式で表しましょう。",
+   "answer": "y ＝ 15 × x",
+   "steps": [
+    "y ÷ x がいつも15なので、比例です。",
+    "y ＝ x × 15 でも正解です。"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='252' height='60' viewBox='0 0 252 60' style='min-width:252px'><rect x='2' y='2' width='88' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><text x='46.0' y='21' font-size='13' text-anchor='middle' fill='#1a1a1a'>長さ x(m)</text><rect x='90' y='2' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='110.0' y='21' font-size='13' text-anchor='middle' fill='#1a1a1a'>1</text><rect x='130' y='2' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='150.0' y='21' font-size='13' text-anchor='middle' fill='#1a1a1a'>2</text><rect x='170' y='2' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='190.0' y='21' font-size='13' text-anchor='middle' fill='#1a1a1a'>3</text><rect x='210' y='2' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='230.0' y='21' font-size='13' text-anchor='middle' fill='#1a1a1a'>4</text><rect x='2' y='30' width='88' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><text x='46.0' y='49' font-size='13' text-anchor='middle' fill='#1a1a1a'>重さ y(g)</text><rect x='90' y='30' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='110.0' y='49' font-size='13' text-anchor='middle' fill='#1a1a1a'>15</text><rect x='130' y='30' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='150.0' y='49' font-size='13' text-anchor='middle' fill='#1a1a1a'>30</text><rect x='170' y='30' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='190.0' y='49' font-size='13' text-anchor='middle' fill='#1a1a1a'>45</text><rect x='210' y='30' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='230.0' y='49' font-size='13' text-anchor='middle' fill='#1a1a1a'>60</text></svg>"
+  },
+  {
+   "q": "面積が同じ長方形の、縦x cmと横y cmの関係です。yをxの式で表しましょう。",
+   "answer": "y ＝ 36 ÷ x",
+   "steps": [
+    "x × y がいつも36なので、反比例です。"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='252' height='60' viewBox='0 0 252 60' style='min-width:252px'><rect x='2' y='2' width='88' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><text x='46.0' y='21' font-size='13' text-anchor='middle' fill='#1a1a1a'>x(cm)</text><rect x='90' y='2' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='110.0' y='21' font-size='13' text-anchor='middle' fill='#1a1a1a'>2</text><rect x='130' y='2' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='150.0' y='21' font-size='13' text-anchor='middle' fill='#1a1a1a'>3</text><rect x='170' y='2' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='190.0' y='21' font-size='13' text-anchor='middle' fill='#1a1a1a'>4</text><rect x='210' y='2' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='230.0' y='21' font-size='13' text-anchor='middle' fill='#1a1a1a'>6</text><rect x='2' y='30' width='88' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><text x='46.0' y='49' font-size='13' text-anchor='middle' fill='#1a1a1a'>y(cm)</text><rect x='90' y='30' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='110.0' y='49' font-size='13' text-anchor='middle' fill='#1a1a1a'>18</text><rect x='130' y='30' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='150.0' y='49' font-size='13' text-anchor='middle' fill='#1a1a1a'>12</text><rect x='170' y='30' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='190.0' y='49' font-size='13' text-anchor='middle' fill='#1a1a1a'>9</text><rect x='210' y='30' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><text x='230.0' y='49' font-size='13' text-anchor='middle' fill='#1a1a1a'>6</text></svg>"
+  },
+  {
+   "q": "水を入れた時間と、水の量のグラフです。1分間に何Lずつ入れていますか。",
+   "answer": "2.5 L",
+   "steps": [
+    "グラフは、4分で10 Lの点を通ります。",
+    "10 ÷ 4 ＝ 2.5"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='250' height='160' viewBox='0 0 250 160' style='min-width:250px'><line x1='56.75' y1='24' x2='56.75' y2='136' stroke='#bbb' stroke-width='0.7'/><line x1='79.5' y1='24' x2='79.5' y2='136' stroke='#bbb' stroke-width='0.7'/><line x1='102.25' y1='24' x2='102.25' y2='136' stroke='#bbb' stroke-width='0.7'/><line x1='125.0' y1='24' x2='125.0' y2='136' stroke='#bbb' stroke-width='0.7'/><line x1='147.75' y1='24' x2='147.75' y2='136' stroke='#bbb' stroke-width='0.7'/><line x1='170.5' y1='24' x2='170.5' y2='136' stroke='#bbb' stroke-width='0.7'/><line x1='193.25' y1='24' x2='193.25' y2='136' stroke='#bbb' stroke-width='0.7'/><line x1='216.0' y1='24' x2='216.0' y2='136' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='122.0' x2='216' y2='122.0' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='108.0' x2='216' y2='108.0' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='94.0' x2='216' y2='94.0' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='80.0' x2='216' y2='80.0' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='66.0' x2='216' y2='66.0' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='52.0' x2='216' y2='52.0' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='38.0' x2='216' y2='38.0' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='24.0' x2='216' y2='24.0' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='18' x2='34' y2='136' stroke='#1a1a1a' stroke-width='1.5'/><line x1='34' y1='136' x2='222' y2='136' stroke='#1a1a1a' stroke-width='1.5'/><text x='26' y='150' font-size='13' text-anchor='middle' fill='#1a1a1a'>0</text><text x='79.5' y='152' font-size='13' text-anchor='middle' fill='#1a1a1a'>2</text><text x='125.0' y='152' font-size='13' text-anchor='middle' fill='#1a1a1a'>4</text><text x='170.5' y='152' font-size='13' text-anchor='middle' fill='#1a1a1a'>6</text><text x='216.0' y='152' font-size='13' text-anchor='middle' fill='#1a1a1a'>8</text><text x='29' y='112.5' font-size='13' text-anchor='end' fill='#1a1a1a'>5</text><text x='29' y='84.5' font-size='13' text-anchor='end' fill='#1a1a1a'>10</text><text x='29' y='56.5' font-size='13' text-anchor='end' fill='#1a1a1a'>15</text><text x='29' y='28.5' font-size='13' text-anchor='end' fill='#1a1a1a'>20</text><text x='6' y='12' font-size='13' text-anchor='start' fill='#1a1a1a'>(L)</text><text x='248' y='129' font-size='13' text-anchor='end' fill='#1a1a1a'>(分)</text><line x1='34.0' y1='136.0' x2='216.0' y2='24.0' stroke='#14588f' stroke-width='2.4'/></svg>"
+  },
+  {
+   "q": "縮尺 {1/50000} の地図で3 cmの道のりは、実際には何kmですか。",
+   "answer": "1.5 km",
+   "steps": [
+    "3 × 50000 ＝ 150000（cm）",
+    "150000 cm ＝ 1500 m ＝ 1.5 km"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  }
+ ],
+ "practice": [
+  {
+   "q": "縦と横の長さの比が5：8の旗を作ります。縦を45 cmにすると、横は何cmですか。",
+   "answer": "72 cm",
+   "steps": [
+    "45は5の9倍です。",
+    "8 × 9 ＝ 72"
+   ],
+   "space": "l",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "1.2 kmと800 mの比を、かんたんな整数の比にしましょう。",
+   "answer": "3：2",
+   "steps": [
+    "単位をそろえると 1200：800",
+    "両方を400でわります。"
+   ],
+   "space": "l",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "まわりの長さが96 cmで、縦と横の長さの比が5：7の長方形をかきます。横の長さは何cmですか。",
+   "answer": "28 cm",
+   "steps": [
+    "縦と横を1つずつたすと 96 ÷ 2 ＝ 48（cm）",
+    "全体は 5 ＋ 7 ＝ 12（つ分）",
+    "48 × {7/12} ＝ 28"
+   ],
+   "space": "l",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "同じくぎ20本の重さは50 gです。このくぎを何本か集めて重さをはかると、650 gでした。くぎは何本ありますか。",
+   "answer": "260本",
+   "steps": [
+    "重さは本数に比例します。",
+    "650 ÷ 50 ＝ 13（倍）",
+    "20 × 13 ＝ 260"
+   ],
+   "space": "l",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "次のア〜エから、yがxに比例するものと反比例するものを、1つずつ選びましょう。\nア　1辺x cmの正方形の面積y cm²\nイ　時速60 kmの車がx時間に進む道のりy km\nウ　200ページの本を、xページ読んだときの残りyページ\nエ　30 kmの道のりを、時速x kmで進むときにかかる時間y時間",
+   "answer": "比例 イ、反比例 エ",
+   "steps": [
+    "ア　y ＝ x × x（どちらでもない）",
+    "イ　y ＝ 60 × x（比例）",
+    "ウ　y ＝ 200 － x（どちらでもない）",
+    "エ　y ＝ 30 ÷ x（反比例）"
+   ],
+   "space": "s",
+   "wide": true,
+   "fig": ""
+  },
+  {
+   "q": "水そうに水を入れます。1分間に入れる水の量をx L、いっぱいになるまでの時間をy分とすると、yはxに反比例し、グラフは右のようになります。1分間に5 Lずつ入れると、何分でいっぱいになりますか。",
+   "answer": "3.2分",
+   "steps": [
+    "グラフは、xが2、yが8の点を通ります。",
+    "2 × 8 ＝ 16 なので、y ＝ 16 ÷ x",
+    "16 ÷ 5 ＝ 3.2（3分12秒）"
+   ],
+   "space": "s",
+   "wide": true,
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='250' height='156' viewBox='0 0 250 156' style='min-width:250px'><line x1='56.75' y1='24' x2='56.75' y2='132' stroke='#bbb' stroke-width='0.7'/><line x1='79.5' y1='24' x2='79.5' y2='132' stroke='#bbb' stroke-width='0.7'/><line x1='102.25' y1='24' x2='102.25' y2='132' stroke='#bbb' stroke-width='0.7'/><line x1='125.0' y1='24' x2='125.0' y2='132' stroke='#bbb' stroke-width='0.7'/><line x1='147.75' y1='24' x2='147.75' y2='132' stroke='#bbb' stroke-width='0.7'/><line x1='170.5' y1='24' x2='170.5' y2='132' stroke='#bbb' stroke-width='0.7'/><line x1='193.25' y1='24' x2='193.25' y2='132' stroke='#bbb' stroke-width='0.7'/><line x1='216.0' y1='24' x2='216.0' y2='132' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='118.5' x2='216' y2='118.5' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='105.0' x2='216' y2='105.0' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='91.5' x2='216' y2='91.5' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='78.0' x2='216' y2='78.0' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='64.5' x2='216' y2='64.5' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='51.0' x2='216' y2='51.0' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='37.5' x2='216' y2='37.5' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='24.0' x2='216' y2='24.0' stroke='#bbb' stroke-width='0.7'/><line x1='34' y1='18' x2='34' y2='132' stroke='#1a1a1a' stroke-width='1.5'/><line x1='34' y1='132' x2='222' y2='132' stroke='#1a1a1a' stroke-width='1.5'/><text x='26' y='146' font-size='13' text-anchor='middle' fill='#1a1a1a'>0</text><text x='56.8' y='148' font-size='13' text-anchor='middle' fill='#1a1a1a'>1</text><text x='79.5' y='148' font-size='13' text-anchor='middle' fill='#1a1a1a'>2</text><text x='102.2' y='148' font-size='13' text-anchor='middle' fill='#1a1a1a'>3</text><text x='125.0' y='148' font-size='13' text-anchor='middle' fill='#1a1a1a'>4</text><text x='147.8' y='148' font-size='13' text-anchor='middle' fill='#1a1a1a'>5</text><text x='170.5' y='148' font-size='13' text-anchor='middle' fill='#1a1a1a'>6</text><text x='193.2' y='148' font-size='13' text-anchor='middle' fill='#1a1a1a'>7</text><text x='216.0' y='148' font-size='13' text-anchor='middle' fill='#1a1a1a'>8</text><text x='29' y='109.5' font-size='13' text-anchor='end' fill='#1a1a1a'>4</text><text x='29' y='82.5' font-size='13' text-anchor='end' fill='#1a1a1a'>8</text><text x='29' y='55.5' font-size='13' text-anchor='end' fill='#1a1a1a'>12</text><text x='29' y='28.5' font-size='13' text-anchor='end' fill='#1a1a1a'>16</text><text x='6' y='12' font-size='13' text-anchor='start' fill='#1a1a1a'>y</text><text x='236' y='136' font-size='13' text-anchor='end' fill='#1a1a1a'>x</text><polyline points='56.8,24.0 59.0,33.8 61.3,42.0 63.6,48.9 65.9,54.9 68.1,60.0 70.4,64.5 72.7,68.5 75.0,72.0 77.2,75.2 79.5,78.0 81.8,80.6 84.1,82.9 86.3,85.0 88.6,87.0 90.9,88.8 93.2,90.5 95.4,92.0 97.7,93.4 100.0,94.8 102.3,96.0 104.5,97.2 106.8,98.3 109.1,99.3 111.4,100.2 113.6,101.1 115.9,102.0 118.2,102.8 120.5,103.6 122.7,104.3 125.0,105.0 127.3,105.7 129.6,106.3 131.8,106.9 134.1,107.5 136.4,108.0 138.7,108.5 140.9,109.0 143.2,109.5 145.5,110.0 147.8,110.4 150.0,110.8 152.3,111.2 154.6,111.6 156.8,112.0 159.1,112.4 161.4,112.7 163.7,113.1 165.9,113.4 168.2,113.7 170.5,114.0 172.8,114.3 175.0,114.6 177.3,114.9 179.6,115.1 181.9,115.4 184.1,115.6 186.4,115.9 188.7,116.1 191.0,116.3 193.2,116.6 195.5,116.8 197.8,117.0 200.1,117.2 202.3,117.4 204.6,117.6 206.9,117.8 209.2,118.0 211.4,118.2 213.7,118.3 216.0,118.5' fill='none' stroke='#14588f' stroke-width='2.4'/><circle cx='56.8' cy='24.0' r='4' fill='#14588f'/><circle cx='79.5' cy='78.0' r='4' fill='#14588f'/><circle cx='125.0' cy='105.0' r='4' fill='#14588f'/><circle cx='216.0' cy='118.5' r='4' fill='#14588f'/></svg>"
+  },
+  {
+   "q": "駅から学校まで、実際の道のりは850 mです。縮尺 {1/10000} の地図では、何cmになりますか。",
+   "answer": "8.5 cm",
+   "steps": [
+    "850 m ＝ 85000 cm",
+    "85000 ÷ 10000 ＝ 8.5"
+   ],
+   "space": "l",
+   "wide": true,
+   "fig": ""
+  },
+  {
+   "q": "兄と弟の持っているお金の比は5：3です。兄が弟に250円わたすと、2人のお金は同じになります。兄は、はじめに何円持っていましたか。",
+   "answer": "1250円",
+   "steps": [
+    "差は 5 － 3 ＝ 2（つ分）です。",
+    "2つ分のうち1つ分をわたすと、同じになります。",
+    "だから、1つ分は250円です。",
+    "250 × 5 ＝ 1250"
+   ],
+   "space": "s",
+   "wide": true,
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='262' height='118' viewBox='0 0 262 118' style='min-width:262px'><text x='24' y='31' font-size='13' text-anchor='middle' fill='#1a1a1a' font-weight='700'>兄</text><rect x='44' y='12' width='40' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><rect x='84' y='12' width='40' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><rect x='124' y='12' width='40' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><rect x='164' y='12' width='40' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><rect x='204' y='12' width='40' height='28' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><text x='24' y='75' font-size='13' text-anchor='middle' fill='#1a1a1a' font-weight='700'>弟</text><rect x='44' y='56' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><rect x='84' y='56' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><rect x='124' y='56' width='40' height='28' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><line x1='164' y1='6' x2='164' y2='92' stroke='#14588f' stroke-width='1.6' stroke-dasharray='4 3'/><line x1='244' y1='46' x2='244' y2='92' stroke='#14588f' stroke-width='1.6' stroke-dasharray='4 3'/><line x1='190' y1='96' x2='164' y2='96' stroke='#14588f' stroke-width='1.6'/><polygon points='164,96 171.2,99.5 171.2,92.5' fill='#14588f'/><line x1='218' y1='96' x2='244' y2='96' stroke='#14588f' stroke-width='1.6'/><polygon points='244,96 236.8,92.5 236.8,99.5' fill='#14588f'/><line x1='190' y1='96' x2='218' y2='96' stroke='#14588f' stroke-width='1.6'/><text x='204' y='114' font-size='13' text-anchor='middle' fill='#14588f'>兄が2つ分多い</text></svg>"
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "pages": [
+  [
+   {
+    "unit": 1,
+    "q": "次の計算をしましょう。\n4.7 × 0.68",
+    "answer": "3.196",
+    "steps": [
+     "47 × 68 = 3196",
+     "小数点より右のけた数は、1けた＋2けたで3けた"
+    ],
+    "space": "m",
+    "wide": false,
+    "fig": ""
+   },
+   {
+    "unit": 1,
+    "q": "わり切れるまで計算しましょう。\n5.7 ÷ 0.76",
+    "answer": "7.5",
+    "steps": [
+     "わる数とわられる数を100倍して 570 ÷ 76",
+     "76 × 7 = 532、残りは 38",
+     "380 ÷ 76 = 5 なので 7.5"
+    ],
+    "space": "m",
+    "wide": false,
+    "fig": ""
+   },
+   {
+    "unit": 1,
+    "q": "18と42の最小公倍数を求めましょう。",
+    "answer": "126",
+    "steps": [
+     "42の倍数を小さい順に書く：42、84、126、…",
+     "このうち、はじめて18でわり切れるのは126（126 ÷ 18 = 7）"
+    ],
+    "space": "s",
+    "wide": false,
+    "fig": ""
+   },
+   {
+    "unit": 2,
+    "q": "次の計算をしましょう。\n{11/12} − {4/15}",
+    "answer": "{13/20}",
+    "steps": [
+     "分母を60にそろえて {55/60} − {16/60} = {39/60}",
+     "分母と分子を3でわって約分する"
+    ],
+    "space": "s",
+    "wide": false,
+    "fig": ""
+   },
+   {
+    "unit": 2,
+    "q": "次の計算をしましょう。\n{1 7/8} × {4/9}",
+    "answer": "{5/6}",
+    "steps": [
+     "帯分数を仮分数に直して {15/8} × {4/9}",
+     "15と9を3で、4と8を4で約分して {5/2} × {1/3}"
+    ],
+    "space": "m",
+    "wide": false,
+    "fig": ""
+   },
+   {
+    "unit": 2,
+    "q": "次の計算をしましょう。\n0.6 ÷ {9/14} × {5/6}",
+    "answer": "{7/9}",
+    "steps": [
+     "0.6を分数に直すと {3/5}",
+     "わり算は逆数をかけて {3/5} × {14/9} × {5/6}",
+     "= {210/270} = {7/9}（とちゅうで約分すると楽です）"
+    ],
+    "space": "m",
+    "wide": false,
+    "fig": ""
+   },
+   {
+    "unit": 3,
+    "q": "次の計算をしましょう。\n50 − (13 + 8 × 4) ÷ 5",
+    "answer": "41",
+    "steps": [
+     "かっこの中は、かけ算が先：13 + 32 = 45",
+     "次にわり算：45 ÷ 5 = 9",
+     "最後にひき算：50 − 9 = 41"
+    ],
+    "space": "m",
+    "wide": false,
+    "fig": ""
+   },
+   {
+    "unit": 3,
+    "q": "くふうして計算しましょう。\n5.8 × 7.4 − 5.8 × 2.4",
+    "answer": "29",
+    "steps": [
+     "5.8が共通なので 5.8 × (7.4 − 2.4)",
+     "= 5.8 × 5 = 29"
+    ],
+    "space": "m",
+    "wide": false,
+    "fig": ""
+   },
+   {
+    "unit": 3,
+    "q": "x にあてはまる数を求めましょう。\n(x − 9) × 6 = 84",
+    "answer": "23",
+    "steps": [
+     "x − 9 = 84 ÷ 6 = 14",
+     "x = 14 + 9 = 23",
+     "確かめ：(23 − 9) × 6 = 84"
+    ],
+    "space": "m",
+    "wide": false,
+    "fig": ""
+   },
+   {
+    "unit": 6,
+    "q": "3.5 : 1.4 を、できるだけ小さい整数の比で表しましょう。",
+    "answer": "5 : 2",
+    "steps": [
+     "両方を10倍して 35 : 14",
+     "両方を7でわって 5 : 2"
+    ],
+    "space": "m",
+    "wide": false,
+    "fig": ""
+   }
+  ],
+  [
+   {
+    "unit": 4,
+    "q": "1年生160人のうち、自転車で通学する人は56人です。1年生全体をもとにした、自転車で通学する人の割合を、歩合で表しましょう。",
+    "answer": "3割5分",
+    "steps": [
+     "56 ÷ 160 = 0.35",
+     "0.1は1割、0.01は1分なので、0.35は3割5分"
+    ],
+    "space": "l",
+    "wide": false,
+    "fig": ""
+   },
+   {
+    "unit": 4,
+    "q": "2800円のTシャツが、15%引きで売られています。代金は何円ですか。",
+    "answer": "2380円",
+    "steps": [
+     "15%引きなので、代金はもとのねだんの 100 − 15 = 85（%）",
+     "2800 × 0.85 = 2380"
+    ],
+    "space": "l",
+    "wide": false,
+    "fig": ""
+   },
+   {
+    "unit": 4,
+    "q": "下の帯グラフは、図書室で1か月間に貸し出した本の数の割合を、種類別に表したものです。歴史の本は54さつでした。物語の本は何さつですか。",
+    "answer": "144さつ",
+    "steps": [
+     "歴史は65%から80%までなので 15%、物語は 40%",
+     "全体は 54 ÷ 0.15 = 360（さつ）",
+     "物語は 360 × 0.4 = 144（さつ）"
+    ],
+    "space": "s",
+    "wide": false,
+    "fig": "<svg width='300' height='88' viewBox='0 0 300 88'><rect x='14.0' y='8' width='108.0' height='34' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.3'/><text x='68.0' y='30.0' font-size='13' text-anchor='middle' fill='#1a1a1a'>物語</text><rect x='122.0' y='8' width='67.5' height='34' fill='#fff' stroke='#1a1a1a' stroke-width='1.3'/><text x='155.8' y='30.0' font-size='13' text-anchor='middle' fill='#1a1a1a'>科学</text><rect x='189.5' y='8' width='40.5' height='34' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.3'/><text x='209.8' y='30.0' font-size='13' text-anchor='middle' fill='#1a1a1a'>歴史</text><rect x='230.0' y='8' width='54.0' height='34' fill='#fff' stroke='#1a1a1a' stroke-width='1.3'/><text x='257.0' y='30.0' font-size='13' text-anchor='middle' fill='#1a1a1a'>その他</text><line x1='14.0' y1='42.0' x2='14.0' y2='52.0' stroke='#1a1a1a' stroke-width='1' /><line x1='27.5' y1='42.0' x2='27.5' y2='47.0' stroke='#1a1a1a' stroke-width='1' /><line x1='41.0' y1='42.0' x2='41.0' y2='52.0' stroke='#1a1a1a' stroke-width='1' /><line x1='54.5' y1='42.0' x2='54.5' y2='47.0' stroke='#1a1a1a' stroke-width='1' /><line x1='68.0' y1='42.0' x2='68.0' y2='52.0' stroke='#1a1a1a' stroke-width='1' /><line x1='81.5' y1='42.0' x2='81.5' y2='47.0' stroke='#1a1a1a' stroke-width='1' /><line x1='95.0' y1='42.0' x2='95.0' y2='52.0' stroke='#1a1a1a' stroke-width='1' /><line x1='108.5' y1='42.0' x2='108.5' y2='47.0' stroke='#1a1a1a' stroke-width='1' /><line x1='122.0' y1='42.0' x2='122.0' y2='52.0' stroke='#1a1a1a' stroke-width='1' /><line x1='135.5' y1='42.0' x2='135.5' y2='47.0' stroke='#1a1a1a' stroke-width='1' /><line x1='149.0' y1='42.0' x2='149.0' y2='52.0' stroke='#1a1a1a' stroke-width='1' /><line x1='162.5' y1='42.0' x2='162.5' y2='47.0' stroke='#1a1a1a' stroke-width='1' /><line x1='176.0' y1='42.0' x2='176.0' y2='52.0' stroke='#1a1a1a' stroke-width='1' /><line x1='189.5' y1='42.0' x2='189.5' y2='47.0' stroke='#1a1a1a' stroke-width='1' /><line x1='203.0' y1='42.0' x2='203.0' y2='52.0' stroke='#1a1a1a' stroke-width='1' /><line x1='216.5' y1='42.0' x2='216.5' y2='47.0' stroke='#1a1a1a' stroke-width='1' /><line x1='230.0' y1='42.0' x2='230.0' y2='52.0' stroke='#1a1a1a' stroke-width='1' /><line x1='243.5' y1='42.0' x2='243.5' y2='47.0' stroke='#1a1a1a' stroke-width='1' /><line x1='257.0' y1='42.0' x2='257.0' y2='52.0' stroke='#1a1a1a' stroke-width='1' /><line x1='270.5' y1='42.0' x2='270.5' y2='47.0' stroke='#1a1a1a' stroke-width='1' /><line x1='284.0' y1='42.0' x2='284.0' y2='52.0' stroke='#1a1a1a' stroke-width='1' /><text x='14.0' y='66.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>0</text><text x='68.0' y='66.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>20</text><text x='122.0' y='66.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>40</text><text x='176.0' y='66.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>60</text><text x='230.0' y='66.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>80</text><text x='284.0' y='66.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>100</text><text x='298.0' y='82.0' font-size='12' text-anchor='end' fill='#1a1a1a'>（%）</text></svg>"
+   },
+   {
+    "unit": 6,
+    "q": "下のグラフは、ある針金の長さと重さの関係を表したものです。同じ針金18mの重さは何gですか。",
+    "answer": "216g",
+    "steps": [
+     "グラフから、5mで60gなので、1mは 60 ÷ 5 = 12（g）",
+     "12 × 18 = 216"
+    ],
+    "space": "s",
+    "wide": false,
+    "fig": "<svg width='262' height='186' viewBox='0 0 262 186'><line x1='44.0' y1='150.0' x2='44.0' y2='31.0' stroke='#aaa' stroke-width='0.6' /><line x1='63.0' y1='150.0' x2='63.0' y2='31.0' stroke='#aaa' stroke-width='0.6' /><line x1='82.0' y1='150.0' x2='82.0' y2='31.0' stroke='#aaa' stroke-width='0.6' /><line x1='101.0' y1='150.0' x2='101.0' y2='31.0' stroke='#aaa' stroke-width='0.6' /><line x1='120.0' y1='150.0' x2='120.0' y2='31.0' stroke='#aaa' stroke-width='0.6' /><line x1='139.0' y1='150.0' x2='139.0' y2='31.0' stroke='#aaa' stroke-width='0.6' /><line x1='158.0' y1='150.0' x2='158.0' y2='31.0' stroke='#aaa' stroke-width='0.6' /><line x1='177.0' y1='150.0' x2='177.0' y2='31.0' stroke='#aaa' stroke-width='0.6' /><line x1='196.0' y1='150.0' x2='196.0' y2='31.0' stroke='#aaa' stroke-width='0.6' /><line x1='215.0' y1='150.0' x2='215.0' y2='31.0' stroke='#aaa' stroke-width='0.6' /><line x1='234.0' y1='150.0' x2='234.0' y2='31.0' stroke='#aaa' stroke-width='0.6' /><line x1='44.0' y1='150.0' x2='234.0' y2='150.0' stroke='#aaa' stroke-width='0.6' /><line x1='44.0' y1='133.0' x2='234.0' y2='133.0' stroke='#aaa' stroke-width='0.6' /><line x1='44.0' y1='116.0' x2='234.0' y2='116.0' stroke='#aaa' stroke-width='0.6' /><line x1='44.0' y1='99.0' x2='234.0' y2='99.0' stroke='#aaa' stroke-width='0.6' /><line x1='44.0' y1='82.0' x2='234.0' y2='82.0' stroke='#aaa' stroke-width='0.6' /><line x1='44.0' y1='65.0' x2='234.0' y2='65.0' stroke='#aaa' stroke-width='0.6' /><line x1='44.0' y1='48.0' x2='234.0' y2='48.0' stroke='#aaa' stroke-width='0.6' /><line x1='44.0' y1='31.0' x2='234.0' y2='31.0' stroke='#aaa' stroke-width='0.6' /><line x1='44.0' y1='150.0' x2='243.5' y2='150.0' stroke='#1a1a1a' stroke-width='1.3' /><line x1='44.0' y1='150.0' x2='44.0' y2='25.0' stroke='#1a1a1a' stroke-width='1.3' /><line x1='44.0' y1='150.0' x2='234.0' y2='48.0' stroke='#14588f' stroke-width='2.4' /><text x='35.0' y='165.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>0</text><text x='139.0' y='165.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>5</text><text x='234.0' y='165.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>10</text><text x='38.0' y='137.0' font-size='12' text-anchor='end' fill='#1a1a1a'>20</text><text x='38.0' y='120.0' font-size='12' text-anchor='end' fill='#1a1a1a'>40</text><text x='38.0' y='103.0' font-size='12' text-anchor='end' fill='#1a1a1a'>60</text><text x='38.0' y='86.0' font-size='12' text-anchor='end' fill='#1a1a1a'>80</text><text x='38.0' y='69.0' font-size='12' text-anchor='end' fill='#1a1a1a'>100</text><text x='38.0' y='52.0' font-size='12' text-anchor='end' fill='#1a1a1a'>120</text><text x='38.0' y='35.0' font-size='12' text-anchor='end' fill='#1a1a1a'>140</text><text x='244.0' y='182.0' font-size='12' text-anchor='end' fill='#1a1a1a'>長さ（m）</text><text x='4.0' y='15.0' font-size='12' text-anchor='start' fill='#1a1a1a'>重さ（g）</text></svg>"
+   },
+   {
+    "unit": 5,
+    "q": "面積が32km²、人口が50400人の市があります。この市の人口密度（1km²あたりの人口）を求めましょう。",
+    "answer": "1575人",
+    "steps": [
+     "人口密度 = 人口 ÷ 面積",
+     "50400 ÷ 32 = 1575"
+    ],
+    "space": "l",
+    "wide": false,
+    "fig": ""
+   },
+   {
+    "unit": 5,
+    "q": "時速63kmで走る電車の速さは、秒速何mですか。",
+    "answer": "秒速17.5m",
+    "steps": [
+     "63km = 63000m、1時間 = 3600秒",
+     "63000 ÷ 3600 = 17.5"
+    ],
+    "space": "l",
+    "wide": false,
+    "fig": ""
+   },
+   {
+    "unit": 5,
+    "q": "ゆうきさんの家から駅までは2.1kmです。はじめの16分間は分速75mで歩き、残りの道のりを分速150mで走りました。家から駅まで、全部で何分かかりましたか。",
+    "answer": "22分",
+    "steps": [
+     "歩いた道のりは 75 × 16 = 1200（m）",
+     "残りは 2100 − 1200 = 900（m）",
+     "走った時間は 900 ÷ 150 = 6（分）",
+     "16 + 6 = 22（分）"
+    ],
+    "space": "l",
+    "wide": false,
+    "fig": ""
+   },
+   {
+    "unit": 6,
+    "q": "牛乳とコーヒーを 4 : 5 の割合で混ぜて、コーヒー牛乳を720mL作ります。牛乳は何mL必要ですか。",
+    "answer": "320mL",
+    "steps": [
+     "全体を 4 + 5 = 9 とみると、牛乳は全体の {4/9}",
+     "720 × {4/9} = 320"
+    ],
+    "space": "l",
+    "wide": false,
+    "fig": ""
+   },
+   {
+    "unit": 8,
+    "q": "[0]、[3]、[5]、[8] の4枚のカードがあります。このうち3枚を選んで並べ、3けたの整数を作ります。整数は全部で何通りできますか。",
+    "answer": "18通り",
+    "steps": [
+     "百の位に0は使えないので、3、5、8の3通り",
+     "十の位は残りの3通り、一の位は残りの2通り",
+     "3 × 3 × 2 = 18（通り）"
+    ],
+    "space": "m",
+    "wide": true,
+    "fig": ""
+   }
+  ],
+  [
+   {
+    "unit": 7,
+    "q": "下の図は正八角形で、線対称な図形です。対称のじくは全部で何本ありますか。",
+    "answer": "8本",
+    "steps": [
+     "向かい合う頂点を結ぶ直線が4本",
+     "向かい合う辺の真ん中どうしを結ぶ直線が4本",
+     "4 + 4 = 8（本）"
+    ],
+    "space": "l",
+    "wide": false,
+    "fig": "<svg width='140' height='128' viewBox='0 0 140 128'><polygon points='123.6,86.2 92.2,117.6 47.8,117.6 16.4,86.2 16.4,41.8 47.8,10.4 92.2,10.4 123.6,41.8' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5'/></svg>"
+   },
+   {
+    "unit": 7,
+    "q": "下の図の三角形ABCは、辺ABと辺ACの長さが等しい二等辺三角形です。辺BCをまっすぐのばした直線上に点Dがあります。角「あ」の大きさは何度ですか。",
+    "answer": "114°",
+    "steps": [
+     "角Bと角Cは等しいので、(180 − 48) ÷ 2 = 66",
+     "一直線の角は180°なので、180 − 66 = 114"
+    ],
+    "space": "l",
+    "wide": false,
+    "fig": "<svg width='220' height='154' viewBox='0 0 220 154'><polygon points='80,20 30.1,132 129.9,132' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5'/><line x1='129.9' y1='132.0' x2='204.9' y2='132.0' stroke='#1a1a1a' stroke-width='1.5' /><line x1='59.6' y1='78.0' x2='50.5' y2='74.0' stroke='#1a1a1a' stroke-width='1.5' /><line x1='109.5' y1='74.0' x2='100.4' y2='78.0' stroke='#1a1a1a' stroke-width='1.5' /><path d='M120.9 111.9 A22 22 0 0 1 151.9 132' fill='none' stroke='#14588f' stroke-width='1.8'/><text x='156.9' y='112.0' font-size='14' text-anchor='middle' fill='#1a1a1a'>あ</text><path d='M70.2 41.9 A24 24 0 0 0 89.8 41.9' fill='none' stroke='#1a1a1a' stroke-width='1.2'/><text x='81.0' y='75.0' font-size='13' text-anchor='middle' fill='#1a1a1a'>48°</text><text x='80.0' y='14.0' font-size='13' text-anchor='middle' fill='#1a1a1a'>A</text><text x='26.1' y='148.0' font-size='13' text-anchor='middle' fill='#1a1a1a'>B</text><text x='129.9' y='148.0' font-size='13' text-anchor='middle' fill='#1a1a1a'>C</text><text x='202.9' y='148.0' font-size='13' text-anchor='middle' fill='#1a1a1a'>D</text></svg>"
+   },
+   {
+    "unit": 7,
+    "q": "下の図は、長方形から半円を切り取った形です。色をぬった部分の面積を求めましょう。円周率は3.14とします。",
+    "answer": "159.48cm²",
+    "steps": [
+     "長方形は 12 × 18 = 216（cm²）",
+     "半円の半径は 12 ÷ 2 = 6（cm）",
+     "半円は 6 × 6 × 3.14 ÷ 2 = 56.52（cm²）",
+     "216 − 56.52 = 159.48（cm²）"
+    ],
+    "space": "l",
+    "wide": false,
+    "fig": "<svg width='222' height='142' viewBox='0 0 222 142'><path d='M48 10 H210 A54.0 54.0 0 0 0 210 118 H48 Z' fill='#c9dcec' stroke='#1a1a1a' stroke-width='1.5'/><line x1='210.0' y1='10.0' x2='210.0' y2='118.0' stroke='#1a1a1a' stroke-width='1.3' stroke-dasharray='4 3'/><text x='42.0' y='69.0' font-size='13' text-anchor='end' fill='#1a1a1a'>12cm</text><text x='129.0' y='136.0' font-size='13' text-anchor='middle' fill='#1a1a1a'>18cm</text></svg>"
+   },
+   {
+    "unit": 7,
+    "q": "下の図の円柱の体積を求めましょう。円周率は3.14とします。",
+    "answer": "753.6cm³",
+    "steps": [
+     "底面の半径は 8 ÷ 2 = 4（cm）",
+     "底面積は 4 × 4 × 3.14 = 50.24（cm²）",
+     "体積 = 底面積 × 高さ なので 50.24 × 15 = 753.6"
+    ],
+    "space": "l",
+    "wide": false,
+    "fig": "<svg width='160' height='162' viewBox='0 0 160 162'><path d='M30 26 V146 A32 9 0 0 0 94 146 V26' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.5'/><path d='M30 146 A32 9 0 0 1 94 146' fill='none' stroke='#1a1a1a' stroke-width='1' stroke-dasharray='4 3'/><ellipse cx='62' cy='26' rx='32' ry='9' fill='#fff' stroke='#1a1a1a' stroke-width='1.5'/><line x1='30.0' y1='26.0' x2='94.0' y2='26.0' stroke='#14588f' stroke-width='1.5' /><text x='62.0' y='13.0' font-size='13' text-anchor='middle' fill='#1a1a1a'>8cm</text><line x1='104.0' y1='26.0' x2='104.0' y2='146.0' stroke='#1a1a1a' stroke-width='1' /><line x1='100.0' y1='26.0' x2='108.0' y2='26.0' stroke='#1a1a1a' stroke-width='1' /><line x1='100.0' y1='146.0' x2='108.0' y2='146.0' stroke='#1a1a1a' stroke-width='1' /><text x='112.0' y='91.0' font-size='13' text-anchor='start' fill='#1a1a1a'>15cm</text></svg>"
+   },
+   {
+    "unit": 8,
+    "q": "下のドットプロットは、10人の小テスト（10点満点）の結果です。中央値は何点ですか。",
+    "answer": "7.5点",
+    "steps": [
+     "小さい順に 4、5、5、6、7、8、8、8、9、10",
+     "10人なので、中央値は5番目と6番目の平均",
+     "(7 + 8) ÷ 2 = 7.5"
+    ],
+    "space": "l",
+    "wide": false,
+    "fig": "<svg width='284' height='118' viewBox='0 0 284 118'><line x1='10.0' y1='76.0' x2='270.0' y2='76.0' stroke='#1a1a1a' stroke-width='1.3' /><line x1='20.0' y1='76.0' x2='20.0' y2='81.0' stroke='#1a1a1a' stroke-width='1' /><text x='20.0' y='95.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>0</text><line x1='44.0' y1='76.0' x2='44.0' y2='81.0' stroke='#1a1a1a' stroke-width='1' /><text x='44.0' y='95.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>1</text><line x1='68.0' y1='76.0' x2='68.0' y2='81.0' stroke='#1a1a1a' stroke-width='1' /><text x='68.0' y='95.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>2</text><line x1='92.0' y1='76.0' x2='92.0' y2='81.0' stroke='#1a1a1a' stroke-width='1' /><text x='92.0' y='95.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>3</text><line x1='116.0' y1='76.0' x2='116.0' y2='81.0' stroke='#1a1a1a' stroke-width='1' /><text x='116.0' y='95.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>4</text><line x1='140.0' y1='76.0' x2='140.0' y2='81.0' stroke='#1a1a1a' stroke-width='1' /><text x='140.0' y='95.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>5</text><line x1='164.0' y1='76.0' x2='164.0' y2='81.0' stroke='#1a1a1a' stroke-width='1' /><text x='164.0' y='95.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>6</text><line x1='188.0' y1='76.0' x2='188.0' y2='81.0' stroke='#1a1a1a' stroke-width='1' /><text x='188.0' y='95.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>7</text><line x1='212.0' y1='76.0' x2='212.0' y2='81.0' stroke='#1a1a1a' stroke-width='1' /><text x='212.0' y='95.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>8</text><line x1='236.0' y1='76.0' x2='236.0' y2='81.0' stroke='#1a1a1a' stroke-width='1' /><text x='236.0' y='95.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>9</text><line x1='260.0' y1='76.0' x2='260.0' y2='81.0' stroke='#1a1a1a' stroke-width='1' /><text x='260.0' y='95.0' font-size='12' text-anchor='middle' fill='#1a1a1a'>10</text><circle cx='116' cy='66' r='6' fill='#14588f'/><circle cx='140' cy='66' r='6' fill='#14588f'/><circle cx='140' cy='49' r='6' fill='#14588f'/><circle cx='164' cy='66' r='6' fill='#14588f'/><circle cx='188' cy='66' r='6' fill='#14588f'/><circle cx='212' cy='66' r='6' fill='#14588f'/><circle cx='212' cy='49' r='6' fill='#14588f'/><circle cx='212' cy='32' r='6' fill='#14588f'/><circle cx='236' cy='66' r='6' fill='#14588f'/><circle cx='260' cy='66' r='6' fill='#14588f'/><text x='274.0' y='112.0' font-size='12' text-anchor='end' fill='#1a1a1a'>（点）</text></svg>"
+   },
+   {
+    "unit": 8,
+    "q": "姉と妹の貯金を合わせると2040円です。姉の貯金は、妹の貯金の2倍より180円多いそうです。姉の貯金は何円ですか。下の線分図を見て考えましょう。",
+    "answer": "1420円",
+    "steps": [
+     "2040 − 180 = 1860（円）が、妹の貯金の3倍",
+     "妹は 1860 ÷ 3 = 620（円）",
+     "姉は 620 × 2 + 180 = 1420（円）",
+     "確かめ：1420 + 620 = 2040"
+    ],
+    "space": "l",
+    "wide": false,
+    "fig": "<svg width='300' height='112' viewBox='0 0 300 112'><text x='30.0' y='49.0' font-size='13' text-anchor='end' fill='#1a1a1a'>妹</text><line x1='40.0' y1='44.0' x2='115.0' y2='44.0' stroke='#1a1a1a' stroke-width='2' /><text x='30.0' y='99.0' font-size='13' text-anchor='end' fill='#1a1a1a'>姉</text><line x1='40.0' y1='94.0' x2='212.0' y2='94.0' stroke='#1a1a1a' stroke-width='2' /><line x1='40.0' y1='39.0' x2='40.0' y2='49.0' stroke='#1a1a1a' stroke-width='1.5' /><line x1='115.0' y1='39.0' x2='115.0' y2='49.0' stroke='#1a1a1a' stroke-width='1.5' /><line x1='40.0' y1='89.0' x2='40.0' y2='99.0' stroke='#1a1a1a' stroke-width='1.5' /><line x1='115.0' y1='89.0' x2='115.0' y2='99.0' stroke='#1a1a1a' stroke-width='1.5' /><line x1='190.0' y1='89.0' x2='190.0' y2='99.0' stroke='#1a1a1a' stroke-width='1.5' /><line x1='212.0' y1='89.0' x2='212.0' y2='99.0' stroke='#1a1a1a' stroke-width='1.5' /><path d='M190 86 q0 -7 7 -7 H205 q7 0 7 7' fill='none' stroke='#1a1a1a' stroke-width='1'/><text x='201.0' y='73.0' font-size='13' text-anchor='middle' fill='#1a1a1a'>180円</text><path d='M226 40 q8 0 8 7 V63 q0 6 6 6 q-6 0 -6 6 V92 q0 7 -8 7' fill='none' stroke='#1a1a1a' stroke-width='1'/><text x='244.0' y='67.0' font-size='12' text-anchor='start' fill='#1a1a1a'>合わせて</text><text x='244.0' y='83.0' font-size='12' text-anchor='start' fill='#1a1a1a'>2040円</text></svg>"
+   }
+  ]
+ ]
+}

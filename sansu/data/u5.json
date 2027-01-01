@@ -1,0 +1,302 @@
+{
+ "title": "単位量あたりの大きさと速さ",
+ "goal": "平均・人口密度・速さを、どれも「1つ分にそろえる」という同じ考え方で求めます。時間や面積などの単位も正しく直せるようにします。",
+ "points": [
+  {
+   "heading": "平均は、でこぼこをならした大きさ",
+   "body": "**平均 ＝ 合計 ÷ 個数**\n多いところから少ないところへ移して、全部を同じにした大きさです。だから、合計は変わりません。\n**合計 ＝ 平均 × 個数** も使えます。",
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='290' height='136' viewBox='0 0 290 136' style='min-width:290px'><rect x='20' y='76' width='34' height='36' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><text x='37' y='128' font-size='13' text-anchor='middle' fill='#1a1a1a'>3個</text><rect x='72' y='28' width='34' height='84' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><text x='89' y='128' font-size='13' text-anchor='middle' fill='#1a1a1a'>7個</text><rect x='124' y='64' width='34' height='48' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><text x='141' y='128' font-size='13' text-anchor='middle' fill='#1a1a1a'>4個</text><rect x='176' y='40' width='34' height='72' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><text x='193' y='128' font-size='13' text-anchor='middle' fill='#1a1a1a'>6個</text><line x1='8' y1='112' x2='226' y2='112' stroke='#1a1a1a' stroke-width='1.2'/><line x1='8' y1='52' x2='226' y2='52' stroke='#14588f' stroke-width='2' stroke-dasharray='6 4'/><text x='232' y='49' font-size='13' text-anchor='start' fill='#14588f'>ならすと</text><text x='232' y='65' font-size='13' text-anchor='start' fill='#14588f' font-weight='700'>5個</text></svg>"
+  },
+  {
+   "heading": "こみぐあいは「1 m²あたり」で比べる",
+   "body": "Aは6 ÷ 8 ＝ 0.75（人）、Bは6 ÷ 12 ＝ 0.5（人）。Aの方がこんでいます。\n広さや人数がちがっても、1つ分にそろえれば比べられます。\n**人口密度 ＝ 人口（人）÷ 面積（km²）**",
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='230' height='128' viewBox='0 0 230 128' style='min-width:230px'><rect x='30' y='10' width='40' height='80' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><line x1='50' y1='10' x2='50' y2='90' stroke='#bbb' stroke-width='0.7'/><line x1='30' y1='30' x2='70' y2='30' stroke='#bbb' stroke-width='0.7'/><line x1='30' y1='50' x2='70' y2='50' stroke='#bbb' stroke-width='0.7'/><line x1='30' y1='70' x2='70' y2='70' stroke='#bbb' stroke-width='0.7'/><circle cx='40.0' cy='20.0' r='5' fill='#14588f'/><circle cx='60.0' cy='20.0' r='5' fill='#14588f'/><circle cx='60.0' cy='40.0' r='5' fill='#14588f'/><circle cx='40.0' cy='60.0' r='5' fill='#14588f'/><circle cx='40.0' cy='80.0' r='5' fill='#14588f'/><circle cx='60.0' cy='80.0' r='5' fill='#14588f'/><rect x='130' y='10' width='60' height='80' fill='#fff' stroke='#1a1a1a' stroke-width='1.2'/><line x1='150' y1='10' x2='150' y2='90' stroke='#bbb' stroke-width='0.7'/><line x1='170' y1='10' x2='170' y2='90' stroke='#bbb' stroke-width='0.7'/><line x1='130' y1='30' x2='190' y2='30' stroke='#bbb' stroke-width='0.7'/><line x1='130' y1='50' x2='190' y2='50' stroke='#bbb' stroke-width='0.7'/><line x1='130' y1='70' x2='190' y2='70' stroke='#bbb' stroke-width='0.7'/><circle cx='140.0' cy='20.0' r='5' fill='#14588f'/><circle cx='180.0' cy='20.0' r='5' fill='#14588f'/><circle cx='160.0' cy='40.0' r='5' fill='#14588f'/><circle cx='140.0' cy='60.0' r='5' fill='#14588f'/><circle cx='180.0' cy='60.0' r='5' fill='#14588f'/><circle cx='160.0' cy='80.0' r='5' fill='#14588f'/><text x='50' y='107' font-size='13' text-anchor='middle' fill='#1a1a1a'>A 8 m²</text><text x='50' y='123' font-size='13' text-anchor='middle' fill='#1a1a1a'>6人</text><text x='160' y='107' font-size='13' text-anchor='middle' fill='#1a1a1a'>B 12 m²</text><text x='160' y='123' font-size='13' text-anchor='middle' fill='#1a1a1a'>6人</text></svg>"
+  },
+  {
+   "heading": "速さは、1時間や1分で進む道のり",
+   "body": "**速さ ＝ 道のり ÷ 時間**\n**道のり ＝ 速さ × 時間**\n**時間 ＝ 道のり ÷ 速さ**\n時速60 kmなら、1時間で60 km、2時間でその2倍の120 km進みます。",
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='296' height='106' viewBox='0 0 296 106' style='min-width:296px'><line x1='20' y1='38' x2='270' y2='38' stroke='#1a1a1a' stroke-width='1.5'/><line x1='20' y1='78' x2='270' y2='78' stroke='#1a1a1a' stroke-width='1.5'/><line x1='25' y1='32' x2='25' y2='44' stroke='#1a1a1a' stroke-width='1.2'/><line x1='25' y1='72' x2='25' y2='84' stroke='#1a1a1a' stroke-width='1.2'/><text x='25' y='24' font-size='13' text-anchor='middle' fill='#1a1a1a'>0</text><text x='25' y='99' font-size='13' text-anchor='middle' fill='#1a1a1a'>0</text><line x1='95' y1='32' x2='95' y2='44' stroke='#1a1a1a' stroke-width='1.2'/><line x1='95' y1='72' x2='95' y2='84' stroke='#1a1a1a' stroke-width='1.2'/><text x='95' y='24' font-size='13' text-anchor='middle' fill='#1a1a1a'>60</text><text x='95' y='99' font-size='13' text-anchor='middle' fill='#1a1a1a'>1</text><line x1='95' y1='46' x2='95' y2='70' stroke='#888' stroke-width='0.8' stroke-dasharray='3 3'/><line x1='165' y1='32' x2='165' y2='44' stroke='#1a1a1a' stroke-width='1.2'/><line x1='165' y1='72' x2='165' y2='84' stroke='#1a1a1a' stroke-width='1.2'/><text x='165' y='24' font-size='13' text-anchor='middle' fill='#1a1a1a'>120</text><text x='165' y='99' font-size='13' text-anchor='middle' fill='#1a1a1a'>2</text><line x1='165' y1='46' x2='165' y2='70' stroke='#888' stroke-width='0.8' stroke-dasharray='3 3'/><line x1='235' y1='32' x2='235' y2='44' stroke='#1a1a1a' stroke-width='1.2'/><line x1='235' y1='72' x2='235' y2='84' stroke='#1a1a1a' stroke-width='1.2'/><text x='235' y='24' font-size='13' text-anchor='middle' fill='#1a1a1a'>180</text><text x='235' y='99' font-size='13' text-anchor='middle' fill='#1a1a1a'>3</text><line x1='235' y1='46' x2='235' y2='70' stroke='#888' stroke-width='0.8' stroke-dasharray='3 3'/><text x='294' y='24' font-size='13' text-anchor='end' fill='#1a1a1a'>(km)</text><text x='294' y='99' font-size='13' text-anchor='end' fill='#1a1a1a'>(時間)</text><line x1='25' y1='38' x2='95' y2='38' stroke='#14588f' stroke-width='4'/><line x1='25' y1='78' x2='95' y2='78' stroke='#14588f' stroke-width='4'/></svg>"
+  },
+  {
+   "heading": "時速・分速・秒速を直す",
+   "body": "1時間は60分、1分は60秒です。長い時間ほど遠くまで進むので、秒速から分速、分速から時速へは60をかけます。反対は60でわります。\n「m」と「km」もそろえましょう。",
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='290' height='84' viewBox='0 0 290 84' style='min-width:290px'><rect x='4' y='26' width='62' height='32' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><text x='35' y='47' font-size='13' text-anchor='middle' fill='#1a1a1a' font-weight='700'>秒速</text><rect x='114' y='26' width='62' height='32' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><text x='145' y='47' font-size='13' text-anchor='middle' fill='#1a1a1a' font-weight='700'>分速</text><rect x='224' y='26' width='62' height='32' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><text x='255' y='47' font-size='13' text-anchor='middle' fill='#1a1a1a' font-weight='700'>時速</text><line x1='70' y1='36' x2='110' y2='36' stroke='#14588f' stroke-width='1.6'/><polygon points='110,36 102.8,32.5 102.8,39.5' fill='#14588f'/><line x1='180' y1='36' x2='220' y2='36' stroke='#14588f' stroke-width='1.6'/><polygon points='220,36 212.8,32.5 212.8,39.5' fill='#14588f'/><text x='90' y='20' font-size='13' text-anchor='middle' fill='#14588f'>×60</text><text x='200' y='20' font-size='13' text-anchor='middle' fill='#14588f'>×60</text><line x1='110' y1='50' x2='70' y2='50' stroke='#1a1a1a' stroke-width='1.6'/><polygon points='70,50 77.2,53.5 77.2,46.5' fill='#1a1a1a'/><line x1='220' y1='50' x2='180' y2='50' stroke='#1a1a1a' stroke-width='1.6'/><polygon points='180,50 187.2,53.5 187.2,46.5' fill='#1a1a1a'/><text x='90' y='74' font-size='13' text-anchor='middle' fill='#1a1a1a'>÷60</text><text x='200' y='74' font-size='13' text-anchor='middle' fill='#1a1a1a'>÷60</text></svg>"
+  },
+  {
+   "heading": "単位は「もとの長さ」にもどって考える",
+   "body": "1 m²は100 cm × 100 cm ＝ **10000 cm²**\n1 km²は1000 m × 1000 m ＝ **1000000 m²**\n1 a ＝ 100 m²、1 ha ＝ 100 a ＝ 10000 m²\n1 L ＝ 1000 mL ＝ 1000 cm³、1 m³ ＝ 1000 L\n1 kg ＝ 1000 g、1 t ＝ 1000 kg",
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='200' height='130' viewBox='0 0 200 130' style='min-width:200px'><rect x='74' y='8' width='100' height='100' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2'/><line x1='84' y1='8' x2='84' y2='108' stroke='#9ab' stroke-width='0.5'/><line x1='74' y1='18' x2='174' y2='18' stroke='#9ab' stroke-width='0.5'/><line x1='94' y1='8' x2='94' y2='108' stroke='#9ab' stroke-width='0.5'/><line x1='74' y1='28' x2='174' y2='28' stroke='#9ab' stroke-width='0.5'/><line x1='104' y1='8' x2='104' y2='108' stroke='#9ab' stroke-width='0.5'/><line x1='74' y1='38' x2='174' y2='38' stroke='#9ab' stroke-width='0.5'/><line x1='114' y1='8' x2='114' y2='108' stroke='#9ab' stroke-width='0.5'/><line x1='74' y1='48' x2='174' y2='48' stroke='#9ab' stroke-width='0.5'/><line x1='124' y1='8' x2='124' y2='108' stroke='#9ab' stroke-width='0.5'/><line x1='74' y1='58' x2='174' y2='58' stroke='#9ab' stroke-width='0.5'/><line x1='134' y1='8' x2='134' y2='108' stroke='#9ab' stroke-width='0.5'/><line x1='74' y1='68' x2='174' y2='68' stroke='#9ab' stroke-width='0.5'/><line x1='144' y1='8' x2='144' y2='108' stroke='#9ab' stroke-width='0.5'/><line x1='74' y1='78' x2='174' y2='78' stroke='#9ab' stroke-width='0.5'/><line x1='154' y1='8' x2='154' y2='108' stroke='#9ab' stroke-width='0.5'/><line x1='74' y1='88' x2='174' y2='88' stroke='#9ab' stroke-width='0.5'/><line x1='164' y1='8' x2='164' y2='108' stroke='#9ab' stroke-width='0.5'/><line x1='74' y1='98' x2='174' y2='98' stroke='#9ab' stroke-width='0.5'/><rect x='74' y='8' width='100' height='100' fill='none' stroke='#1a1a1a' stroke-width='1.2'/><text x='68' y='55' font-size='13' text-anchor='end' fill='#1a1a1a'>1 m</text><text x='68' y='71' font-size='12' text-anchor='end' fill='#1a1a1a'>(100 cm)</text><text x='124' y='125' font-size='12' text-anchor='middle' fill='#1a1a1a'>1 m (100 cm)</text></svg>"
+  }
+ ],
+ "examples": [
+  {
+   "q": "5日間に読んだ本のページ数は、12、18、0、15、20でした。1日平均何ページ読みましたか。",
+   "steps": [
+    "合計は 12 ＋ 18 ＋ 0 ＋ 15 ＋ 20 ＝ 65（ページ）",
+    "0ページの日も1日と数えて、65 ÷ 5 ＝ 13"
+   ],
+   "answer": "13ページ",
+   "fig": ""
+  },
+  {
+   "q": "人口96000人、面積75 km²の市の人口密度を求めましょう。",
+   "steps": [
+    "1 km²あたりの人数なので、人口を面積でわります。",
+    "96000 ÷ 75 ＝ 1280"
+   ],
+   "answer": "1280人",
+   "fig": ""
+  },
+  {
+   "q": "時速45 kmで走る車は、2時間40分で何km進みますか。",
+   "steps": [
+    "40分は {40/60} ＝ {2/3} 時間なので、2時間40分は {8/3} 時間",
+    "道のり ＝ 速さ × 時間 より、45 × {8/3} ＝ 120"
+   ],
+   "answer": "120 km",
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='250' height='80' viewBox='0 0 250 80' style='min-width:250px'><line x1='15' y1='40' x2='235' y2='40' stroke='#1a1a1a' stroke-width='2'/><line x1='15' y1='33' x2='15' y2='47' stroke='#1a1a1a' stroke-width='1.2'/><line x1='235' y1='33' x2='235' y2='47' stroke='#1a1a1a' stroke-width='1.2'/><text x='125' y='28' font-size='13' text-anchor='middle' fill='#1a1a1a'>時速45 km</text><text x='125' y='62' font-size='13' text-anchor='middle' fill='#1a1a1a'>2時間40分</text><text x='125' y='77' font-size='13' text-anchor='middle' fill='#14588f'>道のり □ km</text></svg>"
+  },
+  {
+   "q": "時速54 kmは、秒速何mですか。",
+   "steps": [
+    "54 km ＝ 54000 m",
+    "1分では 54000 ÷ 60 ＝ 900（m）",
+    "1秒では 900 ÷ 60 ＝ 15（m）"
+   ],
+   "answer": "秒速15 m",
+   "fig": ""
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "0、4、8の平均は\n（4 ＋ 8）÷ 2 ＝ 6",
+   "right": "（0 ＋ 4 ＋ 8）÷ 3 ＝ 4",
+   "why": "0も1つの記録なので、個数に入れます。"
+  },
+  {
+   "wrong": "1時間30分 ＝ 1.3時間",
+   "right": "1時間30分 ＝ 1.5時間",
+   "why": "30分は {30/60} ＝ 0.5時間です。"
+  },
+  {
+   "wrong": "1 m² ＝ 100 cm²",
+   "right": "1 m² ＝ 10000 cm²",
+   "why": "縦も横も100 cmだからです。"
+  }
+ ],
+ "bridge": "中学では、数のかわりに文字を使います。例えば、x kmの道のりを時速40 kmで進むと、かかる時間は {x/40} 時間と表せます。この式から方程式を作り、「いつ追いつくか」などの問題を解きます。",
+ "basic": [
+  {
+   "q": "5個のたまごの重さは、58 g、61 g、63 g、57 g、66 gでした。1個平均何gですか。",
+   "answer": "61 g",
+   "steps": [
+    "合計 58 ＋ 61 ＋ 63 ＋ 57 ＋ 66 ＝ 305（g）",
+    "305 ÷ 5 ＝ 61"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "1日に平均2.4 km走ります。25日間では、合計何km走ることになりますか。",
+   "answer": "60 km",
+   "steps": [
+    "合計 ＝ 平均 × 日数",
+    "2.4 × 25 ＝ 60"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "人口84000人、面積60 km²の市があります。人口密度を求めましょう。",
+   "answer": "1400人",
+   "steps": [
+    "人口 ÷ 面積",
+    "84000 ÷ 60 ＝ 1400"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "12 m²のAの部屋に9人、16 m²のBの部屋に14人います。どちらの部屋がこんでいますか。",
+   "answer": "Bの部屋",
+   "steps": [
+    "1 m²あたりの人数で比べます。",
+    "A：9 ÷ 12 ＝ 0.75（人）",
+    "B：14 ÷ 16 ＝ 0.875（人）"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "180 kmの道のりを2時間30分で走る電車の速さは、時速何kmですか。",
+   "answer": "時速72 km",
+   "steps": [
+    "2時間30分 ＝ 2.5時間",
+    "180 ÷ 2.5 ＝ 72"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "分速70 mで歩きます。1時間15分では、何m進みますか。",
+   "answer": "5250 m",
+   "steps": [
+    "分速なので、時間を分にそろえます。",
+    "1時間15分 ＝ 75分",
+    "70 × 75 ＝ 5250"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "時速48 kmで走る車が、84 km進むのにかかる時間は、何時間何分ですか。",
+   "answer": "1時間45分",
+   "steps": [
+    "84 ÷ 48 ＝ 1.75（時間）",
+    "0.75時間 ＝ 60 × 0.75 ＝ 45（分）"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "時速72 kmは、秒速何mですか。",
+   "answer": "秒速20 m",
+   "steps": [
+    "72 km ＝ 72000 m",
+    "72000 ÷ 60 ＝ 1200（分速1200 m）",
+    "1200 ÷ 60 ＝ 20"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "3.2 m²は、何cm²ですか。",
+   "answer": "32000 cm²",
+   "steps": [
+    "1 m² ＝ 10000 cm²",
+    "3.2 × 10000 ＝ 32000"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "水が0.45 m³あります。何Lですか。",
+   "answer": "450 L",
+   "steps": [
+    "1 m³ ＝ 1000 L",
+    "0.45 × 1000 ＝ 450"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  }
+ ],
+ "practice": [
+  {
+   "q": "算数のテストを4回受けて、平均は82点でした。5回の平均を84点にするには、5回目に何点とればよいですか。",
+   "answer": "92点",
+   "steps": [
+    "4回の合計は 82 × 4 ＝ 328（点）",
+    "5回の合計を 84 × 5 ＝ 420（点）にします。",
+    "420 － 328 ＝ 92"
+   ],
+   "space": "m",
+   "wide": true,
+   "fig": ""
+  },
+  {
+   "q": "Aの車は30 Lのガソリンで540 km、Bの車は25 Lのガソリンで475 km走ります。1 Lあたりに走る道のりは、どちらの車が何km長いですか。",
+   "answer": "Bの車が1 km長い",
+   "steps": [
+    "A：540 ÷ 30 ＝ 18（km）",
+    "B：475 ÷ 25 ＝ 19（km）",
+    "19 － 18 ＝ 1"
+   ],
+   "space": "m",
+   "wide": true,
+   "fig": ""
+  },
+  {
+   "q": "2.5 haの田から、13.5 tの米がとれました。1 aあたり何kgの米がとれましたか。",
+   "answer": "54 kg",
+   "steps": [
+    "2.5 ha ＝ 250 a",
+    "13.5 t ＝ 13500 kg",
+    "13500 ÷ 250 ＝ 54"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "かみなりが光ってから7秒後に音が聞こえました。音の速さを秒速340 mとすると、かみなりまでの道のりは何kmですか。",
+   "answer": "2.38 km",
+   "steps": [
+    "340 × 7 ＝ 2380（m）",
+    "2380 m ＝ 2.38 km"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "秒速30 mで走るチーターと、時速100 kmで走る車では、どちらが速いですか。",
+   "answer": "チーター",
+   "steps": [
+    "30 × 60 × 60 ＝ 108000（m）",
+    "秒速30 m ＝ 時速108 km",
+    "時速100 kmより速いです。"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "家から図書館まで1.8 kmあります。午前9時50分に家を出て分速75 mで歩くと、午前何時何分に着きますか。",
+   "answer": "午前10時14分",
+   "steps": [
+    "1.8 km ＝ 1800 m",
+    "1800 ÷ 75 ＝ 24（分）",
+    "9時50分の24分後です。"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "12 kmはなれた湖まで自転車で往復しました。行きは時速12 km、帰りは時速20 kmでした。往復の平均の速さは、時速何kmですか。",
+   "answer": "時速15 km",
+   "steps": [
+    "行き 12 ÷ 12 ＝ 1（時間）、帰り 12 ÷ 20 ＝ 0.6（時間）",
+    "往復 24 kmを1.6時間で進みました。",
+    "24 ÷ 1.6 ＝ 15",
+    "（12 ＋ 20）÷ 2 は、行きと帰りで時間がちがうので使えません。"
+   ],
+   "space": "m",
+   "wide": true,
+   "fig": ""
+  },
+  {
+   "q": "弟が分速60 mで歩いて家を出ました。その6分後に、兄が分速150 mの自転車で同じ道を追いかけました。兄が弟に追いつくのは、兄が家を出てから何分後ですか。また、それは家から何mのところですか。",
+   "answer": "4分後、600 m",
+   "steps": [
+    "兄が出るとき、弟は 60 × 6 ＝ 360（m）先にいます。",
+    "1分ごとに 150 － 60 ＝ 90（m）ずつ近づきます。",
+    "360 ÷ 90 ＝ 4（分後）",
+    "150 × 4 ＝ 600（m）"
+   ],
+   "space": "l",
+   "wide": true,
+   "fig": "<svg xmlns='http://www.w3.org/2000/svg' width='300' height='112' viewBox='0 0 300 112' style='min-width:300px'><text x='6' y='34' font-size='13' text-anchor='start' fill='#1a1a1a' font-weight='700'>弟</text><line x1='36' y1='30' x2='284' y2='30' stroke='#1a1a1a' stroke-width='1.5'/><line x1='36' y1='30' x2='284' y2='30' stroke='#1a1a1a' stroke-width='1.6'/><polygon points='284,30 276.8,26.5 276.8,33.5' fill='#1a1a1a'/><line x1='171' y1='23' x2='171' y2='37' stroke='#1a1a1a' stroke-width='1.2'/><text x='103' y='18' font-size='12' text-anchor='middle' fill='#1a1a1a'>6分</text><text x='190' y='52' font-size='12' text-anchor='middle' fill='#1a1a1a'>分速60 m</text><text x='6' y='84' font-size='13' text-anchor='start' fill='#1a1a1a' font-weight='700'>兄</text><line x1='36' y1='80' x2='284' y2='80' stroke='#14588f' stroke-width='1.6'/><polygon points='284,80 276.8,76.5 276.8,83.5' fill='#14588f'/><text x='190' y='102' font-size='12' text-anchor='middle' fill='#14588f'>分速150 m</text><text x='36' y='58' font-size='13' text-anchor='middle' fill='#1a1a1a'>家</text></svg>"
+  }
+ ]
+}

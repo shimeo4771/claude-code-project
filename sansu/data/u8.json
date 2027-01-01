@@ -1,0 +1,285 @@
+{
+ "title": "データと場合の数・文章題",
+ "goal": "データの代表の値、落ちや重なりのない数え方、図を使う文章題を確かめます。",
+ "points": [
+  {
+   "heading": "平均値・中央値・最頻値（さいひんち）",
+   "body": "**平均値** = データの合計 ÷ 個数\n**中央値**：大きさの順に並べた真ん中の値。個数が偶数（ぐうすう）なら、真ん中2つの平均です。\n**最頻値**：最も多く出てくる値。\n図は平均値4、中央値3、最頻値2。平均値は、12のようなはなれた値に引かれます。",
+   "fig": "<svg width='290' height='74' viewBox='0 0 290 74' xmlns='http://www.w3.org/2000/svg'><line x1='8' y1='50' x2='256' y2='50' stroke='#1a1a1a' stroke-width='1.3'/><line x1='16' y1='47' x2='16' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='16' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>0</text><line x1='35.3' y1='47' x2='35.3' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='35.3' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>1</text><circle cx='35.3' cy='42' r='4.5' fill='#14588f'/><line x1='54.7' y1='47' x2='54.7' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='54.7' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>2</text><circle cx='54.7' cy='42' r='4.5' fill='#14588f'/><circle cx='54.7' cy='30' r='4.5' fill='#14588f'/><circle cx='54.7' cy='18' r='4.5' fill='#14588f'/><line x1='74' y1='47' x2='74' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='74' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>3</text><circle cx='74' cy='42' r='4.5' fill='#14588f'/><line x1='93.3' y1='47' x2='93.3' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='93.3' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>4</text><circle cx='93.3' cy='42' r='4.5' fill='#14588f'/><line x1='112.7' y1='47' x2='112.7' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='112.7' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>5</text><circle cx='112.7' cy='42' r='4.5' fill='#14588f'/><circle cx='112.7' cy='30' r='4.5' fill='#14588f'/><line x1='132' y1='47' x2='132' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='132' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>6</text><line x1='151.3' y1='47' x2='151.3' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='151.3' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>7</text><line x1='170.7' y1='47' x2='170.7' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='170.7' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>8</text><line x1='190' y1='47' x2='190' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='190' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>9</text><line x1='209.3' y1='47' x2='209.3' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='209.3' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>10</text><line x1='228.7' y1='47' x2='228.7' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='228.7' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>11</text><line x1='248' y1='47' x2='248' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='248' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>12</text><circle cx='248' cy='42' r='4.5' fill='#14588f'/><text x='261' y='67' font-size='12' text-anchor='start' fill='#1a1a1a'>さつ</text></svg>"
+  },
+  {
+   "heading": "柱状グラフ（ヒストグラム）",
+   "body": "データを同じはばの区間（階級）に分けて、人数を柱の高さで表します。「5以上10未満」は、5をふくみ、10をふくみません。こう決めると、どの値も1つの階級だけに入ります。",
+   "fig": "<svg width='216' height='104' viewBox='0 0 216 104' xmlns='http://www.w3.org/2000/svg'><line x1='28' y1='82' x2='172' y2='82' stroke='#aaa' stroke-width='0.7'/><text x='23' y='86' font-size='12' text-anchor='end' fill='#1a1a1a'>0</text><line x1='28' y1='62' x2='172' y2='62' stroke='#aaa' stroke-width='0.7'/><text x='23' y='66' font-size='12' text-anchor='end' fill='#1a1a1a'>2</text><line x1='28' y1='42' x2='172' y2='42' stroke='#aaa' stroke-width='0.7'/><text x='23' y='46' font-size='12' text-anchor='end' fill='#1a1a1a'>4</text><line x1='28' y1='22' x2='172' y2='22' stroke='#aaa' stroke-width='0.7'/><text x='23' y='26' font-size='12' text-anchor='end' fill='#1a1a1a'>6</text><polygon points='36,82 36,72 68,72 68,82' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2' stroke-linejoin='round'/><polygon points='68,82 68,42 100,42 100,82' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2' stroke-linejoin='round'/><polygon points='100,82 100,22 132,22 132,82' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2' stroke-linejoin='round'/><polygon points='132,82 132,52 164,52 164,82' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2' stroke-linejoin='round'/><text x='36' y='98' font-size='12' text-anchor='middle' fill='#1a1a1a'>0</text><text x='68' y='98' font-size='12' text-anchor='middle' fill='#1a1a1a'>5</text><text x='100' y='98' font-size='12' text-anchor='middle' fill='#1a1a1a'>10</text><text x='132' y='98' font-size='12' text-anchor='middle' fill='#1a1a1a'>15</text><text x='164' y='98' font-size='12' text-anchor='middle' fill='#1a1a1a'>20</text><line x1='28' y1='82' x2='172' y2='82' stroke='#1a1a1a' stroke-width='1.3'/><line x1='28' y1='82' x2='28' y2='16' stroke='#1a1a1a' stroke-width='1.3'/><text x='4' y='11' font-size='12' text-anchor='start' fill='#1a1a1a'>（人）</text><text x='181' y='98' font-size='12' text-anchor='start' fill='#1a1a1a'>分</text></svg>"
+  },
+  {
+   "heading": "並べ方は、順番を区別する",
+   "body": "1、2、3を1列に並べます。1番目は3通り。そのそれぞれに2番目が2通り、3番目が1通りなので、\n3 × 2 × 1 = 6（通り）\n小さい順に図をかくと、落ちや重なりを防げます。",
+   "fig": "<svg width='185' height='130' viewBox='0 0 185 130' xmlns='http://www.w3.org/2000/svg'><text x='30' y='12' font-size='12' text-anchor='middle' fill='#14588f'>1番目</text><text x='91' y='12' font-size='12' text-anchor='middle' fill='#14588f'>2番目</text><text x='151' y='12' font-size='12' text-anchor='middle' fill='#14588f'>3番目</text><text x='30' y='36' font-size='13' text-anchor='middle' fill='#1a1a1a'>1</text><line x1='39' y1='31' x2='82' y2='22' stroke='#1a1a1a' stroke-width='1'/><text x='91' y='27' font-size='13' text-anchor='middle' fill='#1a1a1a'>2</text><line x1='100' y1='22' x2='142' y2='22' stroke='#1a1a1a' stroke-width='1'/><text x='151' y='27' font-size='13' text-anchor='middle' fill='#1a1a1a'>3</text><line x1='39' y1='31' x2='82' y2='40' stroke='#1a1a1a' stroke-width='1'/><text x='91' y='45' font-size='13' text-anchor='middle' fill='#1a1a1a'>3</text><line x1='100' y1='40' x2='142' y2='40' stroke='#1a1a1a' stroke-width='1'/><text x='151' y='45' font-size='13' text-anchor='middle' fill='#1a1a1a'>2</text><text x='30' y='76' font-size='13' text-anchor='middle' fill='#1a1a1a'>2</text><line x1='39' y1='71' x2='82' y2='62' stroke='#1a1a1a' stroke-width='1'/><text x='91' y='67' font-size='13' text-anchor='middle' fill='#1a1a1a'>1</text><line x1='100' y1='62' x2='142' y2='62' stroke='#1a1a1a' stroke-width='1'/><text x='151' y='67' font-size='13' text-anchor='middle' fill='#1a1a1a'>3</text><line x1='39' y1='71' x2='82' y2='80' stroke='#1a1a1a' stroke-width='1'/><text x='91' y='85' font-size='13' text-anchor='middle' fill='#1a1a1a'>3</text><line x1='100' y1='80' x2='142' y2='80' stroke='#1a1a1a' stroke-width='1'/><text x='151' y='85' font-size='13' text-anchor='middle' fill='#1a1a1a'>1</text><text x='30' y='116' font-size='13' text-anchor='middle' fill='#1a1a1a'>3</text><line x1='39' y1='111' x2='82' y2='102' stroke='#1a1a1a' stroke-width='1'/><text x='91' y='107' font-size='13' text-anchor='middle' fill='#1a1a1a'>1</text><line x1='100' y1='102' x2='142' y2='102' stroke='#1a1a1a' stroke-width='1'/><text x='151' y='107' font-size='13' text-anchor='middle' fill='#1a1a1a'>2</text><line x1='39' y1='111' x2='82' y2='120' stroke='#1a1a1a' stroke-width='1'/><text x='91' y='125' font-size='13' text-anchor='middle' fill='#1a1a1a'>2</text><line x1='100' y1='120' x2='142' y2='120' stroke='#1a1a1a' stroke-width='1'/><text x='151' y='125' font-size='13' text-anchor='middle' fill='#1a1a1a'>1</text></svg>"
+  },
+  {
+   "heading": "組み合わせは、順番を区別しない",
+   "body": "4チームがどのチームとも1回ずつ試合をします。「A対B」と「B対A」は同じ試合なので、並べ方の数を2でわります。\n4 × 3 ÷ 2 = 6（試合）\n表では、ななめの線の片側だけを数えます。",
+   "fig": "<svg width='139' height='127' viewBox='0 0 139 127' xmlns='http://www.w3.org/2000/svg'><polygon points='12,6 35,6 35,29 12,29' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><polygon points='35,6 58,6 58,29 35,29' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><text x='46.5' y='23' font-size='13' text-anchor='middle' fill='#1a1a1a'>A</text><polygon points='58,6 81,6 81,29 58,29' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><text x='69.5' y='23' font-size='13' text-anchor='middle' fill='#1a1a1a'>B</text><polygon points='81,6 104,6 104,29 81,29' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><text x='92.5' y='23' font-size='13' text-anchor='middle' fill='#1a1a1a'>C</text><polygon points='104,6 127,6 127,29 104,29' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><text x='115.5' y='23' font-size='13' text-anchor='middle' fill='#1a1a1a'>D</text><polygon points='12,29 35,29 35,52 12,52' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><text x='23.5' y='46' font-size='13' text-anchor='middle' fill='#1a1a1a'>A</text><polygon points='35,29 58,29 58,52 35,52' fill='#fff' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><line x1='35' y1='29' x2='58' y2='52' stroke='#1a1a1a' stroke-width='1'/><polygon points='58,29 81,29 81,52 58,52' fill='#fff' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><text x='69.5' y='46' font-size='13' text-anchor='middle' fill='#1a1a1a'>○</text><polygon points='81,29 104,29 104,52 81,52' fill='#fff' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><text x='92.5' y='46' font-size='13' text-anchor='middle' fill='#1a1a1a'>○</text><polygon points='104,29 127,29 127,52 104,52' fill='#fff' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><text x='115.5' y='46' font-size='13' text-anchor='middle' fill='#1a1a1a'>○</text><polygon points='12,52 35,52 35,75 12,75' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><text x='23.5' y='69' font-size='13' text-anchor='middle' fill='#1a1a1a'>B</text><polygon points='35,52 58,52 58,75 35,75' fill='#fff' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><polygon points='58,52 81,52 81,75 58,75' fill='#fff' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><line x1='58' y1='52' x2='81' y2='75' stroke='#1a1a1a' stroke-width='1'/><polygon points='81,52 104,52 104,75 81,75' fill='#fff' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><text x='92.5' y='69' font-size='13' text-anchor='middle' fill='#1a1a1a'>○</text><polygon points='104,52 127,52 127,75 104,75' fill='#fff' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><text x='115.5' y='69' font-size='13' text-anchor='middle' fill='#1a1a1a'>○</text><polygon points='12,75 35,75 35,98 12,98' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><text x='23.5' y='92' font-size='13' text-anchor='middle' fill='#1a1a1a'>C</text><polygon points='35,75 58,75 58,98 35,98' fill='#fff' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><polygon points='58,75 81,75 81,98 58,98' fill='#fff' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><polygon points='81,75 104,75 104,98 81,98' fill='#fff' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><line x1='81' y1='75' x2='104' y2='98' stroke='#1a1a1a' stroke-width='1'/><polygon points='104,75 127,75 127,98 104,98' fill='#fff' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><text x='115.5' y='92' font-size='13' text-anchor='middle' fill='#1a1a1a'>○</text><polygon points='12,98 35,98 35,121 12,121' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><text x='23.5' y='115' font-size='13' text-anchor='middle' fill='#1a1a1a'>D</text><polygon points='35,98 58,98 58,121 35,121' fill='#fff' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><polygon points='58,98 81,98 81,121 58,121' fill='#fff' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><polygon points='81,98 104,98 104,121 81,121' fill='#fff' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><polygon points='104,98 127,98 127,121 104,121' fill='#fff' stroke='#1a1a1a' stroke-width='1' stroke-linejoin='round'/><line x1='104' y1='98' x2='127' y2='121' stroke='#1a1a1a' stroke-width='1'/></svg>"
+  },
+  {
+   "heading": "文章題は、線分図で「同じ長さ」を見つける",
+   "body": "**和と差**：和から差をひくと、小2つ分になります。\n小 =（和 − 差）÷ 2\n**和と倍**：大が小の3倍なら、和は小の 3 + 1 = 4（つ分）です。",
+   "fig": "<svg width='290' height='126' viewBox='0 0 290 126' xmlns='http://www.w3.org/2000/svg'><text x='20' y='35' font-size='13' text-anchor='middle' fill='#1a1a1a'>大</text><text x='20' y='61' font-size='13' text-anchor='middle' fill='#1a1a1a'>小</text><line x1='40' y1='30' x2='210' y2='30' stroke='#1a1a1a' stroke-width='2.2'/><line x1='40' y1='24' x2='40' y2='36' stroke='#1a1a1a' stroke-width='1.5'/><line x1='210' y1='24' x2='210' y2='36' stroke='#1a1a1a' stroke-width='1.5'/><line x1='40' y1='56' x2='150' y2='56' stroke='#1a1a1a' stroke-width='2.2'/><line x1='40' y1='50' x2='40' y2='62' stroke='#1a1a1a' stroke-width='1.5'/><line x1='150' y1='50' x2='150' y2='62' stroke='#1a1a1a' stroke-width='1.5'/><line x1='150' y1='36' x2='150' y2='50' stroke='#1a1a1a' stroke-width='1' stroke-dasharray='4 3'/><path d='M150 24Q150 17 158 17H202Q210 17 210 24' fill='none' stroke='#1a1a1a' stroke-width='1'/><text x='180' y='13' font-size='13' text-anchor='middle' fill='#1a1a1a'>差</text><path d='M216 26H222V60H216' fill='none' stroke='#1a1a1a' stroke-width='1'/><text x='228' y='48' font-size='13' text-anchor='start' fill='#1a1a1a'>和</text><text x='20' y='92' font-size='13' text-anchor='middle' fill='#1a1a1a'>大</text><text x='20' y='117' font-size='13' text-anchor='middle' fill='#1a1a1a'>小</text><line x1='40' y1='87' x2='205' y2='87' stroke='#1a1a1a' stroke-width='2.2'/><line x1='40' y1='81' x2='40' y2='93' stroke='#1a1a1a' stroke-width='1.5'/><line x1='95' y1='81' x2='95' y2='93' stroke='#1a1a1a' stroke-width='1.5'/><line x1='150' y1='81' x2='150' y2='93' stroke='#1a1a1a' stroke-width='1.5'/><line x1='205' y1='81' x2='205' y2='93' stroke='#1a1a1a' stroke-width='1.5'/><line x1='40' y1='112' x2='95' y2='112' stroke='#1a1a1a' stroke-width='2.2'/><line x1='40' y1='106' x2='40' y2='118' stroke='#1a1a1a' stroke-width='1.5'/><line x1='95' y1='106' x2='95' y2='118' stroke='#1a1a1a' stroke-width='1.5'/><text x='214' y='92' font-size='12' text-anchor='start' fill='#1a1a1a'>小の3倍</text></svg>"
+  }
+ ],
+ "examples": [
+  {
+   "q": "10人の小テストの点数です。平均値、中央値、最頻値を求めましょう。",
+   "steps": [
+    "平均値　合計は74点なので、74 ÷ 10 = 7.4",
+    "中央値　5番目が7、6番目が8。（7 + 8）÷ 2 = 7.5"
+   ],
+   "answer": "平均値 7.4点、中央値 7.5点、最頻値 8点",
+   "fig": "<svg width='250' height='74' viewBox='0 0 250 74' xmlns='http://www.w3.org/2000/svg'><line x1='8' y1='50' x2='216' y2='50' stroke='#1a1a1a' stroke-width='1.3'/><line x1='16' y1='47' x2='16' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='16' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>4</text><line x1='48' y1='47' x2='48' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='48' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>5</text><circle cx='48' cy='42' r='4.5' fill='#14588f'/><line x1='80' y1='47' x2='80' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='80' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>6</text><circle cx='80' cy='42' r='4.5' fill='#14588f'/><circle cx='80' cy='30' r='4.5' fill='#14588f'/><line x1='112' y1='47' x2='112' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='112' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>7</text><circle cx='112' cy='42' r='4.5' fill='#14588f'/><circle cx='112' cy='30' r='4.5' fill='#14588f'/><line x1='144' y1='47' x2='144' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='144' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>8</text><circle cx='144' cy='42' r='4.5' fill='#14588f'/><circle cx='144' cy='30' r='4.5' fill='#14588f'/><circle cx='144' cy='18' r='4.5' fill='#14588f'/><line x1='176' y1='47' x2='176' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='176' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>9</text><circle cx='176' cy='42' r='4.5' fill='#14588f'/><line x1='208' y1='47' x2='208' y2='53' stroke='#1a1a1a' stroke-width='1'/><text x='208' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>10</text><circle cx='208' cy='42' r='4.5' fill='#14588f'/><text x='221' y='67' font-size='12' text-anchor='start' fill='#1a1a1a'>点</text></svg>"
+  },
+  {
+   "q": "1、2、3、4のカードから3枚を使って、3けたの整数を作ります。何通りできますか。",
+   "steps": [
+    "百の位は4通り。十の位は残りの3通り。一の位は残りの2通り。",
+    "4 × 3 × 2 = 24"
+   ],
+   "answer": "24通り",
+   "fig": ""
+  },
+  {
+   "q": "5種類のジュースから、ちがう2種類を選びます。何通りありますか。",
+   "steps": [
+    "順番をつけて選ぶと、5 × 4 = 20",
+    "「AとB」「BとA」は同じ選び方なので、20 ÷ 2 = 10"
+   ],
+   "answer": "10通り",
+   "fig": ""
+  },
+  {
+   "q": "兄と弟のカードは合わせて60枚で、兄が14枚多いです。それぞれ何枚ですか。",
+   "steps": [
+    "60 − 14 = 46 が、弟の枚数の2つ分です。",
+    "弟　46 ÷ 2 = 23",
+    "兄　23 + 14 = 37"
+   ],
+   "answer": "兄 37枚、弟 23枚",
+   "fig": "<svg width='266' height='92' viewBox='0 0 266 92' xmlns='http://www.w3.org/2000/svg'><text x='16' y='35' font-size='13' text-anchor='middle' fill='#1a1a1a'>兄</text><text x='16' y='69' font-size='13' text-anchor='middle' fill='#1a1a1a'>弟</text><line x1='36' y1='30' x2='191.4' y2='30' stroke='#1a1a1a' stroke-width='2.2'/><line x1='36' y1='24' x2='36' y2='36' stroke='#1a1a1a' stroke-width='1.5'/><line x1='191.4' y1='24' x2='191.4' y2='36' stroke='#1a1a1a' stroke-width='1.5'/><line x1='36' y1='64' x2='132.6' y2='64' stroke='#1a1a1a' stroke-width='2.2'/><line x1='36' y1='58' x2='36' y2='70' stroke='#1a1a1a' stroke-width='1.5'/><line x1='132.6' y1='58' x2='132.6' y2='70' stroke='#1a1a1a' stroke-width='1.5'/><line x1='132.6' y1='36' x2='132.6' y2='58' stroke='#1a1a1a' stroke-width='1' stroke-dasharray='4 3'/><path d='M132.6 24Q132.6 17 140.6 17H183.4Q191.4 17 191.4 24' fill='none' stroke='#1a1a1a' stroke-width='1'/><text x='162' y='13' font-size='13' text-anchor='middle' fill='#1a1a1a'>14枚</text><path d='M199.4 26H205.4V68H199.4' fill='none' stroke='#1a1a1a' stroke-width='1'/><text x='210.4' y='45' font-size='12' text-anchor='start' fill='#1a1a1a'>合わせて</text><text x='210.4' y='61' font-size='12' text-anchor='start' fill='#1a1a1a'>60枚</text></svg>"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "4、9、2、7、5の中央値は2",
+   "right": "中央値は5",
+   "why": "並べかえると 2、4、5、7、9 です。中央値は「大きさの順」の真ん中です。"
+  },
+  {
+   "wrong": "4人から当番を2人選ぶ\n4 × 3 = 12（通り）",
+   "right": "4 × 3 ÷ 2\n= 6（通り）",
+   "why": "「AとB」「BとA」は同じ2人です。2回ずつ数えているので、2でわります。"
+  },
+  {
+   "wrong": "和が50、差が10のとき\n小は 50 ÷ 2 − 10 = 15",
+   "right": "（50 − 10）÷ 2\n= 20",
+   "why": "小が15なら大は25で、和は40です。先に差をひいて、同じ長さを2つ作ります。"
+  }
+ ],
+ "bridge": "中1では、個数がちがうデータを比べるために、全体に対する割合（相対度数）を使います。文章題は、分からない数を文字で表し、方程式という式を作って解きます。場合の数は、中2で確率（起こりやすさを数で表すこと）を求めるときに使います。",
+ "basic": [
+  {
+   "q": "5人のソフトボール投げの記録です。平均値を求めましょう。\n24m、19m、31m、22m、29m",
+   "answer": "25m",
+   "steps": [
+    "24 + 19 + 31 + 22 + 29 = 125",
+    "125 ÷ 5 = 25"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "6人の反復横とびの回数です。中央値を求めましょう。\n34回、28回、41回、30回、37回、25回",
+   "answer": "32回",
+   "steps": [
+    "小さい順に 25、28、30、34、37、41",
+    "真ん中の2つは30と34。（30 + 34）÷ 2 = 32"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "13人が決めたシュートの本数です。最頻値（さいひんち）と中央値を求めましょう。",
+   "answer": "最頻値 1本、中央値 2本",
+   "steps": [
+    "最も多いのは、4人いる1本。",
+    "中央値は、小さいほうから7番目の値。",
+    "1本以下が 2 + 4 = 6（人）で、7番目は2本。"
+   ],
+   "fig": "<svg width='230' height='86' viewBox='0 0 230 86' xmlns='http://www.w3.org/2000/svg'><line x1='8' y1='62' x2='196' y2='62' stroke='#1a1a1a' stroke-width='1.3'/><line x1='16' y1='59' x2='16' y2='65' stroke='#1a1a1a' stroke-width='1'/><text x='16' y='79' font-size='12' text-anchor='middle' fill='#1a1a1a'>0</text><circle cx='16' cy='54' r='4.5' fill='#14588f'/><circle cx='16' cy='42' r='4.5' fill='#14588f'/><line x1='59' y1='59' x2='59' y2='65' stroke='#1a1a1a' stroke-width='1'/><text x='59' y='79' font-size='12' text-anchor='middle' fill='#1a1a1a'>1</text><circle cx='59' cy='54' r='4.5' fill='#14588f'/><circle cx='59' cy='42' r='4.5' fill='#14588f'/><circle cx='59' cy='30' r='4.5' fill='#14588f'/><circle cx='59' cy='18' r='4.5' fill='#14588f'/><line x1='102' y1='59' x2='102' y2='65' stroke='#1a1a1a' stroke-width='1'/><text x='102' y='79' font-size='12' text-anchor='middle' fill='#1a1a1a'>2</text><circle cx='102' cy='54' r='4.5' fill='#14588f'/><circle cx='102' cy='42' r='4.5' fill='#14588f'/><line x1='145' y1='59' x2='145' y2='65' stroke='#1a1a1a' stroke-width='1'/><text x='145' y='79' font-size='12' text-anchor='middle' fill='#1a1a1a'>3</text><circle cx='145' cy='54' r='4.5' fill='#14588f'/><circle cx='145' cy='42' r='4.5' fill='#14588f'/><circle cx='145' cy='30' r='4.5' fill='#14588f'/><line x1='188' y1='59' x2='188' y2='65' stroke='#1a1a1a' stroke-width='1'/><text x='188' y='79' font-size='12' text-anchor='middle' fill='#1a1a1a'>4</text><circle cx='188' cy='54' r='4.5' fill='#14588f'/><circle cx='188' cy='42' r='4.5' fill='#14588f'/><text x='201' y='79' font-size='12' text-anchor='start' fill='#1a1a1a'>本</text></svg>",
+   "space": "s",
+   "wide": false
+  },
+  {
+   "q": "通学時間を表した柱状グラフです。15分以上の人は何人ですか。",
+   "answer": "8人",
+   "steps": [
+    "右の2本の柱の人数をたします。5 + 3 = 8"
+   ],
+   "fig": "<svg width='248' height='108' viewBox='0 0 248 108' xmlns='http://www.w3.org/2000/svg'><line x1='28' y1='86' x2='204' y2='86' stroke='#aaa' stroke-width='0.7'/><text x='23' y='90' font-size='12' text-anchor='end' fill='#1a1a1a'>0</text><line x1='28' y1='70' x2='204' y2='70' stroke='#aaa' stroke-width='0.7'/><text x='23' y='74' font-size='12' text-anchor='end' fill='#1a1a1a'>2</text><line x1='28' y1='54' x2='204' y2='54' stroke='#aaa' stroke-width='0.7'/><text x='23' y='58' font-size='12' text-anchor='end' fill='#1a1a1a'>4</text><line x1='28' y1='38' x2='204' y2='38' stroke='#aaa' stroke-width='0.7'/><text x='23' y='42' font-size='12' text-anchor='end' fill='#1a1a1a'>6</text><line x1='28' y1='22' x2='204' y2='22' stroke='#aaa' stroke-width='0.7'/><text x='23' y='26' font-size='12' text-anchor='end' fill='#1a1a1a'>8</text><polygon points='36,86 36,70 68,70 68,86' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2' stroke-linejoin='round'/><polygon points='68,86 68,38 100,38 100,86' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2' stroke-linejoin='round'/><polygon points='100,86 100,22 132,22 132,86' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2' stroke-linejoin='round'/><polygon points='132,86 132,46 164,46 164,86' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2' stroke-linejoin='round'/><polygon points='164,86 164,62 196,62 196,86' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2' stroke-linejoin='round'/><text x='36' y='102' font-size='12' text-anchor='middle' fill='#1a1a1a'>0</text><text x='68' y='102' font-size='12' text-anchor='middle' fill='#1a1a1a'>5</text><text x='100' y='102' font-size='12' text-anchor='middle' fill='#1a1a1a'>10</text><text x='132' y='102' font-size='12' text-anchor='middle' fill='#1a1a1a'>15</text><text x='164' y='102' font-size='12' text-anchor='middle' fill='#1a1a1a'>20</text><text x='196' y='102' font-size='12' text-anchor='middle' fill='#1a1a1a'>25</text><line x1='28' y1='86' x2='204' y2='86' stroke='#1a1a1a' stroke-width='1.3'/><line x1='28' y1='86' x2='28' y2='16' stroke='#1a1a1a' stroke-width='1.3'/><text x='4' y='11' font-size='12' text-anchor='start' fill='#1a1a1a'>（人）</text><text x='213' y='102' font-size='12' text-anchor='start' fill='#1a1a1a'>分</text></svg>",
+   "space": "s",
+   "wide": false
+  },
+  {
+   "q": "5、6、7、8のカードから2枚を使って、2けたの整数を作ります。何通りできますか。",
+   "answer": "12通り",
+   "steps": [
+    "十の位は4通り、一の位は残りの3通り。",
+    "4 × 3 = 12"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "リレーで、A、B、C、Dの4人が走る順番を決めます。何通りありますか。",
+   "answer": "24通り",
+   "steps": [
+    "4 × 3 × 2 × 1 = 24"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "7チームが、どのチームとも1回ずつ試合をします。全部で何試合ですか。",
+   "answer": "21試合",
+   "steps": [
+    "7 × 6 ÷ 2 = 21"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "4種類のアイスから、ちがう3種類を選びます。何通りありますか。",
+   "answer": "4通り",
+   "steps": [
+    "選ばない1種類を決めるのと同じです。",
+    "その決め方は4通り。"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "赤と白のテープは、合わせて86cmです。赤は白より18cm長いです。それぞれ何cmですか。",
+   "answer": "赤 52cm、白 34cm",
+   "steps": [
+    "白　（86 − 18）÷ 2 = 34",
+    "赤　34 + 18 = 52"
+   ],
+   "fig": "<svg width='267' height='92' viewBox='0 0 267 92' xmlns='http://www.w3.org/2000/svg'><text x='16' y='35' font-size='13' text-anchor='middle' fill='#1a1a1a'>赤</text><text x='16' y='69' font-size='13' text-anchor='middle' fill='#1a1a1a'>白</text><line x1='36' y1='30' x2='192' y2='30' stroke='#1a1a1a' stroke-width='2.2'/><line x1='36' y1='24' x2='36' y2='36' stroke='#1a1a1a' stroke-width='1.5'/><line x1='192' y1='24' x2='192' y2='36' stroke='#1a1a1a' stroke-width='1.5'/><line x1='36' y1='64' x2='138' y2='64' stroke='#1a1a1a' stroke-width='2.2'/><line x1='36' y1='58' x2='36' y2='70' stroke='#1a1a1a' stroke-width='1.5'/><line x1='138' y1='58' x2='138' y2='70' stroke='#1a1a1a' stroke-width='1.5'/><line x1='138' y1='36' x2='138' y2='58' stroke='#1a1a1a' stroke-width='1' stroke-dasharray='4 3'/><path d='M138 24Q138 17 146 17H184Q192 17 192 24' fill='none' stroke='#1a1a1a' stroke-width='1'/><text x='165' y='13' font-size='13' text-anchor='middle' fill='#1a1a1a'>18cm</text><path d='M200 26H206V68H200' fill='none' stroke='#1a1a1a' stroke-width='1'/><text x='211' y='45' font-size='12' text-anchor='start' fill='#1a1a1a'>合わせて</text><text x='211' y='61' font-size='12' text-anchor='start' fill='#1a1a1a'>86cm</text></svg>",
+   "space": "s",
+   "wide": false
+  },
+  {
+   "q": "本とノートを1さつずつ買うと750円です。本のねだんはノートの4倍です。それぞれ何円ですか。",
+   "answer": "本 600円、ノート 150円",
+   "steps": [
+    "750円は、ノートの 4 + 1 = 5（つ分）です。",
+    "ノート　750 ÷ 5 = 150",
+    "本　150 × 4 = 600"
+   ],
+   "fig": "<svg width='270' height='92' viewBox='0 0 270 92' xmlns='http://www.w3.org/2000/svg'><text x='22' y='33' font-size='12' text-anchor='middle' fill='#1a1a1a'>本</text><text x='22' y='67' font-size='12' text-anchor='middle' fill='#1a1a1a'>ノート</text><line x1='46' y1='28' x2='190' y2='28' stroke='#1a1a1a' stroke-width='2.2'/><line x1='46' y1='22' x2='46' y2='34' stroke='#1a1a1a' stroke-width='1.5'/><line x1='82' y1='22' x2='82' y2='34' stroke='#1a1a1a' stroke-width='1.5'/><line x1='118' y1='22' x2='118' y2='34' stroke='#1a1a1a' stroke-width='1.5'/><line x1='154' y1='22' x2='154' y2='34' stroke='#1a1a1a' stroke-width='1.5'/><line x1='190' y1='22' x2='190' y2='34' stroke='#1a1a1a' stroke-width='1.5'/><line x1='46' y1='62' x2='82' y2='62' stroke='#1a1a1a' stroke-width='2.2'/><line x1='46' y1='56' x2='46' y2='68' stroke='#1a1a1a' stroke-width='1.5'/><line x1='82' y1='56' x2='82' y2='68' stroke='#1a1a1a' stroke-width='1.5'/><path d='M198 24H204V66H198' fill='none' stroke='#1a1a1a' stroke-width='1'/><text x='209' y='43' font-size='12' text-anchor='start' fill='#1a1a1a'>合わせて</text><text x='209' y='59' font-size='12' text-anchor='start' fill='#1a1a1a'>750円</text></svg>",
+   "space": "s",
+   "wide": false
+  }
+ ],
+ "practice": [
+  {
+   "q": "ボール投げの記録を表した柱状グラフです。\n(1) 全部で何人ですか。\n(2) 中央値はどの階級に入りますか。\n(3) 記録がよいほうから8番目の人は、\n　どの階級に入りますか。",
+   "answer": "(1) 30人　(2) 20m以上25m未満　(3) 25m以上30m未満",
+   "steps": [
+    "(1) 3 + 6 + 9 + 7 + 4 + 1 = 30",
+    "(2) 小さいほうから15番目と16番目を見ます。20m未満が9人、25m未満が18人です。",
+    "(3) 30m以上が5人、25m以上が12人です。"
+   ],
+   "space": "m",
+   "wide": true,
+   "fig": "<svg width='280' height='134' viewBox='0 0 280 134' xmlns='http://www.w3.org/2000/svg'><line x1='28' y1='112' x2='236' y2='112' stroke='#aaa' stroke-width='0.7'/><text x='23' y='116' font-size='12' text-anchor='end' fill='#1a1a1a'>0</text><line x1='28' y1='94' x2='236' y2='94' stroke='#aaa' stroke-width='0.7'/><text x='23' y='98' font-size='12' text-anchor='end' fill='#1a1a1a'>2</text><line x1='28' y1='76' x2='236' y2='76' stroke='#aaa' stroke-width='0.7'/><text x='23' y='80' font-size='12' text-anchor='end' fill='#1a1a1a'>4</text><line x1='28' y1='58' x2='236' y2='58' stroke='#aaa' stroke-width='0.7'/><text x='23' y='62' font-size='12' text-anchor='end' fill='#1a1a1a'>6</text><line x1='28' y1='40' x2='236' y2='40' stroke='#aaa' stroke-width='0.7'/><text x='23' y='44' font-size='12' text-anchor='end' fill='#1a1a1a'>8</text><line x1='28' y1='22' x2='236' y2='22' stroke='#aaa' stroke-width='0.7'/><text x='23' y='26' font-size='12' text-anchor='end' fill='#1a1a1a'>10</text><polygon points='36,112 36,85 68,85 68,112' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2' stroke-linejoin='round'/><polygon points='68,112 68,58 100,58 100,112' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2' stroke-linejoin='round'/><polygon points='100,112 100,31 132,31 132,112' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2' stroke-linejoin='round'/><polygon points='132,112 132,49 164,49 164,112' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2' stroke-linejoin='round'/><polygon points='164,112 164,76 196,76 196,112' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2' stroke-linejoin='round'/><polygon points='196,112 196,103 228,103 228,112' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1.2' stroke-linejoin='round'/><text x='36' y='128' font-size='12' text-anchor='middle' fill='#1a1a1a'>10</text><text x='68' y='128' font-size='12' text-anchor='middle' fill='#1a1a1a'>15</text><text x='100' y='128' font-size='12' text-anchor='middle' fill='#1a1a1a'>20</text><text x='132' y='128' font-size='12' text-anchor='middle' fill='#1a1a1a'>25</text><text x='164' y='128' font-size='12' text-anchor='middle' fill='#1a1a1a'>30</text><text x='196' y='128' font-size='12' text-anchor='middle' fill='#1a1a1a'>35</text><text x='228' y='128' font-size='12' text-anchor='middle' fill='#1a1a1a'>40</text><line x1='28' y1='112' x2='236' y2='112' stroke='#1a1a1a' stroke-width='1.3'/><line x1='28' y1='112' x2='28' y2='16' stroke='#1a1a1a' stroke-width='1.3'/><text x='4' y='11' font-size='12' text-anchor='start' fill='#1a1a1a'>（人）</text><text x='245' y='128' font-size='12' text-anchor='start' fill='#1a1a1a'>m</text></svg>"
+  },
+  {
+   "q": "6、9、□、12、8 の平均値は9です。\n(1) □にあてはまる数を求めましょう。\n(2) この5つの数の中央値を求めましょう。",
+   "answer": "(1) 10　(2) 9",
+   "steps": [
+    "(1) 合計は 9 × 5 = 45",
+    "45 −（6 + 9 + 12 + 8）= 10",
+    "(2) 6、8、9、10、12 の真ん中は9"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "0、2、4、7のカードから3枚を使って、3けたの整数を作ります。\n(1) 全部で何通りできますか。\n(2) 奇数（きすう）は何通りできますか。",
+   "answer": "(1) 18通り　(2) 4通り",
+   "steps": [
+    "(1) 百の位に0は使えないので3通り。十の位は残りの3通り、一の位は2通り。3 × 3 × 2 = 18",
+    "(2) 一の位は7だけ。百の位は2か4の2通り。十の位は残りの2通り。2 × 2 = 4"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "6人の班で、次の係を決めます。それぞれ何通りありますか。\n(1) 班長1人と副班長1人\n(2) 図書係2人",
+   "answer": "(1) 30通り　(2) 15通り",
+   "steps": [
+    "(1) 順番を区別する。6 × 5 = 30",
+    "(2) 順番を区別しない。30 ÷ 2 = 15"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "姉のシールの枚数は妹の3倍で、妹より36枚多いです。それぞれ何枚ですか。",
+   "answer": "姉 54枚、妹 18枚",
+   "steps": [
+    "差の36枚は、妹の 3 − 1 = 2（つ分）です。",
+    "妹　36 ÷ 2 = 18",
+    "姉　18 × 3 = 54"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "A、B、Cの3本のリボンは、合わせて140cmです。BはAより10cm長く、CはBより15cm長いです。それぞれ何cmですか。線分図をかいて考えましょう。",
+   "answer": "A 35cm、B 45cm、C 60cm",
+   "steps": [
+    "CはAより 10 + 15 = 25（cm）長いです。",
+    "Aの3つ分は 140 − 10 − 25 = 105",
+    "A　105 ÷ 3 = 35",
+    "B　35 + 10 = 45、C　45 + 15 = 60"
+   ],
+   "space": "l",
+   "wide": true,
+   "fig": ""
+  },
+  {
+   "q": "兄と弟は、合わせて72枚の色紙を持っています。兄が弟に9枚あげると、兄の枚数は弟の枚数の2倍になります。はじめに、2人はそれぞれ何枚持っていましたか。",
+   "answer": "兄 57枚、弟 15枚",
+   "steps": [
+    "あげても、2人の合計は72枚のままです。",
+    "あげた後の弟　72 ÷（2 + 1）= 24",
+    "あげた後の兄　24 × 2 = 48",
+    "はじめは、兄 48 + 9 = 57、弟 24 − 9 = 15"
+   ],
+   "space": "l",
+   "wide": true,
+   "fig": ""
+  }
+ ]
+}

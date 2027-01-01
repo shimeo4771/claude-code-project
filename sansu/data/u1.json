@@ -1,0 +1,282 @@
+{
+ "title": "整数・小数の計算",
+ "goal": "小数のかけ算・わり算の小数点の位置、倍数・約数、四捨五入を確かめます。",
+ "points": [
+  {
+   "heading": "小数のかけ算：整数になおして計算",
+   "body": "3.2 × 1.4 は、両方を10倍して 32 × 14 = 448。\n積は 10 × 10 = **100倍**なので、100でわります。\n小数点より右のけた数は、1 + 1 = 2けたです。",
+   "fig": "<svg width='270' height='92' viewBox='0 0 270 92'><text x='32' y='20' font-size='14' text-anchor='middle' fill='#1a1a1a'>3.2</text><text x='66' y='20' font-size='14' text-anchor='middle' fill='#1a1a1a'>×</text><text x='100' y='20' font-size='14' text-anchor='middle' fill='#1a1a1a'>1.4</text><text x='150' y='20' font-size='14' text-anchor='middle' fill='#1a1a1a'>＝</text><text x='200' y='20' font-size='14' text-anchor='middle' fill='#1a1a1a' font-weight='700'>4.48</text><line x1='32' y1='28' x2='32' y2='59' stroke='#14588f' stroke-width='1.5'/><polygon points='28,57 36,57 32,64' fill='#14588f'/><line x1='100' y1='28' x2='100' y2='59' stroke='#14588f' stroke-width='1.5'/><polygon points='96,57 104,57 100,64' fill='#14588f'/><line x1='200' y1='64' x2='200' y2='33' stroke='#14588f' stroke-width='1.5'/><polygon points='196,35 204,35 200,28' fill='#14588f'/><text x='38' y='51' font-size='12' text-anchor='start' fill='#14588f'>10倍</text><text x='106' y='51' font-size='12' text-anchor='start' fill='#14588f'>10倍</text><text x='207' y='51' font-size='12' text-anchor='start' fill='#14588f'>100でわる</text><text x='32' y='82' font-size='14' text-anchor='middle' fill='#1a1a1a'>32</text><text x='66' y='82' font-size='14' text-anchor='middle' fill='#1a1a1a'>×</text><text x='100' y='82' font-size='14' text-anchor='middle' fill='#1a1a1a'>14</text><text x='150' y='82' font-size='14' text-anchor='middle' fill='#1a1a1a'>＝</text><text x='200' y='82' font-size='14' text-anchor='middle' fill='#1a1a1a'>448</text></svg>"
+  },
+  {
+   "heading": "小数のわり算：わる数を整数になおす",
+   "body": "9.1 ÷ 3.5 = 91 ÷ 35 = 2.6\n小数点を**同じけた数だけ**右へうつします。わられる数とわる数に同じ数をかけても、商は変わらないからです。",
+   "fig": "<svg width='284' height='130' viewBox='0 0 284 130'><text x='80' y='16' font-size='14' text-anchor='middle' fill='#1a1a1a'>2</text><circle cx='89' cy='15' r='1.8' fill='#1a1a1a'/><text x='98' y='16' font-size='14' text-anchor='middle' fill='#1a1a1a'>6</text><path d='M45 42 Q51 32 46 22 L112 22' fill='none' stroke='#1a1a1a' stroke-width='1.2'/><text x='14' y='38' font-size='14' text-anchor='middle' fill='#1a1a1a'>3</text><circle cx='23' cy='37' r='1.8' fill='#1a1a1a'/><line x1='19' y1='41' x2='27' y2='32' stroke='#14588f' stroke-width='1.3'/><text x='32' y='38' font-size='14' text-anchor='middle' fill='#1a1a1a'>5</text><text x='62' y='38' font-size='14' text-anchor='middle' fill='#1a1a1a'>9</text><circle cx='71' cy='37' r='1.8' fill='#1a1a1a'/><line x1='67' y1='41' x2='75' y2='32' stroke='#14588f' stroke-width='1.3'/><text x='80' y='38' font-size='14' text-anchor='middle' fill='#1a1a1a'>1</text><circle cx='89' cy='37' r='1.8' fill='#1a1a1a'/><text x='98' y='38' font-size='14' text-anchor='middle' fill='#14588f'>0</text><text x='62' y='58' font-size='14' text-anchor='middle' fill='#1a1a1a'>7</text><text x='80' y='58' font-size='14' text-anchor='middle' fill='#1a1a1a'>0</text><line x1='50' y1='64' x2='112' y2='64' stroke='#1a1a1a' stroke-width='1'/><text x='62' y='80' font-size='14' text-anchor='middle' fill='#1a1a1a'>2</text><text x='80' y='80' font-size='14' text-anchor='middle' fill='#1a1a1a'>1</text><text x='98' y='80' font-size='14' text-anchor='middle' fill='#14588f'>0</text><text x='62' y='100' font-size='14' text-anchor='middle' fill='#1a1a1a'>2</text><text x='80' y='100' font-size='14' text-anchor='middle' fill='#1a1a1a'>1</text><text x='98' y='100' font-size='14' text-anchor='middle' fill='#1a1a1a'>0</text><line x1='50' y1='106' x2='112' y2='106' stroke='#1a1a1a' stroke-width='1'/><text x='98' y='124' font-size='14' text-anchor='middle' fill='#1a1a1a'>0</text><text x='126' y='16' font-size='12' text-anchor='start' fill='#1a1a1a'>商の小数点は、わられる数の</text><text x='126' y='32' font-size='12' text-anchor='start' fill='#1a1a1a'>うつした小数点にそろえる</text><text x='126' y='78' font-size='12' text-anchor='start' fill='#1a1a1a'>0をつけたして、</text><text x='126' y='94' font-size='12' text-anchor='start' fill='#1a1a1a'>わり進む</text></svg>"
+  },
+  {
+   "heading": "あまりの小数点は、もとの位置",
+   "body": "2.3 ÷ 0.5 = 4 あまり 0.3\n23 ÷ 5 のあまり3は、「0.1が3こ分」なので **0.3** です。あまりは、わる数より小さくなります。",
+   "fig": "<svg width='270' height='82' viewBox='0 0 270 82'><rect x='20.0' y='24' width='50' height='24' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='70.0' y='24' width='50' height='24' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='120.0' y='24' width='50' height='24' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='170.0' y='24' width='50' height='24' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><rect x='220' y='24' width='30' height='24' fill='#fff' stroke='#1a1a1a' stroke-width='1' stroke-dasharray='3 2'/><text x='45.0' y='41' font-size='12' text-anchor='middle' fill='#1a1a1a'>0.5</text><text x='95.0' y='41' font-size='12' text-anchor='middle' fill='#1a1a1a'>0.5</text><text x='145.0' y='41' font-size='12' text-anchor='middle' fill='#1a1a1a'>0.5</text><text x='195.0' y='41' font-size='12' text-anchor='middle' fill='#1a1a1a'>0.5</text><line x1='20' y1='48' x2='20' y2='54' stroke='#1a1a1a' stroke-width='1'/><line x1='70.0' y1='48' x2='70.0' y2='54' stroke='#1a1a1a' stroke-width='1'/><line x1='120' y1='48' x2='120' y2='54' stroke='#1a1a1a' stroke-width='1'/><line x1='170.0' y1='48' x2='170.0' y2='54' stroke='#1a1a1a' stroke-width='1'/><line x1='220' y1='48' x2='220' y2='54' stroke='#1a1a1a' stroke-width='1'/><line x1='249.99999999999997' y1='48' x2='249.99999999999997' y2='54' stroke='#1a1a1a' stroke-width='1'/><text x='20' y='68' font-size='12' text-anchor='middle' fill='#1a1a1a'>0</text><text x='70.0' y='68' font-size='12' text-anchor='middle' fill='#1a1a1a'>0.5</text><text x='120' y='68' font-size='12' text-anchor='middle' fill='#1a1a1a'>1</text><text x='170.0' y='68' font-size='12' text-anchor='middle' fill='#1a1a1a'>1.5</text><text x='220' y='68' font-size='12' text-anchor='middle' fill='#1a1a1a'>2</text><text x='249.99999999999997' y='68' font-size='12' text-anchor='middle' fill='#1a1a1a'>2.3</text><text x='235' y='16' font-size='12' text-anchor='middle' fill='#14588f' font-weight='700'>あまり 0.3</text><text x='120' y='16' font-size='12' text-anchor='middle' fill='#1a1a1a'>0.5 mが4本分</text></svg>"
+  },
+  {
+   "heading": "倍数と約数",
+   "body": "公倍数は、大きい方の数の倍数から調べます。\n約数は、かけ算の組で見つけます。\n12なら 1×12、2×6、3×4 の6つです。\n最大の公約数を**最大公約数**といいます。",
+   "fig": "<svg width='296' height='88' viewBox='0 0 296 88'><text x='2' y='21' font-size='12' text-anchor='start' fill='#1a1a1a'>4の倍数</text><text x='2' y='55' font-size='12' text-anchor='start' fill='#1a1a1a'>6の倍数</text><rect x='156' y='4' width='28' height='62' fill='#e9f1f8' stroke='#14588f' stroke-width='1' stroke-dasharray='3 2'/><rect x='264' y='4' width='28' height='62' fill='#e9f1f8' stroke='#14588f' stroke-width='1' stroke-dasharray='3 2'/><circle cx='98' cy='17' r='10' fill='#fff' stroke='#1a1a1a'/><text x='98' y='21.5' font-size='12' text-anchor='middle' fill='#1a1a1a'>4</text><circle cx='134' cy='17' r='10' fill='#fff' stroke='#1a1a1a'/><text x='134' y='21.5' font-size='12' text-anchor='middle' fill='#1a1a1a'>8</text><circle cx='170' cy='17' r='10' fill='#14588f' stroke='#14588f'/><text x='170' y='21.5' font-size='12' text-anchor='middle' fill='#fff' font-weight='700'>12</text><circle cx='206' cy='17' r='10' fill='#fff' stroke='#1a1a1a'/><text x='206' y='21.5' font-size='12' text-anchor='middle' fill='#1a1a1a'>16</text><circle cx='242' cy='17' r='10' fill='#fff' stroke='#1a1a1a'/><text x='242' y='21.5' font-size='12' text-anchor='middle' fill='#1a1a1a'>20</text><circle cx='278' cy='17' r='10' fill='#14588f' stroke='#14588f'/><text x='278' y='21.5' font-size='12' text-anchor='middle' fill='#fff' font-weight='700'>24</text><circle cx='116' cy='51' r='10' fill='#fff' stroke='#1a1a1a'/><text x='116' y='55.5' font-size='12' text-anchor='middle' fill='#1a1a1a'>6</text><circle cx='170' cy='51' r='10' fill='#14588f' stroke='#14588f'/><text x='170' y='55.5' font-size='12' text-anchor='middle' fill='#fff' font-weight='700'>12</text><circle cx='224' cy='51' r='10' fill='#fff' stroke='#1a1a1a'/><text x='224' y='55.5' font-size='12' text-anchor='middle' fill='#1a1a1a'>18</text><circle cx='278' cy='51' r='10' fill='#14588f' stroke='#14588f'/><text x='278' y='55.5' font-size='12' text-anchor='middle' fill='#fff' font-weight='700'>24</text><text x='170' y='82' font-size='12' text-anchor='middle' fill='#14588f' font-weight='700'>最小公倍数</text><text x='278' y='82' font-size='12' text-anchor='middle' fill='#14588f'>公倍数</text></svg>"
+  },
+  {
+   "heading": "四捨五入：1つ下の位だけを見る",
+   "body": "2.67 を{1/10}の位までのがい数にするときは、{1/100}の位の7を見て切り上げ、2.7。\n4以下は切り捨て、5以上は切り上げ。\n近い方の数にするためです。",
+   "fig": "<svg width='262' height='72' viewBox='0 0 262 72'><line x1='12' y1='38' x2='250' y2='38' stroke='#1a1a1a' stroke-width='1.2'/><line x1='20.0' y1='30' x2='20.0' y2='46' stroke='#1a1a1a' stroke-width='1'/><line x1='41.99999999999953' y1='34' x2='41.99999999999953' y2='42' stroke='#1a1a1a' stroke-width='1'/><line x1='64.00000000000004' y1='34' x2='64.00000000000004' y2='42' stroke='#1a1a1a' stroke-width='1'/><line x1='85.99999999999957' y1='34' x2='85.99999999999957' y2='42' stroke='#1a1a1a' stroke-width='1'/><line x1='108.00000000000009' y1='34' x2='108.00000000000009' y2='42' stroke='#1a1a1a' stroke-width='1'/><line x1='129.9999999999996' y1='30' x2='129.9999999999996' y2='46' stroke='#1a1a1a' stroke-width='1'/><line x1='152.0000000000001' y1='34' x2='152.0000000000001' y2='42' stroke='#1a1a1a' stroke-width='1'/><line x1='173.99999999999966' y1='34' x2='173.99999999999966' y2='42' stroke='#1a1a1a' stroke-width='1'/><line x1='196.00000000000017' y1='34' x2='196.00000000000017' y2='42' stroke='#1a1a1a' stroke-width='1'/><line x1='217.9999999999997' y1='34' x2='217.9999999999997' y2='42' stroke='#1a1a1a' stroke-width='1'/><line x1='240.0000000000002' y1='30' x2='240.0000000000002' y2='46' stroke='#1a1a1a' stroke-width='1'/><text x='20' y='62' font-size='13' text-anchor='middle' fill='#1a1a1a'>2.6</text><text x='130' y='62' font-size='13' text-anchor='middle' fill='#1a1a1a'>2.65</text><text x='240' y='62' font-size='13' text-anchor='middle' fill='#1a1a1a'>2.7</text><circle cx='174' cy='38' r='4.5' fill='#14588f'/><text x='173.0' y='20' font-size='13' text-anchor='middle' fill='#14588f' font-weight='700'>2.67</text><line x1='193.99999999999966' y1='15' x2='233' y2='15' stroke='#14588f' stroke-width='1.5'/><polygon points='231,11 231,19 238,15' fill='#14588f'/></svg>"
+  }
+ ],
+ "examples": [
+  {
+   "q": "4.6 × 0.35 を計算しましょう。",
+   "steps": [
+    "46 × 35 = 1610",
+    "小数点より右のけた数は 1 + 2 = 3けたなので 1.610。最後の0は消します。"
+   ],
+   "answer": "1.61",
+   "fig": ""
+  },
+  {
+   "q": "7.8 ÷ 2.4 を、わりきれるまで計算しましょう。",
+   "steps": [
+    "小数点を1けたずつうつして 78 ÷ 24",
+    "78 ÷ 24 = 3 あまり 6　→ 0をつけたして、60 ÷ 24 = 2 あまり 12　→ 120 ÷ 24 = 5"
+   ],
+   "answer": "3.25",
+   "fig": ""
+  },
+  {
+   "q": "5.3 ÷ 0.6 について答えましょう。\n(1) 商を一の位まで求めて、あまりも出しましょう。\n(2) 商を四捨五入して、{1/10}の位までのがい数で求めましょう。",
+   "steps": [
+    "(1) 53 ÷ 6 = 8 あまり 5　あまりの5は「0.1が5こ分」で 0.5　（確かめ：0.6 × 8 + 0.5 = 5.3）",
+    "(2) 53 ÷ 6 = 8.83…　{1/100}の位の3を切り捨てます。"
+   ],
+   "answer": "(1) 8 あまり 0.5　(2) 8.8",
+   "fig": ""
+  },
+  {
+   "q": "12と18の最小公倍数と最大公約数を求めましょう。",
+   "steps": [
+    "18の倍数 18、36、… のうち、はじめて12でわりきれるのは 36",
+    "12の約数 1、2、3、4、6、12 のうち、18の約数でもある最大の数は 6"
+   ],
+   "answer": "最小公倍数 36、最大公約数 6",
+   "fig": ""
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "0.2 × 0.3 = 0.6",
+   "right": "0.06",
+   "why": "2 × 3 = 6 は、もとの積の100倍です。6を100でわります。"
+  },
+  {
+   "wrong": "7.4 ÷ 0.6 = 12 あまり 2",
+   "right": "12 あまり 0.2",
+   "why": "あまりの2は「0.1が2こ分」です。わる数の0.6より大きいあまりは、おかしいと気づけます。"
+  },
+  {
+   "wrong": "2.348を{1/10}の位まで → 2.35 → 2.4",
+   "right": "2.3",
+   "why": "四捨五入は1回だけです。{1/100}の位の4だけを見て、切り捨てます。"
+  }
+ ],
+ "bridge": "中1の最初に学ぶ「正の数・負の数」でも、小数点の決め方は同じです。約数の考えは、整数を素数の積で表す「素因数分解」につながります。最小公倍数は、方程式の分数をなくすときに使います。",
+ "basic": [
+  {
+   "q": "3.7 × 2.4 を計算しましょう。",
+   "answer": "8.88",
+   "steps": [
+    "37 × 24 = 888",
+    "右のけた数は 1 + 1 = 2けた"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "0.28 × 0.5 を計算しましょう。",
+   "answer": "0.14",
+   "steps": [
+    "28 × 5 = 140",
+    "右のけた数は 2 + 1 = 3けたで 0.140",
+    "最後の0は消します。"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "6.3 ÷ 1.8 を、わりきれるまで計算しましょう。",
+   "answer": "3.5",
+   "steps": [
+    "63 ÷ 18 = 3 あまり 9",
+    "90 ÷ 18 = 5"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "2.1 ÷ 0.84 を、わりきれるまで計算しましょう。",
+   "answer": "2.5",
+   "steps": [
+    "小数点を2けたずつうつして 210 ÷ 84",
+    "210 ÷ 84 = 2 あまり 42",
+    "420 ÷ 84 = 5"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "9.4 ÷ 0.7 の商を一の位まで求めて、あまりも出しましょう。",
+   "answer": "13 あまり 0.3",
+   "steps": [
+    "94 ÷ 7 = 13 あまり 3",
+    "3は「0.1が3こ分」なので 0.3",
+    "確かめ：0.7 × 13 + 0.3 = 9.4"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "5 ÷ 1.3 の商を四捨五入して、{1/10}の位までのがい数で求めましょう。",
+   "answer": "3.8",
+   "steps": [
+    "50 ÷ 13 = 3.84…",
+    "{1/100}の位の4を切り捨てます。"
+   ],
+   "space": "m",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "4.0962 を四捨五入して、{1/100}の位までのがい数にしましょう。",
+   "answer": "4.10",
+   "steps": [
+    "{1/1000}の位の6を見て切り上げます。",
+    "{1/100}の位までのがい数なので、最後の0は残します。"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "8と12の最小公倍数を求めましょう。",
+   "answer": "24",
+   "steps": [
+    "12の倍数 12、24、… のうち、はじめて8でわりきれる数です。"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "24と36の最大公約数を求めましょう。",
+   "answer": "12",
+   "steps": [
+    "24の約数 1、2、3、4、6、8、12、24 のうち、36の約数でもある最大の数です。"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  },
+  {
+   "q": "18の約数をすべて求めましょう。",
+   "answer": "1、2、3、6、9、18",
+   "steps": [
+    "1×18、2×9、3×6 の組で見つけます。"
+   ],
+   "space": "s",
+   "wide": false,
+   "fig": ""
+  }
+ ],
+ "practice": [
+  {
+   "q": "1 mの重さが2.6 kgの鉄のぼうがあります。\n(1) 3.5 mの重さは何kgですか。\n(2) 0.8 mの重さは何kgですか。",
+   "answer": "(1) 9.1 kg　(2) 2.08 kg",
+   "steps": [
+    "(1) 2.6 × 3.5 = 9.10",
+    "(2) 2.6 × 0.8 = 2.08",
+    "1より小さい数をかけると、積はかけられる数より小さくなります。"
+   ],
+   "space": "m",
+   "wide": true,
+   "fig": ""
+  },
+  {
+   "q": "面積が13.5 m²の長方形の花だんがあります。たての長さは3.6 mです。横の長さは何mですか。わりきれるまで計算しましょう。",
+   "answer": "3.75 m",
+   "steps": [
+    "面積 ÷ たて = 横",
+    "13.5 ÷ 3.6 = 135 ÷ 36 = 3.75"
+   ],
+   "space": "s",
+   "wide": true,
+   "fig": "<svg style='max-width:none' width='200' height='92' viewBox='0 0 200 92'><rect x='50' y='6' width='70.83333333333333' height='68' fill='#e9f1f8' stroke='#1a1a1a' stroke-width='1'/><text x='46' y='44' font-size='12' text-anchor='end' fill='#1a1a1a'>3.6 m</text><text x='85' y='44' font-size='12' text-anchor='middle' fill='#1a1a1a'>13.5 m²</text><text x='85' y='89' font-size='12' text-anchor='middle' fill='#1a1a1a'>□ m</text></svg>"
+  },
+  {
+   "q": "5.8 kgの米を、0.45 kgずつふくろに入れます。0.45 kg入りのふくろは何ふくろできて、米は何kgあまりますか。",
+   "answer": "12ふくろできて、0.4 kgあまる",
+   "steps": [
+    "580 ÷ 45 = 12 あまり 40",
+    "あまりは「0.01が40こ分」なので 0.4",
+    "確かめ：0.45 × 12 + 0.4 = 5.8"
+   ],
+   "space": "m",
+   "wide": true,
+   "fig": ""
+  },
+  {
+   "q": "四捨五入して千の位までのがい数にすると、24000になる整数があります。このような整数のうち、いちばん小さい数といちばん大きい数を求めましょう。",
+   "answer": "いちばん小さい数 23500、いちばん大きい数 24499",
+   "steps": [
+    "百の位を四捨五入します。",
+    "切り上げて24000になるのは 23500 から",
+    "切り捨てて24000になるのは 24499 まで"
+   ],
+   "space": "s",
+   "wide": true,
+   "fig": ""
+  },
+  {
+   "q": "駅前から、市役所行きのバスは12分おきに、病院行きのバスは16分おきに出ます。午前8時に、2つのバスが同時に出ました。次に同時に出るのは、午前何時何分ですか。",
+   "answer": "午前8時48分",
+   "steps": [
+    "同時に出るのは、12と16の公倍数の分だけたったときです。",
+    "最小公倍数は48なので、48分後"
+   ],
+   "space": "m",
+   "wide": true,
+   "fig": ""
+  },
+  {
+   "q": "ある数を2.4でわるところを、まちがえて2.4をかけたので、答えが8.64になりました。\n(1) ある数を求めましょう。\n(2) 正しく計算したときの答えを求めましょう。",
+   "answer": "(1) 3.6　(2) 1.5",
+   "steps": [
+    "(1) かける前の数なので 8.64 ÷ 2.4 = 3.6",
+    "(2) 3.6 ÷ 2.4 = 1.5"
+   ],
+   "space": "m",
+   "wide": true,
+   "fig": ""
+  },
+  {
+   "q": "ノート38さつとえんぴつ52本を、できるだけ多くの子どもに、それぞれ同じ数ずつ配ります。すると、ノートは2さつ、えんぴつは4本あまりました。\n子どもは何人いますか。また、1人分のノートとえんぴつは、それぞれいくつですか。",
+   "answer": "12人、ノート3さつ、えんぴつ4本",
+   "steps": [
+    "配った数は、ノート 38 − 2 = 36（さつ）、えんぴつ 52 − 4 = 48（本）",
+    "人数は36と48の公約数で、最大公約数は12",
+    "36 ÷ 12 = 3、48 ÷ 12 = 4"
+   ],
+   "space": "l",
+   "wide": true,
+   "fig": ""
+  }
+ ]
+}
