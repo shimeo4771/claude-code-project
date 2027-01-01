@@ -1,12 +1,12 @@
 /**
- * お問い合わせ窓口の受付側（Google Apps Script）。設置手順は README.md。
+ * 〆〆会社 相談窓口の受付側（Google Apps Script）。設置手順は README.md。
  * 投稿をスプレッドシートに保存し、スクリプトの持ち主のGmailに通知する。
  * @OnlyCurrentDoc
  */
-const SHEET = 'お問い合わせ';
+const SHEET = '相談';
 const COLS = ['受付日時', '種類', 'カテゴリ', '件名', '名前', 'メール', '本文', '公開希望', '掲載', '運営の返信', '通知メール', 'ID', '親ID'];
 const C = Object.fromEntries(COLS.map((k, i) => [k, i]));
-const CATEGORIES = ['質問', '不具合', '要望', 'その他'];
+const CATEGORIES = ['スマホ・タブレット', 'パソコン', 'Wi-Fi・ネット', 'アカウント', 'テレビ・家電', 'その他'];
 const MAX = { title: 60, name: 20, email: 100, body: 2000 };
 const LIMIT = 20; // 10分あたりの受付数（全体）。いたずらの連投よけ
 
@@ -20,10 +20,10 @@ function setup() {
   }
   const to = Session.getEffectiveUser().getEmail();
   PropertiesService.getScriptProperties().setProperty('NOTIFY_TO', to);
-  MailApp.sendEmail({ to: to, subject: '【お問い合わせ窓口】設定できました', body: 'お問い合わせが届くと、このアドレスに通知します。\n' + book.getUrl() });
+  MailApp.sendEmail({ to: to, subject: '【〆〆会社】相談窓口の設定ができました', body: '相談が届くと、このアドレスに通知します。\n' + book.getUrl() });
 }
 
-/** 掲載中の質問と返信を返す。メールアドレスと非公開の投稿は決して含めない。 */
+/** 掲載中の相談と返信を返す。メールアドレスと非公開の投稿は決して含めない。 */
 function doGet() {
   try {
     const rows = sheet_().getDataRange().getValues().slice(1).filter(isPublic_);
@@ -46,7 +46,7 @@ function doPost(e) {
     if (d.website) return json_({ ok: true }); // 人には見えない欄。埋めるのは自動投稿だけ
     const p = {
       parent: text_(d.parent), category: text_(d.category), title: text_(d.title).replace(/\s+/g, ' '),
-      name: text_(d.name).replace(/\s+/g, ' ') || '名無しさん', email: text_(d.email), body: text_(d.body), open: d.open === true,
+      name: text_(d.name).replace(/\s+/g, ' '), email: text_(d.email), body: text_(d.body), open: d.open === true,
     };
     const error = check_(p);
     if (error) return json_({ ok: false, error: error });
@@ -55,7 +55,7 @@ function doPost(e) {
     const s = sheet_();
     if (p.parent) {
       const q = s.getDataRange().getValues().slice(1).find(r => r[C['ID']] === p.parent && !r[C['親ID']]);
-      if (!q || !isPublic_(q)) return json_({ ok: false, error: 'この質問には返信できません。' });
+      if (!q || !isPublic_(q)) return json_({ ok: false, error: 'この相談には返信できません。' });
       p.title = String(q[C['件名']]);
       p.category = q[C['カテゴリ']];
     }
@@ -64,7 +64,7 @@ function doPost(e) {
     cache.put(key, String(n + 1), 1200);
 
     // 先頭の ' は、入力を数式や日付として扱わせないための印（セルには表示されない）
-    const row = [new Date(), p.parent ? '返信' : '質問', p.category, "'" + p.title, "'" + p.name, p.email && "'" + p.email, "'" + p.body,
+    const row = [new Date(), p.parent ? '返信' : '相談', p.category, "'" + p.title, "'" + p.name, p.email && "'" + p.email, "'" + p.body,
       p.open ? '公開' : '非公開', false, '', '', Utilities.getUuid(), p.parent];
     s.appendRow(row);
     const at = s.getLastRow();
@@ -84,25 +84,25 @@ function doPost(e) {
 }
 
 function check_(p) {
+  if (!p.name) return '名前を入力してください。';
   if (!p.body) return '内容を入力してください。';
   for (const k in MAX) if (p[k].length > MAX[k]) return '文字数が多すぎます。';
   if (p.email && !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(p.email)) return 'メールアドレスの形を確認してください。';
   if (p.parent) return p.open ? '' : '返信は公開のみです。';
   if (!p.title) return '件名を入力してください。';
   if (CATEGORIES.indexOf(p.category) < 0) return 'カテゴリを選んでください。';
-  if (!p.open && !p.email) return '非公開の場合は、返信先のメールアドレスを入力してください。';
   return '';
 }
 
 function notify_(p) {
   const mail = {
     to: PropertiesService.getScriptProperties().getProperty('NOTIFY_TO'),
-    name: 'お問い合わせ窓口',
-    subject: '【お問い合わせ】' + (p.parent ? '返信：' : '') + p.title,
+    name: '〆〆会社 相談窓口',
+    subject: '【相談】' + p.name + 'さん：' + (p.parent ? '返信：' : '') + p.title,
     body: [
       '種類：' + (p.parent ? '掲示板への返信' : p.category), '公開：' + (p.open ? '公開を希望（まだ掲載されていません）' : '非公開'),
       '名前：' + p.name, 'メール：' + (p.email || 'なし'), '', p.body, '', '----',
-      p.open ? 'シートの「掲載」にチェックを入れると掲示板に出ます。「運営の返信」に書くと答えも出ます。' : 'このメールに返信すると、相手に届きます。',
+      p.open ? 'シートの「掲載」にチェックを入れると掲示板に出ます。「運営の返信」に書くと答えも出ます。' : p.email ? 'このメールに返信すると、相手に届きます。' : '返信先のメールアドレスはありません。本人に直接伝えてください。',
       SpreadsheetApp.getActiveSpreadsheet().getUrl(),
     ].join('\n'),
   };
