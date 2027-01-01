@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>チェス対戦</title>
+<meta name="description" content="ブラウザで遊べるチェス。5段階のコンピューターとも、離れた友だちとも対戦できます。登録は不要です。">
+<meta property="og:title" content="チェス対戦"><meta property="og:description" content="登録なしで、リンクから対戦できるチェス">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:#0d3b42;color:#f6efe0;font:500 16px/1.5 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#app{height:100%;display:grid;justify-content:center;align-content:center;gap:0 28px;padding:12px 16px;--s:min(calc(100vw - 372px),calc(100dvh - 24px),860px);grid-template:auto auto auto 1fr auto auto/var(--s) 300px;grid-template-areas:"board top" "board foe" "board msg" "board list" "board me" "board tools"}
+header{grid-area:top;display:flex;align-items:center;justify-content:space-between;padding-bottom:12px}
+h1,h2{font-family:"Shippori Antique B1","Zen Kaku Gothic New",sans-serif;font-weight:400;margin:0;line-height:1.1}h1{font-size:30px}
+button,select,input{font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;color:inherit;min-height:44px;border:0;border-radius:8px;padding:0 14px;touch-action:manipulation}
+button{background:#1c5a63;cursor:pointer}button:hover{background:#266d77}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #ff8a5c;outline-offset:2px}
+.go{background:#ff8a5c;color:#33110a}.go:hover{background:#ffa27c}
+#board{grid-area:board;width:var(--s);height:var(--s);position:relative;touch-action:none;border-radius:6px;overflow:hidden;box-shadow:0 0 0 6px #072a30,0 14px 30px 6px #0005}
+#sq{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr)}
+#sq button{background:#f2e6cc;color:#a14f35;border-radius:0;min-height:0;padding:0;position:relative;cursor:pointer}#sq button.d{background:#c9694a;color:#f9e6d2}
+#sq button:focus-visible{outline-offset:-4px;outline-color:#0d3b42}
+#sq i{position:absolute;font:700 clamp(10px,1.6vmin,14px)/1 "Zen Kaku Gothic New",sans-serif;right:4%;bottom:4%}#sq i.r{left:4%;top:4%;right:auto;bottom:auto}
+#sq .last{background:#f5d267}#sq .d.last{background:#dfa232}#sq .sel{background:#7cc4b5!important}
+#sq .chk{background:radial-gradient(circle,#ff2d1f 20%,#ff5a3c 50%,#e8543a00 75%),#f2e6cc}
+#sq .to::after{content:"";position:absolute;inset:35%;border-radius:50%;background:#0d3b42a6}#sq .cap::after{content:"";position:absolute;inset:5%;border-radius:50%;border:clamp(4px,.9vmin,7px) solid #0d3b42a6}
+#sq .hint{box-shadow:inset 0 0 0 clamp(4px,.8vmin,7px) #1b8f7c}
+#pcs{position:absolute;inset:0;pointer-events:none}
+.pc{position:absolute;width:12.5%;height:12.5%;left:0;top:0;transition:transform .2s ease-out;will-change:transform}.pc svg{width:100%;height:100%;display:block}.pc.drag{transition:none;z-index:3}.pc.drag svg{transform:scale(1.18)}.pc.moved{z-index:2}
+.pl{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:#0a3037;min-height:60px}.pl.on{background:#f6efe0;color:#0d3b42}
+#foe{grid-area:foe}#me{grid-area:me}
+.pl b{display:block;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl>div{flex:1}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid #7f9da0;flex:none}.dot.w{background:#fff8ea}.dot.b{background:#2a1b2e}
+.cap2{display:flex;height:20px;align-items:center;font-size:13px;font-weight:700}.cap2 svg{width:18px;height:20px;margin-right:-8px}.cap2 span{margin-left:12px}
+.clk{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}.clk.low{color:#ff8a5c}.on .clk.low{color:#c02a12}
+#msg{grid-area:msg;font-weight:700;padding:10px 2px;min-height:68px;display:flex;align-items:center}
+#list{grid-area:list;overflow-y:auto;min-height:0;margin-bottom:12px;font-variant-numeric:tabular-nums;scrollbar-width:thin;align-content:start;display:grid;grid-template-columns:2.4em 1fr 1fr;font-size:15px}
+#list span{padding:3px 6px;border-radius:5px}#list .n{opacity:.6}#list .cur{background:#ff8a5c;color:#33110a;font-weight:700}
+#tools{grid-area:tools;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:12px}#tools button{padding:0 6px}
+dialog{border:0;border-radius:14px;background:#f6efe0;color:#0d3b42;padding:24px;width:min(470px,calc(100% - 32px));max-height:calc(100% - 32px);color-scheme:light;box-shadow:0 20px 60px #0009}
+dialog::backdrop{background:#041a1eb0}dialog h2{font-size:28px;margin-bottom:12px}
+dialog label{display:block;font-weight:700;margin:12px 0 4px}dialog select,dialog input{width:100%;background:#e0d6c0}
+dialog button{background:#e0d6c0}dialog button:hover{background:#d3c7ad}dialog .go{background:#ff8a5c}dialog .go:hover{background:#ffa27c}
+.row{display:flex;gap:10px;margin-top:20px}.row button{flex:1}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.in{display:flex;gap:8px}.in button{flex:none}
+[hidden]{display:none!important}
+#nerr{color:#b3241a;font-weight:700;margin:8px 0}#nerr:empty,#wc:empty{display:none}#wc{font:400 64px/1.1 "Shippori Antique B1",sans-serif;text-align:center;letter-spacing:.06em;margin:14px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0}dialog details ul{margin:0;padding-left:1.2em;font-size:15px}dialog p{margin:8px 0}
+#how{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;align-items:center;font-size:15px;margin:0 0 10px}#how svg{width:44px;height:44px;display:block}
+#pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#pick button{padding:4px;aspect-ratio:1;height:auto}#pick svg{width:100%;display:block}
+#win{position:fixed;inset:0;z-index:5;display:grid;place-items:center;cursor:pointer;overflow:hidden}
+#shout{position:relative;text-align:center;font:400 min(21vw,26vh)/1.06 "Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:900;transform-origin:50% 100%;animation:ooze 1.9s both,drift 3.2s 1.9s ease-in-out infinite alternate}
+#shout span{display:block;white-space:pre-line}#back{color:#4a0d12;-webkit-text-stroke:.17em #4a0d12}#mid{position:absolute;inset:0;color:#fff6c9;-webkit-text-stroke:.07em #fff6c9}
+#gold{position:absolute;inset:0;color:transparent;background:linear-gradient(#fff9c4 0,#ffd930 20%,#f5a800 38%,#8f5200 50%,#ffe870 53%,#ffc107 75%,#a86400 100%) 0 0/100% 1.06em;-webkit-background-clip:text;background-clip:text}
+#win p{position:absolute;bottom:20px;margin:0;padding:10px 22px;border-radius:22px;background:#072a30;font-weight:700}
+@keyframes ooze{0%{transform:translateY(46%) scale(.7,.04);opacity:0;animation-timing-function:cubic-bezier(.3,0,.25,1)}22%{opacity:1}62%{transform:translateY(-5%) scale(.93,1.13);animation-timing-function:ease-in-out}82%{transform:translateY(1%) scale(1.025,.965);animation-timing-function:ease-in-out}100%{transform:none}}
+@keyframes drift{from{transform:none}to{transform:translateY(-2.5%) scale(.99,1.025)}}
+@media(max-width:760px),(max-aspect-ratio:1/1){#app{--s:min(calc(100vw - 16px),calc(100dvh - 286px));padding:6px 8px;gap:0;align-content:start;justify-content:stretch;justify-items:center;grid-template:auto auto auto auto auto auto auto/minmax(0,1fr);grid-template-areas:"top" "foe" "board" "me" "msg" "list" "tools"}
+#app>*:not(#board){width:100%;max-width:640px}header{padding-bottom:6px}h1{font-size:22px}
+.pl{min-height:50px;padding:4px 12px;background:none}.pl.on{background:none;color:inherit}.pl.on b::after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff8a5c;margin-left:8px}.on .clk.low{color:#ff8a5c}
+#board{box-shadow:0 0 0 3px #072a30}#msg{min-height:44px;padding:2px 6px;font-size:15px;line-height:1.35}
+#list{display:flex;overflow-x:auto;overflow-y:hidden;height:32px;margin:0 0 6px;scrollbar-width:none;white-space:nowrap}#list span{flex:none}#list .n{padding-right:0}
+#tools{grid-template-columns:repeat(4,1fr);gap:6px;padding-top:0}#tools button{font-size:14px;padding:0 2px}}
+@media(prefers-reduced-motion:reduce){#shout{animation:none}.pc{transition:none}}
+</style></head><body>
+<main id="app">
+<header><h1>チェス</h1><button id="menu">メニュー</button></header>
+<div class="pl" id="foe"><span class="dot"></span><div><b></b><span class="cap2"></span></div><span class="clk"></span></div>
+<div id="board" aria-label="チェス盤"><div id="sq"></div><div id="pcs"></div></div>
+<div class="pl" id="me"><span class="dot"></span><div><b></b><span class="cap2"></span></div><span class="clk"></span></div>
+<div id="msg" role="status"></div>
+<div id="list" aria-label="棋譜"></div>
+<div id="tools"><button id="undo">待った</button><button id="hint">ヒント</button><button id="flip">盤を回す</button><button id="give">投了</button></div>
+</main>
+<dialog id="dlg"><h2>新しい対局</h2>
+<label for="mode">相手</label><select id="mode"><option value="cpu">コンピューター</option><option value="two">2人で交代プレイ（同じ画面）</option><option value="net">オンライン対戦（別の端末）</option></select>
+<div id="olvl"><label for="lvl">強さ</label><select id="lvl"><option value="1">1：はじめての人向け</option><option value="2">2：やさしい</option><option value="3">3：ふつう</option><option value="4">4：つよい</option><option value="5">5：とてもつよい</option></select></div>
+<div class="two"><div id="oside"><label for="side">あなたの色</label><select id="side"><option value="0">白（先手）</option><option value="1">黒（後手）</option><option value="r">おまかせ</option></select></div>
+<div><label for="time">持ち時間</label><select id="time"><option value="0">なし</option><option value="3">3分</option><option value="5">5分</option><option value="10">10分</option><option value="15">15分</option><option value="30">30分</option></select></div></div>
+<div id="net" hidden><label for="nick">あなたの名前（相手に表示されます）</label><input id="nick" maxlength="12" autocomplete="off" placeholder="例：たろう">
+<label for="code">相手の部屋に入る</label><p id="inv0" hidden>招待された部屋の番号を入れました。名前を決めて「入る」を押してください。</p><div class="in"><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4けたの番号"><button id="join">入る</button></div><p id="nerr" role="alert"></p></div>
+<div class="row"><button id="close">閉じる</button><button id="new" class="go">対局開始</button></div>
+<details><summary>駒の動かし方とルール</summary><div id="how"></div><ul>
+<li>自分の駒をタップすると行ける場所に印が出る。印をタップするか、駒を引っぱって動かす。</li>
+<li>相手のキングを、次に必ず取れる形（チェックメイト）にすれば勝ち。キングが狙われること（チェック）は放っておけない。</li>
+<li>キャスリング：キングとルークがまだ動いておらず、間が空いていれば、キングを横に2マス動かすとルークも一緒に動く。</li>
+<li>アンパッサン：相手のポーンが2マス進んで自分のポーンの真横に来たら、次の手だけ、1マス進んだときと同じように取れる。</li>
+<li>ポーンが一番奥に着くと、クイーンなど好きな駒に変わる。</li>
+<li>動かせる手がない、同じ局面が3回、50手ずつ駒が取られずポーンも動かない、勝てる駒が残っていない場合は引き分け。</li>
+<li>オンライン対戦では、お互いのブラウザが直接つながるため、IPアドレスが相手のブラウザに伝わる。</li></ul>
+<div class="row"><button id="copy">棋譜をコピー</button><button id="snd">音あり</button></div></details></dialog>
+<dialog id="wait"><h2 id="wt"></h2><p id="wc"></p><p id="wd"></p><div class="row"><button id="wx">やめる</button><button id="inv" class="go" hidden>招待リンクを送る</button></div></dialog>
+<dialog id="ask"><h2 id="qt"></h2><p id="qd"></p><div class="row"><button id="qn">いいえ</button><button id="qy" class="go">はい</button></div></dialog>
+<dialog id="prom"><h2>どの駒に変えますか</h2><div id="pick"></div></dialog>
+<div id="win" role="alert" hidden><div id="shout"><span id="back" aria-hidden="true"></span><span id="mid" aria-hidden="true"></span><span id="gold"></span></div><p>タップで次へ</p></div>
+<dialog id="end"><h2 id="et"></h2><p id="ed"></p><div class="row"><button id="ev">盤を見る</button><button id="ea" class="go">もう一度</button></div></dialog>
+<script src="../peerjs.min.js"></script>
+<script src="../net.js?v=2"></script>
+<script src="engine.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),PN=['','ポーン','ナイト','ビショップ','ルーク','クイーン','キング'],SIDE=['白','黒'];
+/* ---- Pieces, drawn in a 45 x 45 box ---- */
+const base='<path d="M10 37.5c0-2 1.5-3.5 3.5-3.5h18c2 0 3.500 1.500 3.500 3.500V40.500H10z"/>';
+const SHAPE=[null,
+ '<path d="M22.500 9.500a5.600 5.600 0 0 0-3.900 9.600c-2.300 1.300-3.600 3-3.600 4.400h3.800c-.4 4.500-2 8-5.300 10.500h18c-3.300-2.500-4.900-6-5.300-10.500H30c0-1.400-1.300-3.100-3.600-4.400a5.600 5.600 0 0 0-3.900-9.600z"/>'+base,
+ '<path d="M13.500 34c-.5-7 2.500-10.500 8-14.500-2.500 0-4.500.8-6.500 2.300l-3.700 2.400c-1.700.8-3.800-.9-3.300-2.800.9-3.600 3.400-6.200 5.300-9.300l1-5.600 4 3 3-3.500 2.300 3.600c7 1.300 10.900 7 10.900 14.400 0 4-.8 7-2 10z"/>'+base+'<circle cx="15.800" cy="15.600" r="1.300" class="k"/><path class="l" d="M25 13.500c4 2.500 5.500 7 5 13"/>',
+ '<circle cx="22.500" cy="7.800" r="2.600"/><path d="M22.500 10.500c-5.500 4-8.500 8.300-8.500 12.300 0 2.600 1.300 4.700 3.500 6.200L15.500 34h14l-2-5c2.200-1.500 3.500-3.600 3.500-6.200 0-4-3-8.300-8.500-12.300z"/>'+base+'<path class="l" d="M26 15.500l-4.500 7M17.500 29h10"/>',
+ '<path d="M11.500 8.500h5v3.500h3.600V8.500h4.800V12h3.600V8.500h5v7.300L29.500 19v10.500l2.500 4.500H13l2.500-4.500V19l-4-3.200z"/>'+base+'<path class="l" d="M15.500 19h14M15.500 29.500h14"/>',
+ '<path d="M13 34L8 14.500l7.300 8L16 11l6.500 10.500L29 11l.7 11.500 7.300-8L32 34z"/><circle cx="7.800" cy="12.800" r="2.400"/><circle cx="16" cy="9.300" r="2.400"/><circle cx="29" cy="9.300" r="2.400"/><circle cx="37.200" cy="12.800" r="2.400"/>'+base+'<path class="l" d="M13.500 29.500h18"/>',
+ '<path d="M21 3.500h3v3h3v3h-3v4h-3v-4h-3v-3h3z"/><path d="M13.500 34C12 29.500 7.500 27 7.500 21.500c0-6 7.500-8.500 12-4 .2-2.800 1.300-5 3-5s2.800 2.200 3 5c4.500-4.500 12-2 12 4 0 5.500-4.500 8-6 12.500z"/>'+base+'<path class="l" d="M22.500 18v11M14 29.500h17"/>'];
+const svg=p=>{const b=p>>3;return`<svg viewBox="0 0 45 45" aria-hidden="true"><g fill="${b?'#33213a':'#fffaf0'}" stroke="${b?'#150a19':'#3b2733'}" stroke-width="1.500" stroke-linejoin="round">${SHAPE[p&7].replaceAll('class="l"',`fill="none" stroke="${b?'#c9a9cf':'#3b2733'}" stroke-width="1.300" stroke-linecap="round"`).replaceAll('class="k"',`fill="${b?'#f0dcf3':'#3b2733'}" stroke="none"`)}</g></svg>`;};
+/* ---- State ---- */
+const load=(s,k)=>{try{return JSON.parse(s.getItem(k));}catch{return null;}},save=(s,k,v)=>{try{v?s.setItem(k,JSON.stringify(v)):s.removeItem(k);}catch{}};
+const LS=(()=>{try{return localStorage;}catch{return{getItem(){},setItem(){},removeItem(){}};}})(),SS=(()=>{try{return sessionStorage;}catch{return{getItem(){},setItem(){},removeItem(){}};}})();
+const set=Object.assign({mode:'cpu',lvl:'2',side:'0',time:'0',nick:'',snd:true},load(LS,'chess-set'));
+// game: mode, me (own colour), lvl, time (minutes), moves, clk [ms,ms], over {r,w}
+let game,pos,view=0,sel=-1,hintM=0,drag=null,since=0,net=null,note='',endT=0;
+const rnd=n=>Math.random()*n|0;
+const mine=()=>game.mode==='two'?pos.turn:game.me,can=()=>!game.over&&pos.turn===mine()&&(!net||net.ot);
+const nickOf=v=>typeof v==='string'?v.trim().slice(0,12):'';
+const name=c=>game.mode==='two'?SIDE[c]+'番':c===game.me?'あなた':game.mode==='cpu'?`コンピューター（強さ${game.lvl}）`:net?.nick||'相手';
+function begin(o){clearTimeout(endT);hideWin();halt();game=Object.assign({mode:'cpu',me:0,lvl:2,time:0,moves:[],clk:[0,0],over:null},o);if(!o.clk)game.clk=[game.time*60000,game.time*60000];
+ pos=new Chess();for(const m of game.moves)pos.make(m);view=game.mode==='two'?0:game.me;sel=-1;hintM=0;note='';since=Date.now();for(const e of els.values())e.remove();els.clear();draw();keep();cpu();}
+function keep(){if(game.mode==='net'){if(net?.ot)save(SS,'chess-net',{code:net.code,seat:net.seat,tok:net.tok,ot:net.ot,nick:net.nick,game,left:left()});}else save(LS,'chess-game',{...game,clk:left()});}
+const running=()=>game.time&&!game.over&&game.moves.length>=2;
+const left=()=>{const c=[...game.clk];if(running())c[pos.turn]-=Date.now()-since;return c;};
+function play(m,far){ // m must be legal
+ if(running())game.clk=left();since=Date.now();const cap=pos.b[mTo(m)]||mFlag(m)===EP;pos.make(m);game.moves.push(m);sel=-1;hintM=0;note='';
+ const r=pos.result();if(r)game.over=r;draw();sound(r?'end':pos.check()?'check':cap?'cap':'move');
+ if(net&&!far)pub();keep();if(game.over)finish();else cpu();}
+function stop(r,w){if(game.over)return;game.clk=left();game.over={r,w};halt();draw();if(net)pub();keep();finish();}
+function back(){if(game.mode==='net'||!game.moves.length)return;halt();clearTimeout(endT);hideWin();game.clk=left();const was=game.over;game.over=null;let n=game.mode==='cpu'&&pos.turn===game.me&&game.moves.length>1?2:1;
+ if(was?.r==='time')game.clk=game.clk.map(c=>Math.max(c,60000));while(n--){pos.undo();game.moves.pop();}since=Date.now();sel=-1;hintM=0;note='';draw();keep();cpu();}
+/* ---- Computer player ---- */
+let w=null,job=0,busy=null;
+function halt(){job++;if(busy){w?.terminate();w=null;busy=null;}}
+function ask(level,f){halt();const id=job;w??=new Worker('engine.js');busy=level;w.onmessage=e=>{if(e.data.id!==id||id!==job)return;busy=null;f(e.data.m);};w.onerror=()=>{busy=null;note='コンピューターを動かせませんでした。ページを開き直してください。';info();};w.postMessage({id,moves:game.moves,level});}
+function cpu(){if(game.mode!=='cpu'||game.over||pos.turn===game.me)return;const t=Date.now();ask(+game.lvl,m=>{const id=job;setTimeout(()=>{if(id===job&&m)play(m);},Math.max(0,500-(Date.now()-t)));});info();}
+/* ---- Board ---- */
+const els=new Map(),sqs=[];
+for(let i=0;i<64;i++){const b=document.createElement('button');b.tabIndex=i?-1:0;if((i>>3)+i&1)b.className='d';$('sq').append(b);sqs.push(b);}
+const at=i=>{const s=(i>>3)*16+(i&7);return view?119-s:s;},idx=s=>{if(view)s=119-s;return(s>>4)*8+(s&7);};
+const spot=(e,s)=>{const i=idx(s);e.style.transform=`translate(${(i&7)*100}%,${(i>>3)*100}%)`;};
+function draw(){
+ // keep each piece's element, so that a move slides
+ const want=new Map();for(let s=0;s<120;s++)if(!(s&136)&&pos.b[s])want.set(s,pos.b[s]);
+ const loose=[];for(const [s,e] of els)if(want.get(s)!==e.p){loose.push([s,e]);els.delete(s);}
+ const last=game.moves.at(-1);
+ for(const [s,p] of want)if(!els.has(s)){let k=-1,best=1e9;loose.forEach(([o,e],i)=>{const d=Math.abs((o>>4)-(s>>4))+Math.abs((o&15)-(s&15))-(last!=null&&o===mFrom(last)&&s===mTo(last)?99:0);if(e.p===p&&d<best){best=d;k=i;}});
+  let e;if(k>=0)e=loose.splice(k,1)[0][1];else{e=document.createElement('div');e.className='pc';e.p=p;e.innerHTML=svg(p);spot(e,last!=null&&mPromo(last)&&s===mTo(last)?mFrom(last):s);$('pcs').append(e);e.getBoundingClientRect();}
+  els.set(s,e);}
+ for(const [,e] of loose)setTimeout(()=>e.remove(),e.p>>3===pos.turn?150:0);
+ for(const [s,e] of els){e.classList.toggle('moved',last!=null&&s===mTo(last));if(drag?.e!==e){e.classList.remove('drag');spot(e,s);}}
+ const to=sel>=0?pos.legal().filter(m=>mFrom(m)===sel):[],chk=pos.check()?pos.kings[pos.turn]:-1;
+ sqs.forEach((b,i)=>{const s=at(i),p=pos.b[s],c=b.classList,t=to.some(m=>mTo(m)===s);c.toggle('last',last!=null&&(mFrom(last)===s||mTo(last)===s));c.toggle('sel',s===sel);c.toggle('chk',s===chk);c.toggle('to',t&&!p);c.toggle('cap',t&&!!p);c.toggle('hint',!!hintM&&(mFrom(hintM)===s||mTo(hintM)===s));
+  b.setAttribute('aria-label',sqName(s)+(p?` ${SIDE[p>>3]}の${PN[p&7]}`:'')+(t?' 動かせる':''));b.innerHTML=((i&7)===0?`<i class="r">${sqName(s)[1]}</i>`:'')+(i>55?`<i>${sqName(s)[0]}</i>`:'');});
+ // move list
+ const g=new Chess(),L=[];game.moves.forEach((m,i)=>{if(!(i&1))L.push(`<span class="n">${(i>>1)+1}.</span>`);L.push(`<span${i===game.moves.length-1?' class="cur"':''}>${g.san(m)}</span>`);g.make(m);});$('list').innerHTML=L.join('');$('list').scrollTo($('list').scrollWidth,$('list').scrollHeight);
+ info();}
+const WHY={mate:'チェックメイト',stale:'動かせる手がないので引き分け（ステイルメイト）',dead:'勝てる駒が残っていないので引き分け',three:'同じ局面が3回出たので引き分け',fifty:'50手ルールで引き分け',agree:'合意で引き分け',give:'投了',time:'時間切れ'};
+function info(){
+ for(const [id,c] of [['foe',1-view],['me',view]]){const e=$(id),n=[0,8,2,2,2,1],v=[0,1,3,3,5,9];let d=0,h='';for(let k=1;k<6;k++){let own=0,foe=0;for(let s=0;s<120;s++)if(!(s&136)&&pos.b[s]){if(pos.b[s]===k+c*8)own++;if(pos.b[s]===k+(1-c)*8)foe++;}d+=v[k]*(own-foe);h+=svg(k+(1-c)*8).repeat(Math.max(0,n[k]-foe));}
+  e.classList.toggle('on',!game.over&&pos.turn===c);e.querySelector('.dot').className='dot '+(c?'b':'w');e.querySelector('b').textContent=name(c);e.querySelector('.cap2').innerHTML=h+(d>0?`<span>+${d}</span>`:'');}
+ let m=note;if(!m){if(game.over)m=WHY[game.over.r]+(game.over.w>=0?`。${name(game.over.w)}の勝ち`:'');
+  else{const ck=pos.check()?'チェック！ ':'';m=ck+(busy==='hint'?'ヒントを考えています':game.mode==='two'?`${SIDE[pos.turn]}の番です`:pos.turn===game.me?'あなたの番です':game.mode==='cpu'?'コンピューターが考えています':`${name(pos.turn)}の番です`);}}
+ if(net?.gone)m=`${net.nick||'相手'}の接続が切れました。戻るのを待っています`;else if(net&&net.od===game.moves.length&&!game.over&&net.md!==game.moves.length)m=`${net.nick||'相手'}が引き分けを申し込んでいます`;else if(net&&net.md===game.moves.length&&!game.over)m='引き分けを申し込みました';
+ $('msg').textContent=m;const on=game.mode==='net';$('undo').textContent=on?(net?.od===game.moves.length&&!game.over?'引き分けに応じる':'引き分けを提案'):'待った';$('undo').disabled=on?!!game.over||game.moves.length<2||net?.md===game.moves.length:!game.moves.length||(game.mode==='cpu'&&game.me===1&&game.moves.length<2);
+ $('hint').disabled=on||!can()||!!busy;$('give').textContent=game.over?'もう一度':'投了';$('give').disabled=!game.over&&!game.moves.length;clocks();}
+function clocks(){const c=left();for(const [id,k] of [['foe',1-view],['me',view]]){const t=Math.max(0,c[k]),e=$(id).querySelector('.clk'),s=Math.ceil(t/1000);e.textContent=game.time?(t<10000?(t/1000).toFixed(1):`${s/60|0}:${String(s%60).padStart(2,'0')}`):'';e.classList.toggle('low',!!game.time&&t<30000);}
+ if(running()&&c[pos.turn]<=0&&(game.mode!=='net'||pos.turn===game.me||c[pos.turn]<-4000)){const x=pos.turn;game.clk[x]=0;since=Date.now();stop('time',pos.bare(1-x)?-1:1-x);}}
+setInterval(()=>{if(game?.time&&!game.over)clocks();},100);
+/* ---- Moving ---- */
+const sqAt=e=>{const r=$('board').getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*8),y=Math.floor((e.clientY-r.top)/r.height*8);return x<0||y<0||x>7||y>7?-1:at(y*8+x);};
+function go(f,t){const l=pos.legal().filter(m=>mFrom(m)===f&&mTo(m)===t);if(!l.length)return false;
+ if(l.length>1){const n=game.moves.length;$('pick').innerHTML=l.map(m=>`<button aria-label="${PN[mPromo(m)]}">${svg(mPromo(m)+pos.turn*8)}</button>`).join('');[...$('pick').children].forEach((b,i)=>b.onclick=()=>{$('prom').close();if(game.moves.length===n&&can())play(l[i]);});$('prom').showModal();}
+ else play(l[0]);return true;}
+function press(s){if(!can())return false;const own=pos.b[s]&&pos.b[s]>>3===pos.turn;if(sel>=0&&sel!==s&&!own&&go(sel,s))return false;const was=sel;sel=own?s:-1;if(was!==sel)draw();return own?was===s?'again':'new':false;}
+const bd=$('board');
+bd.onpointerdown=e=>{if(e.button||drag)return;const s=sqAt(e);if(s<0)return;const r=press(s);if(!r)return;drag={e:els.get(s),s,r,id:e.pointerId,x:e.clientX,y:e.clientY,on:false};bd.setPointerCapture(e.pointerId);};
+bd.onpointermove=e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.on=true;drag.e.classList.add('drag');}
+ const r=bd.getBoundingClientRect(),c=r.width/8;drag.e.style.transform=`translate(${e.clientX-r.left-c/2}px,${e.clientY-r.top-c*(e.pointerType==='touch'?.85:.5)}px)`;};
+bd.onpointerup=bd.onpointercancel=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;d.e.classList.remove('drag');
+ if(d.on){const t=e.type==='pointerup'?sqAt(e):-1;if(!can()||t<0||t===d.s||!go(d.s,t))draw();}else if(d.r==='again'){sel=-1;draw();}};
+$('sq').onclick=e=>{if(e.detail)return;const i=sqs.indexOf(e.target.closest('button'));if(i>=0&&press(at(i))==='again'){sel=-1;draw();}}; // keyboard
+$('sq').onkeydown=e=>{const i=sqs.indexOf(e.target),d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];if(!d)return;e.preventDefault();const j=i+d;if(j<0||j>63||Math.abs(d)===1&&j>>3!==i>>3)return;sqs[i].tabIndex=-1;sqs[j].tabIndex=0;sqs[j].focus();};
+/* ---- Sound: wood on wood ---- */
+let ac=null;const wake=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});}catch{}};for(const e of ['pointerup','click','keydown'])addEventListener(e,wake);
+function knock(t,f,v){const n=ac.sampleRate*.09|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++){const x=i/ac.sampleRate;d[i]=v*(Math.sin(6.283*f*x)*Math.exp(-x/.014)+.6*Math.sin(6.283*f*2.3*x)*Math.exp(-x/.007)+.5*(Math.random()*2-1)*Math.exp(-x/.0018));}const s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(t);}
+function bell(t,f,v){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+.9);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.92);}
+function sound(k){if(!set.snd||ac?.state!=='running')return;const t=ac.currentTime+.01;knock(t+(k==='cap'?.07:0),430,.5);if(k==='cap')knock(t,620,.35);if(k==='check')bell(t+.05,880,.1);if(k==='end')[523,659,784].forEach((f,i)=>bell(t+.1+i*.14,f,.1));}
+/* ---- End of a game ---- */
+function hideWin(){$('win').hidden=true;}
+function finish(){const {r,w}=game.over,won=w>=0&&(game.mode==='two'||w===game.me);$('et').textContent=w<0?'引き分け':`${name(w)}の勝ち`;$('ed').textContent=WHY[r]+`（${Math.ceil(game.moves.length/2)}手）`;$('ea').disabled=false;$('ea').textContent='もう一度';
+ clearTimeout(endT);if($('prom').open)$('prom').close();if($('ask').open)$('ask').close();
+ if(won)endT=setTimeout(()=>{const t=game.mode==='two'?`${SIDE[w]}が\n勝つ`:'あなたが\n勝つ';for(const i of ['back','mid','gold'])$(i).textContent=t;$('win').hidden=false;endT=setTimeout(showEnd,5500);},700);else endT=setTimeout(showEnd,1100);}
+function showEnd(){clearTimeout(endT);hideWin();if(game.over&&!$('end').open&&!$('dlg').open)$('end').showModal();}
+$('win').onclick=showEnd;addEventListener('keydown',e=>{if(!$('win').hidden&&['Enter',' ','Escape'].includes(e.key)){e.preventDefault();showEnd();}});
+function again(){if(net){net.again=game.id;$('ea').disabled=true;$('ea').textContent='相手を待っています';if(!$('end').open)$('end').showModal();net.r.presence({again:game.id});rematch();}
+ else{if($('end').open)$('end').close();begin({mode:game.mode,lvl:game.lvl,time:game.time,me:game.mode==='cpu'&&set.side==='r'?rnd(2):game.me});}}
+$('ea').onclick=again;$('ev').onclick=()=>$('end').close();
+/* ---- Buttons and menu ---- */
+function sure(t,d,f){$('qt').textContent=t;$('qd').textContent=d;$('qy').onclick=()=>{$('ask').close();f();};$('ask').showModal();}
+$('qn').onclick=()=>$('ask').close();
+$('undo').onclick=()=>{if(!net)return back();net.md=game.moves.length;net.r.presence({draw:net.md});agreed();info();};
+$('hint').onclick=()=>{if(!can()||busy)return;const n=game.moves.length;ask(4,m=>{if(game.moves.length===n&&m){hintM=m;sel=-1;const p=pos.b[mFrom(m)]&7;note=`おすすめ：${PN[p]}を${sqName(mFrom(m))}から${sqName(mTo(m))}へ`;draw();}});busy='hint';info();};
+$('flip').onclick=()=>{view=1-view;sel=-1;draw();};
+$('give').onclick=()=>{if(game.over)return again();const n=mine();sure('投了しますか',game.mode==='two'?`${SIDE[n]}の負けになります。`:'あなたの負けになります。',()=>stop('give',1-n));};
+const opts=()=>{const m=$('mode').value;$('olvl').hidden=m!=='cpu';$('oside').hidden=m==='two';$('net').hidden=m!=='net';$('new').textContent=m==='net'?'部屋を作る':'対局開始';};
+$('mode').onchange=opts;
+const openMenu=()=>{for(const k of ['mode','lvl','side','time','nick'])$(k).value=set[k];$('nerr').textContent='';$('inv0').hidden=true;$('snd').textContent=set.snd?'音あり':'音なし';opts();if(!$('dlg').open)$('dlg').showModal();};
+$('menu').onclick=openMenu;$('close').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{if(game?.over&&net&&net.again===game.id)$('end').showModal();};
+const grab=()=>{for(const k of ['mode','lvl','side','time'])set[k]=$(k).value;set.nick=nickOf($('nick').value);save(LS,'chess-set',set);};
+$('new').onclick=()=>{grab();if(net)leave(true);if(set.mode==='net')return host();$('dlg').close();begin({mode:set.mode,lvl:+set.lvl,time:+set.time,me:set.mode==='two'?0:set.side==='r'?rnd(2):+set.side});};
+$('snd').onclick=()=>{set.snd=!set.snd;$('snd').textContent=set.snd?'音あり':'音なし';save(LS,'chess-set',set);};
+$('copy').onclick=async()=>{const g=new Chess();let t='';game.moves.forEach((m,i)=>{t+=(i&1?'':`${(i>>1)+1}. `)+g.san(m)+' ';g.make(m);});t+=game.over?['1-0','0-1'][game.over.w]??'1/2-1/2':'*';try{await navigator.clipboard.writeText(t);$('copy').textContent='コピーしました';}catch{$('copy').textContent='コピーできませんでした';}setTimeout(()=>$('copy').textContent='棋譜をコピー',2000);};
+$('how').innerHTML=[[6,'キング：全方向に1マス'],[5,'クイーン：縦・横・斜めに何マスでも'],[4,'ルーク：縦・横に何マスでも'],[3,'ビショップ：斜めに何マスでも'],[2,'ナイト：2マス進んで横に1マス。駒を飛び越せる'],[1,'ポーン：前に1マス（最初だけ2マスも可）。取るときは斜め前']].map(([p,t])=>svg(p)+`<span>${t}</span>`).join('');
+/* ---- Online play ----
+   Each page shows its own copy of the game (all moves, clocks, result) as its presence.
+   The other page replays the moves it does not have yet, checking that each is legal and
+   was the opponent's to make, so both boards always agree. */
+function pub(){net.r.presence({g:{id:game.id,hc:net.seat?1-game.me:game.me,time:game.time,moves:game.moves,clk:left(),over:game.over}});}
+const fine=v=>Array.isArray(v)&&v.length===2&&v.every(x=>typeof x==='number'&&isFinite(x)&&Math.abs(x)<1e8);
+function take(q){const d=q.g;if(!d||typeof d.id!=='string'||d.id.length>20||!Array.isArray(d.moves)||d.moves.length>1200)return;
+ if(d.id!==game.id){if(net.seat===0||![0,1].includes(d.hc)||![0,3,5,10,15,30].includes(d.time))return; // only the host starts games
+  net.again=null;if($('end').open)$('end').close();if($('wait').open)$('wait').close();begin({id:d.id,mode:'net',me:1-d.hc,time:d.time});pub();}
+ const n=game.moves.length;if(game.moves.some((m,i)=>i<d.moves.length&&m!==d.moves[i]))return;
+ for(let i=n;i<d.moves.length;i++){if(game.over||pos.turn===game.me&&!net.behind)break;const m=d.moves[i];if(!pos.legal().includes(m))break;play(m,true);}
+ if(game.moves.length>n){if(fine(d.clk)){game.clk=[...d.clk];since=Date.now();}pub();keep();info();}
+ if(d.over&&!game.over&&d.moves.length===game.moves.length&&['give','time'].includes(d.over.r)){const w=d.over.w;if(w===game.me||d.over.r==='time'){game.clk=left();game.over={r:d.over.r,w:w===game.me?w:w===-1?-1:1-game.me};draw();pub();keep();finish();}}}
+function agreed(){if(net&&!game.over&&net.md===game.moves.length&&net.od===game.moves.length)stop('agree',-1);}
+function rematch(){if(net&&net.seat===0&&game.over&&net.again===game.id&&net.oa===game.id){const o={id:token(),mode:'net',me:1-game.me,time:game.time};net.again=null;if($('end').open)$('end').close();begin(o);pub();}}
+function onPeers(ps){const N=net;ps=ps.filter(p=>!p.sameTab&&typeof p.presence?.tok==='string');let o;
+ if(N.seat===0){if(!N.ot){const c=ps.find(p=>p.presence.role==='g'&&!p.presence.bye);if(!c)return;N.ot=c.presence.tok;N.nick=nickOf(c.presence.nick);N.r.presence({seat:N.ot});$('wait').close();begin({id:token(),mode:'net',me:N.me,time:N.time});pub();}
+  o=ps.find(p=>p.presence.tok===N.ot);
+ }else{const h=ps.find(p=>p.presence.role==='h'&&(!N.ot||p.presence.tok===N.ot));if(h){N.found=true;const q=h.presence.seat;if(q===N.tok){N.ot=h.presence.tok;o=h;}else if(q){leave(true);return fail('その部屋はもう2人そろっています');}}}
+ if(!o){if(N.ot&&!N.gt)N.gt=setTimeout(()=>{N.gone=true;if(net===N)info();},3000);return;}
+ clearTimeout(N.gt);N.gt=null;N.gone=false;const P=o.presence;N.nick=nickOf(P.nick);
+ if(P.bye){const q=N.nick||'相手',fin=game.over;leave(true);if($('end').open&&fin)$('ea').disabled=true;else begin({mode:'cpu',lvl:+set.lvl});note=`${q}が退出しました`;info();return;}
+ take(P);if(net!==N)return;N.behind=false;N.od=P.draw;agreed();N.oa=P.again;rematch();info();}
+async function enter(room,o){const r=await room.join('chess-'+o.code,{host:o.seat===0,resume:!!o.ot});if(!r)return false;const N=net={r,ot:null,nick:'',...o};
+ r.presence({role:N.seat?'g':'h',tok:N.tok,nick:set.nick,seat:N.ot});r.onPeers(c=>{if(net===N)onPeers(c.peers);});return N;}
+function leave(quiet){const N=net;if(!N)return;net=null;save(SS,'chess-net',null);clearTimeout(N.gt);N.r.presence({bye:1});setTimeout(()=>N.r.leave(),700);if($('wait').open)$('wait').close();if(!quiet)begin({mode:'cpu',lvl:+set.lvl});}
+const token=()=>Array.from(crypto.getRandomValues(new Uint32Array(2)),v=>v.toString(36)).join('');
+const fail=m=>{if($('wait').open)$('wait').close();if(game.mode==='net'&&!net)begin({mode:'cpu',lvl:+set.lvl});openMenu();$('mode').value='net';opts();$('nerr').textContent=m;};
+function waiting(t,c,d){if($('dlg').open)$('dlg').close();$('wt').textContent=t;$('wc').textContent=c;$('wd').textContent=d;$('inv').hidden=!d;$('inv').textContent='招待リンクを送る';if(!$('wait').open)$('wait').showModal();}
+const ROOM=window.Peer&&window.PoolRoom,NO='オンライン対戦につながりません。通信環境を確かめて、もう一度お試しください。';let trip=0;
+async function host(){const t=++trip;waiting('部屋を作っています','','');try{if(!ROOM)return fail(NO);let N;for(let i=0;i<5&&!N;i++){N=await enter(ROOM,{code:String(1000+rnd(9000)),seat:0,tok:token(),me:set.side==='r'?rnd(2):+set.side,time:+set.time});if(t!==trip){if(N&&net===N)leave(true);return;}}
+  if(!N)return fail(NO);if(!N.ot)waiting('相手を待っています',N.code,'番号か招待リンクを相手に送ってください。送ったらこの画面に戻り、開いたままにしてください。');}catch{if(t===trip)fail(NO);}}
+async function join(code){if(!/^\d{4}$/.test(code)){$('nerr').textContent='4けたの番号を入れてください';return;}
+ set.nick=nickOf($('nick').value);save(LS,'chess-set',set);if(net)leave(true);const t=++trip;waiting('部屋に入っています',code,'');
+ try{if(!ROOM)return fail(NO);const N=await enter(ROOM,{code,seat:1,tok:token()});if(t!==trip){if(net===N)leave(true);return;}
+  const lost=()=>net===N&&!N.ot&&!N.found;setTimeout(()=>{if(lost()&&N.r.state==='missing'){leave(true);fail('その番号の部屋が見つかりません。相手が部屋の画面を開いているか確かめてください。');}},6000);
+  setTimeout(()=>{if(lost()){leave(true);fail('相手とつながりませんでした。Wi-Fiとモバイル通信を切り替えてお試しください。');}},25000);}catch{if(t===trip)fail(NO);}}
+$('join').onclick=()=>join($('code').value.trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)));
+$('code').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('join').click();}};
+$('wx').onclick=()=>{trip++;if(net)leave(true);$('wait').close();if(game.mode==='net')begin({mode:'cpu',lvl:+set.lvl});};$('wait').oncancel=e=>{e.preventDefault();$('wx').click();};
+$('inv').onclick=async()=>{const url=location.href.split('#')[0]+'#'+$('wc').textContent;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)return await navigator.share({title:'チェス対戦',text:'チェスで対戦しよう',url});}catch(e){if(e.name==='AbortError')return;}
+ try{await navigator.clipboard.writeText(url);$('inv').textContent='コピーしました';}catch{$('wd').textContent=url;}};
+function invited(){const c=location.hash.slice(1);if(!/^\d{4}$/.test(c))return;history.replaceState(null,'',location.pathname+location.search);if(net||load(SS,'chess-net'))return;openMenu();$('mode').value='net';opts();$('code').value=c;$('inv0').hidden=false;$('join').className='go';}
+addEventListener('hashchange',invited);
+async function resume(v){const t=++trip;waiting('対局に戻っています','','');try{if(!ROOM)return fail(NO);const N=await enter(ROOM,{code:v.code,seat:v.seat,tok:v.tok,ot:v.ot,nick:v.nick,behind:true});if(t!==trip){if(net===N)leave(true);return;}if(!N)return fail('対局に戻れませんでした');$('wait').close();pub();info();}catch{if(t===trip){save(SS,'chess-net',null);fail('対局に戻れませんでした');}}}
+/* ---- Start ---- */
+const good=g=>{try{if(!g||!Array.isArray(g.moves))return false;const p=new Chess();for(const m of g.moves){if(!p.legal().includes(m))return false;p.make(m);}return true;}catch{return false;}};
+const s0=load(SS,'chess-net'),g0=load(LS,'chess-game');
+if(s0&&good(s0.game)){begin({...s0.game,clk:s0.left});resume(s0);}else if(good(g0)&&!g0.over&&g0.mode!=='net')begin(g0);else begin({mode:set.mode==='two'?'two':'cpu',lvl:+set.lvl,time:+set.time,me:set.mode==='two'||set.side==='r'?0:+set.side});
+invited();addEventListener('pagehide',keep);
+}
+</script></body></html>
