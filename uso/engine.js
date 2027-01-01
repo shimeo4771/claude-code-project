@@ -1,5 +1,5 @@
 /* 化かし食堂：ルールとコンピューターの考え方。画面には触らない。
-   札は A・K・Q が6枚ずつと、何にでもなる W（ジョーカー）が2枚。 */
+   カードは 'AS' のように、A・K・Q（6枚ずつ）か W（何にでもなるジョーカー、2枚）と、飾りのマークの2文字。 */
 const USO_RANKS = ['A', 'K', 'Q'], USO_PUFFS = 6;
 const usoRnd = n => Math.floor(Math.random() * n);
 
@@ -12,19 +12,19 @@ class Uso {
     this.deal(usoRnd(names.length));
   }
   deal(first) {
-    const deck = [...'AAAAAAKKKKKKQQQQQQWW'];
+    const deck = [...USO_RANKS.flatMap(r => [...'SHDCSH'].map(s => r + s)), 'WR', 'WB'];
     for (let i = deck.length - 1; i > 0; i--) { const j = usoRnd(i + 1); [deck[i], deck[j]] = [deck[j], deck[i]]; }
     this.rank = USO_RANKS[usoRnd(3)];
-    const order = c => c === this.rank ? 0 : c === 'W' ? 1 : 2 + USO_RANKS.indexOf(c);
+    const order = c => c[0] === this.rank ? 0 : c[0] === 'W' ? 1 : 2 + USO_RANKS.indexOf(c[0]);
     for (const q of this.p) { q.hand = q.out ? [] : deck.splice(0, 5).sort((a, b) => order(a) - order(b)); q.dealt = [...q.hand]; }
-    this.plays = []; // この回に出た札 { by, cards }
+    this.plays = []; // この回に出たカード { by, cards }
     this.shown = null; this.ate = null; this.loser = -1;
     this.turn = first; this.phase = 'play';
   }
   next(i, ok) { for (let k = 1; k <= this.p.length; k++) { const j = (i + k) % this.p.length; if (ok(this.p[j])) return j; } return i; }
   get last() { return this.plays.at(-1); }
-  real(c) { return c === this.rank || c === 'W'; }
-  /* ほかに札を持つ人がいなければ、出さずに「うそだ！」と言うしかない */
+  real(c) { return c[0] === this.rank || c[0] === 'W'; }
+  /* ほかにカードを持つ人がいなければ、出さずに「うそだ！」と言うしかない */
   mustCall() { return !!this.last && !this.p.some((q, i) => i !== this.turn && q.hand.length); }
 
   /* 人の操作。正しくない操作は無視して false を返す */
@@ -65,7 +65,7 @@ class Uso {
     } else return;
     this.seq++;
   }
-  /* その席の人が知ってよいことだけ。ほかの人の手札と、毒の場所は入れない */
+  /* その席の人が知ってよいことだけ。ほかの人の手持ちのカードと、毒の場所は入れない */
   view(seat) {
     return {
       seq: this.seq, me: seat, rank: this.rank, turn: this.turn, phase: this.phase, loser: this.loser, winner: this.winner,
@@ -84,7 +84,7 @@ function usoChance(k, x) {
 }
 /* コンピューターの手。自分の席から見えること（view）だけで決める。level：1 やさしい、2 ふつう、3 つよい */
 function usoBot(v, level) {
-  const real = c => c === v.rank || c === 'W';
+  const real = c => c[0] === v.rank || c[0] === 'W';
   if (v.phase === 'eat') { const left = [...Array(USO_PUFFS).keys()].filter(i => !v.p[v.me].eaten.includes(i)); return { t: 'eat', i: left[usoRnd(left.length)] }; }
   if (v.must) return { t: 'call' };
   const good = [], junk = []; v.hand.forEach((c, i) => (real(c) ? good : junk).push(i));
