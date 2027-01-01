@@ -1,5 +1,5 @@
 /* SHORT FUSE：火薬庫のBGM。音源は使わず、短調のジャズをその場で演奏する（ベース、ブラシ、ピアノ、ビブラフォン）。
-   Music(ac) → { on(真偽), mood('play'|'tense'|'sip'|'end'), pump(時刻) } */
+   Music(ac) → { on(真偽), mood('play'|'duel'|'tense'|'sip'|'end'), pump(時刻) } */
 window.Music = ac => {
   const BEAT = 60 / 92, SW = .64, hz = m => 440 * 2 ** ((m - 69) / 12), rnd = n => Math.floor(Math.random() * n), chance = p => Math.random() < p;
   // [根音, 和音の音] ハ短調の8小節をくり返し、後半はときどき別の進行になる
@@ -15,10 +15,19 @@ window.Music = ac => {
   function brush(t, g, f, d) { const s = ac.createBufferSource(), q = ac.createBiquadFilter(); s.buffer = noise; q.type = 'bandpass'; q.frequency.value = f; q.Q.value = .7; s.connect(q).connect(env(t, .006, g, d)); s.start(t, Math.random() * .5); s.stop(t + d + .05); }
   function piano(t, notes, g) { for (const [i, m] of notes.entries()) { const v = env(t + i * .012, .005, g, 1.1); osc(t + i * .012, hz(m), 'triangle', 1.3, v, rnd(7) - 3); osc(t + i * .012, hz(m) * 2.001, 'sine', .6, env(t + i * .012, .004, g * .35, .4)); } }
   function vibes(t, m, g, d = 1.6) { const v = env(t, .004, g, d), tr = ac.createGain(), l = ac.createOscillator(), lg = ac.createGain(); tr.gain.value = .75; l.frequency.value = 5.2; lg.gain.value = .25; l.connect(lg).connect(tr.gain); l.start(t); l.stop(t + d + .1); tr.connect(v); v.connect(echo); osc(t, hz(m), 'sine', d + .1, tr); osc(t, hz(m) * 4, 'sine', .3, env(t, .002, g * .25, .18)); }
+  /* 一騎打ち：心臓のような太鼓、刻みつづける低音、震える弦。少し速い */
+  function drum(t, g) { const v = env(t, .003, g, .22), o = osc(t, 95, 'sine', .3, v); o.frequency.exponentialRampToValueAtTime(38, t + .16); }
+  function strings(t, notes, g, d) { const f = ac.createBiquadFilter(), v = ac.createGain(), tr = ac.createGain(), l = ac.createOscillator(), lg = ac.createGain(); f.type = 'lowpass'; f.frequency.setValueAtTime(500, t); f.frequency.linearRampToValueAtTime(1700, t + d); v.gain.setValueAtTime(.0001, t); v.gain.linearRampToValueAtTime(g, t + d * .8); v.gain.linearRampToValueAtTime(.0001, t + d + .15); tr.gain.value = .6; l.frequency.value = 11; lg.gain.value = .4; l.connect(lg).connect(tr.gain); l.start(t); l.stop(t + d + .2); f.connect(tr).connect(v).connect(band); for (const m of notes) for (const c of [-7, 7]) osc(t, hz(m), 'sawtooth', d + .2, f, c); }
+  const LOW = [36, 36, 44, 43], HIGH = [[60, 63, 67], [60, 63, 68], [60, 63, 68], [59, 62, 67]], LEN = .84;
+  function duelStep(t) {
+    const b = beat % 4, q = (beat >> 2) % 4, half = BEAT * LEN / 2; drum(t, .5); drum(t + half * .55, .26); bass(t, LOW[q], .42); bass(t + half, LOW[q] + (b === 3 ? 1 : 0), .3);
+    brush(t, .05, 6000, .04); brush(t + half, .09, 4200, .05); if (b === 2) brush(t, .2, 1900, .14);
+    if (b === 0) { strings(t, HIGH[q], .05, BEAT * LEN * 3.9); piano(t, [LOW[q] + 12, ...HIGH[q]], .07); } if (q === 3 && b > 1) piano(t + half, [71 + b, 74 + b], .05); if (b === 1 && chance(.5)) vibes(t + half, [75, 79, 74, 78][rnd(4)], .07, 2);
+  }
   let beat = 0, next = 0, song = A, mode = 'play', playing = false, timer = 0, note = 4, rest = 2;
   function step(t) {
     const b = beat % 4, bar = (beat >> 2) % 8, [root, ch] = song[bar], after = song[(bar + 1) % 8][0], calm = mode === 'tense' || mode === 'sip';
-    if (!calm) {
+    if (mode === 'duel') duelStep(t); else if (!calm) {
       bass(t, b === 0 ? root : b === 3 ? after + (chance(.5) ? 1 : -1) : root + [0, 3, 7, 10][1 + rnd(3)] - (chance(.3) ? 12 * (root > 41) : 0)); if (b === 3 && chance(.25)) bass(t + BEAT * SW, after + 2, .25);
       brush(t, .07, 5200, .16); if (b % 2) { brush(t, .16, 2600, .12); brush(t + BEAT * SW, .05, 6200, .07); }
       if (b === 0 ? chance(.55) : chance(.18)) piano(t + (chance(.6) ? BEAT * SW : 0), ch, .055);
@@ -28,7 +37,7 @@ window.Music = ac => {
     }
     if (++beat % 32 === 0) song = song === A && chance(.6) ? B : A;
   }
-  const pump = until => { while (next < until) { if (next < ac.currentTime) next = ac.currentTime + .05; step(next); next += BEAT; } };
-  const level = () => { const t = ac.currentTime; out.gain.cancelScheduledValues(t); out.gain.setTargetAtTime(playing ? { play: .55, tense: .6, sip: .3, end: .6 }[mode] : 0, t, .25); lp.frequency.cancelScheduledValues(t); lp.frequency.setTargetAtTime({ play: 3200, tense: 1100, sip: 420, end: 5200 }[mode], t, .3); };
+  const pump = until => { while (next < until) { if (next < ac.currentTime) next = ac.currentTime + .05; step(next); next += mode === 'duel' ? BEAT * LEN : BEAT; } };
+  const level = () => { const t = ac.currentTime; out.gain.cancelScheduledValues(t); out.gain.setTargetAtTime(playing ? { play: .55, duel: .62, tense: .6, sip: .3, end: .6 }[mode] : 0, t, .25); lp.frequency.cancelScheduledValues(t); lp.frequency.setTargetAtTime({ play: 3200, duel: 4200, tense: 1100, sip: 420, end: 5200 }[mode], t, .3); };
   return { pump, on(x) { if (x === playing) return; playing = x; level(); clearInterval(timer); if (x) { next = ac.currentTime + .1; timer = setInterval(() => { if (ac.state === 'running') pump(ac.currentTime + .7); }, 80); } }, mood(m) { if (m !== mode) { mode = m; level(); } } };
 };
