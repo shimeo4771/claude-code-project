@@ -5,10 +5,10 @@ const usoEach = live => live > 4 ? 8 : 6; // A・K・Q それぞれの枚数
 const usoRnd = n => Math.floor(Math.random() * n);
 
 class Uso {
-  constructor(names, data, chars = []) {
+  constructor(names, data, chars = [], skins = []) {
     if (data) { Object.assign(this, data); return; }
     this.seq = Date.now() % 1e9; // 局面の番号。古い局面への操作を見分ける
-    this.p = names.map((name, i) => ({ name, c: chars[i] ?? i, hand: [], dealt: [], out: false, hot: usoRnd(USO_PUFFS), eaten: [] }));
+    this.p = names.map((name, i) => ({ name, c: chars[i] ?? i, sk: skins[i] ?? [0, 0, 0], hand: [], dealt: [], out: false, hot: usoRnd(USO_PUFFS), eaten: [] }));
     this.winner = -1;
     this.deal(usoRnd(names.length));
   }
@@ -75,7 +75,7 @@ class Uso {
       shown: this.shown, ate: this.ate, must: this.mustCall(), hand: [...(this.p[seat]?.hand ?? [])], dealt: [...(this.p[seat]?.dealt ?? [])],
       ...(this.p[seat]?.out && { open: { hands: this.p.map(q => q.out ? [] : [...q.hand]), plays: this.plays.flatMap(x => x.cards) } }),
       plays: this.plays.map(x => ({ by: x.by, n: x.cards.length })),
-      p: this.p.map(q => ({ name: q.name, c: q.c, n: q.hand.length, out: q.out, eaten: [...q.eaten] })),
+      p: this.p.map(q => ({ name: q.name, c: q.c, sk: q.sk, n: q.hand.length, out: q.out, eaten: [...q.eaten] })),
     };
   }
 }
