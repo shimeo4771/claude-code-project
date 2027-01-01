@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>相談窓口の設定 - 〆〆会社</title><meta name="robots" content="noindex"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;color-scheme:light;background:#fff;color:#14264a;font:500 17px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 18px 64px}img{height:30px;display:block;margin-bottom:28px}
+h1,h2{font-weight:900;line-height:1.4;margin:0}h1{font-size:28px}h2{font-size:21px}p{margin:10px 0}
+section{border-top:1px solid #b9c8d4;padding:28px 0;margin-top:28px}section+section{margin-top:0}
+ol{margin:12px 0;padding-left:1.5em}li{margin:10px 0}
+button,.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:14px 0;padding:8px 20px;border:0;border-radius:6px;background:#dc3a1f;color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+button:hover,.btn:hover{background:#b92d15}button:disabled{opacity:.5}:focus-visible{outline:3px solid #14264a;outline-offset:3px}
+.note{background:#dde8f0;border-radius:8px;padding:14px 16px}textarea{width:100%;height:160px;font:14px/1.5 monospace}[hidden]{display:none}
+</style></head><body><main><img src="logo.svg" alt="〆〆会社"><h1>相談窓口の設定</h1>
+<p>iPhoneのSafariだけでできます。最初の1回だけの作業です。相談の通知を受け取りたいGoogleアカウントで進めてください。</p>
+<section><h2>1. コードを貼る</h2><button id="copy" disabled>コードをコピー</button><p id="st" role="status"></p><textarea id="src" readonly hidden aria-label="コード"></textarea>
+<a class="btn" href="https://script.new" target="_blank" rel="noopener">Apps Scriptを開く</a>
+<ol><li>表示が崩れるときは、Safariのアドレス欄の横のボタンから「デスクトップ用Webサイトを表示」を選ぶ。</li><li>最初から入っている <b>function myFunction…</b> の文字をタップし、全部消す。</li><li>空になった所を長押しして「ペースト」。</li><li>上のフロッピーの絵（保存）を押す。</li></ol></section>
+<section><h2>2. 動かして許可する</h2><ol><li>上の「実行」の横が <b>setup</b> になっているのを確かめて、「実行」を押す。</li><li>「権限を確認」を押し、自分のアカウントを選ぶ。</li><li>「確認されていません」と出たら、「詳細」を押し、下に出る「（安全ではないページ）に移動」を押す。自分で貼ったコードなので出る表示です。</li><li>内容を見て許可する。チェック欄が出たら全部にチェックを入れる。</li></ol>
+<p class="note">「相談窓口の設定ができました」というメールが届けば成功です。保存先のスプレッドシートも自動でできます。</p><p>何も出ないときは、ポップアップを止める設定のせいかもしれません。iPhoneの「設定」でSafariの「ポップアップブロック」を一度オフにしてください。</p></section>
+<section><h2>3. 受付用のURLを作る</h2><ol><li>右上の「デプロイ」→「新しいデプロイ」。</li><li>「種類の選択」の横の歯車 →「ウェブアプリ」。</li><li>「次のユーザーとして実行」は <b>自分</b>、「アクセスできるユーザー」は <b>全員</b>。</li><li>「デプロイ」を押し、「ウェブアプリ」のURLの下の「コピー」を押す。</li></ol>
+<p class="note">コピーしたURL（https://script.google.com/…/exec）をClaudeのチャットに貼ってください。サイトへの組み込みはClaudeがします。</p></section></main>
+<script>
+{const $=i=>document.getElementById(i);let t='';
+const manual=()=>{$('src').value=t;$('src').hidden=false;$('src').focus();$('src').select();$('st').textContent='自動でコピーできませんでした。下の文字を全部選んでコピーしてください。';};
+// 先に読み込んでおく。iPhoneでは、押した瞬間でないとコピーが許されない
+fetch('Code.gs',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text();}).then(x=>{t=x;$('copy').disabled=false;}).catch(()=>{$('st').textContent='コードを読み込めませんでした。このページを開き直してください。';});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('st').textContent='コピーしました。次に「Apps Scriptを開く」を押してください。';}catch{manual();}};}
+</script></body></html>

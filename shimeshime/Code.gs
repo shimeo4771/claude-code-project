@@ -1,7 +1,6 @@
 /**
- * 〆〆会社 相談窓口の受付側（Google Apps Script）。設置手順は README.md。
+ * 〆〆会社 相談窓口の受付側（Google Apps Script）。設置手順は setup.html。
  * 投稿をスプレッドシートに保存し、スクリプトの持ち主のGmailに通知する。
- * @OnlyCurrentDoc
  */
 const SHEET = '相談';
 const COLS = ['受付日時', '種類', 'カテゴリ', '件名', '名前', 'メール', '本文', '公開希望', '掲載', '運営の返信', '通知メール', 'ID', '親ID'];
@@ -10,17 +9,20 @@ const CATEGORIES = ['スマホ・タブレット', 'パソコン', 'Wi-Fi・ネ�
 const MAX = { title: 60, name: 20, email: 100, body: 2000 };
 const LIMIT = 20; // 10分あたりの受付数（全体）。いたずらの連投よけ
 
-/** 最初に1回だけ実行する。シートを作り、通知先（自分）を覚えて、確認メールを送る。 */
+/** 最初に1回だけ実行する。保存先のスプレッドシートを作り、通知先（自分）を覚えて、確認メールを送る。 */
 function setup() {
-  const book = SpreadsheetApp.getActiveSpreadsheet();
-  if (!book.getSheetByName(SHEET)) {
-    const s = book.insertSheet(SHEET);
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('BOOK_ID')) {
+    const made = SpreadsheetApp.create('〆〆会社 相談窓口');
+    made.setSpreadsheetTimeZone('Asia/Tokyo');
+    const s = made.getSheets()[0].setName(SHEET);
     s.appendRow(COLS);
     s.setFrozenRows(1);
+    props.setProperty('BOOK_ID', made.getId());
   }
   const to = Session.getEffectiveUser().getEmail();
-  PropertiesService.getScriptProperties().setProperty('NOTIFY_TO', to);
-  MailApp.sendEmail({ to: to, subject: '【〆〆会社】相談窓口の設定ができました', body: '相談が届くと、このアドレスに通知します。\n' + book.getUrl() });
+  props.setProperty('NOTIFY_TO', to);
+  MailApp.sendEmail({ to: to, subject: '【〆〆会社】相談窓口の設定ができました', body: '相談が届くと、このアドレスに通知します。\n相談の保存先：' + book_().getUrl() });
 }
 
 /** 掲載中の相談と返信を返す。メールアドレスと非公開の投稿は決して含めない。 */
@@ -103,7 +105,7 @@ function notify_(p) {
       '種類：' + (p.parent ? '掲示板への返信' : p.category), '公開：' + (p.open ? '公開を希望（まだ掲載されていません）' : '非公開'),
       '名前：' + p.name, 'メール：' + (p.email || 'なし'), '', p.body, '', '----',
       p.open ? 'シートの「掲載」にチェックを入れると掲示板に出ます。「運営の返信」に書くと答えも出ます。' : p.email ? 'このメールに返信すると、相手に届きます。' : '返信先のメールアドレスはありません。本人に直接伝えてください。',
-      SpreadsheetApp.getActiveSpreadsheet().getUrl(),
+      book_().getUrl(),
     ].join('\n'),
   };
   if (p.email) mail.replyTo = p.email;
@@ -113,8 +115,13 @@ function notify_(p) {
 const isPublic_ = r => r[C['公開希望']] === '公開' && r[C['掲載']] === true;
 const text_ = v => typeof v === 'string' ? v.trim() : '';
 const json_ = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+function book_() {
+  const id = PropertiesService.getScriptProperties().getProperty('BOOK_ID');
+  if (!id) throw new Error('先に setup を実行してください');
+  return SpreadsheetApp.openById(id);
+}
 function sheet_() {
-  const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET);
-  if (!s) throw new Error('先に setup を実行してください');
+  const s = book_().getSheetByName(SHEET);
+  if (!s) throw new Error('「' + SHEET + '」のシートがありません');
   return s;
 }
