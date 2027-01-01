@@ -1,0 +1,34 @@
+/* LAST SIP：酒場のBGM。音源は使わず、短調のジャズをその場で演奏する（ベース、ブラシ、ピアノ、ビブラフォン）。
+   Music(ac) → { on(真偽), mood('play'|'tense'|'sip'|'end'), pump(時刻) } */
+window.Music = ac => {
+  const BEAT = 60 / 92, SW = .64, hz = m => 440 * 2 ** ((m - 69) / 12), rnd = n => Math.floor(Math.random() * n), chance = p => Math.random() < p;
+  // [根音, 和音の音] ハ短調の8小節をくり返し、後半はときどき別の進行になる
+  const A = [[36, [51, 55, 58, 62]], [36, [51, 55, 57, 62]], [41, [51, 56, 60, 63]], [36, [51, 55, 58, 62]], [44, [54, 58, 60, 63]], [43, [53, 56, 59, 63]], [36, [51, 55, 57, 62]], [43, [53, 56, 59, 61]]];
+  const B = [[41, [51, 56, 60, 63]], [46, [50, 56, 60, 62]], [39, [50, 55, 58, 62]], [44, [51, 55, 60, 63]], [38, [48, 53, 56, 60]], [43, [53, 56, 59, 63]], [36, [51, 55, 57, 62]], [43, [53, 56, 59, 61]]];
+  const SCALE = [60, 63, 65, 66, 67, 70, 72, 75, 77, 79];
+  const out = ac.createGain(), lp = ac.createBiquadFilter(), comp = ac.createDynamicsCompressor(), band = ac.createGain(); out.gain.value = 0; lp.type = 'lowpass'; lp.frequency.value = 3200; band.connect(lp).connect(comp).connect(out).connect(ac.destination);
+  const echo = ac.createDelay(1), fb = ac.createGain(), wet = ac.createGain(); echo.delayTime.value = BEAT * SW; fb.gain.value = .3; wet.gain.value = .28; echo.connect(fb).connect(echo); echo.connect(wet).connect(band);
+  const noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), nd = noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  function env(t, a, g, d, to = band) { const v = ac.createGain(); v.gain.setValueAtTime(.0001, t); v.gain.linearRampToValueAtTime(g, t + a); v.gain.exponentialRampToValueAtTime(.0001, t + a + d); v.connect(to); return v; }
+  function osc(t, f, type, d, to, det = 0) { const o = ac.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = det; o.connect(to); o.start(t); o.stop(t + d); return o; }
+  function bass(t, m, g = .5) { const v = env(t, .008, g, BEAT * 1.05), f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(220, t + .3); f.connect(v); osc(t, hz(m), 'triangle', BEAT * 1.3, f); osc(t, hz(m + 12), 'sawtooth', .25, env(t, .004, .05, .12, f)); }
+  function brush(t, g, f, d) { const s = ac.createBufferSource(), q = ac.createBiquadFilter(); s.buffer = noise; q.type = 'bandpass'; q.frequency.value = f; q.Q.value = .7; s.connect(q).connect(env(t, .006, g, d)); s.start(t, Math.random() * .5); s.stop(t + d + .05); }
+  function piano(t, notes, g) { for (const [i, m] of notes.entries()) { const v = env(t + i * .012, .005, g, 1.1); osc(t + i * .012, hz(m), 'triangle', 1.3, v, rnd(7) - 3); osc(t + i * .012, hz(m) * 2.001, 'sine', .6, env(t + i * .012, .004, g * .35, .4)); } }
+  function vibes(t, m, g, d = 1.6) { const v = env(t, .004, g, d), tr = ac.createGain(), l = ac.createOscillator(), lg = ac.createGain(); tr.gain.value = .75; l.frequency.value = 5.2; lg.gain.value = .25; l.connect(lg).connect(tr.gain); l.start(t); l.stop(t + d + .1); tr.connect(v); v.connect(echo); osc(t, hz(m), 'sine', d + .1, tr); osc(t, hz(m) * 4, 'sine', .3, env(t, .002, g * .25, .18)); }
+  let beat = 0, next = 0, song = A, mode = 'play', playing = false, timer = 0, note = 4, rest = 2;
+  function step(t) {
+    const b = beat % 4, bar = (beat >> 2) % 8, [root, ch] = song[bar], after = song[(bar + 1) % 8][0], calm = mode === 'tense' || mode === 'sip';
+    if (!calm) {
+      bass(t, b === 0 ? root : b === 3 ? after + (chance(.5) ? 1 : -1) : root + [0, 3, 7, 10][1 + rnd(3)] - (chance(.3) ? 12 * (root > 41) : 0)); if (b === 3 && chance(.25)) bass(t + BEAT * SW, after + 2, .25);
+      brush(t, .07, 5200, .16); if (b % 2) { brush(t, .16, 2600, .12); brush(t + BEAT * SW, .05, 6200, .07); }
+      if (b === 0 ? chance(.55) : chance(.18)) piano(t + (chance(.6) ? BEAT * SW : 0), ch, .055);
+      if (rest > 0) { if (b === 0) rest--; } else { for (const o of chance(.55) ? [0, SW] : [chance(.5) ? 0 : SW]) if (chance(.7)) { note = Math.max(0, Math.min(SCALE.length - 1, note + rnd(5) - 2)); vibes(t + o * BEAT, SCALE[note], .1); } if (b === 3 && chance(.45)) rest = 1 + rnd(3); }
+    } else { // 杯を選ぶあいだ：低い音と、時計のような刻みだけが残る
+      if (b === 0) { bass(t, 36, .5); if (mode === 'tense' && chance(.6)) vibes(t + BEAT * 2, [66, 61, 73][rnd(3)], .05, 2.4); } if (b === 2) bass(t, 37, .28); brush(t, .05, b % 2 ? 4200 : 3000, .03);
+    }
+    if (++beat % 32 === 0) song = song === A && chance(.6) ? B : A;
+  }
+  const pump = until => { while (next < until) { if (next < ac.currentTime) next = ac.currentTime + .05; step(next); next += BEAT; } };
+  const level = () => { const t = ac.currentTime; out.gain.cancelScheduledValues(t); out.gain.setTargetAtTime(playing ? { play: .55, tense: .6, sip: .3, end: .6 }[mode] : 0, t, .25); lp.frequency.cancelScheduledValues(t); lp.frequency.setTargetAtTime({ play: 3200, tense: 1100, sip: 420, end: 5200 }[mode], t, .3); };
+  return { pump, on(x) { if (x === playing) return; playing = x; level(); clearInterval(timer); if (x) { next = ac.currentTime + .1; timer = setInterval(() => { if (ac.state === 'running') pump(ac.currentTime + .3); }, 80); } }, mood(m) { if (m !== mode) { mode = m; level(); } } };
+};
