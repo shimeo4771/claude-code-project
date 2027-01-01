@@ -30,5 +30,5 @@ window.Music = ac => {
   }
   const pump = until => { while (next < until) { if (next < ac.currentTime) next = ac.currentTime + .05; step(next); next += BEAT; } };
   const level = () => { const t = ac.currentTime; out.gain.cancelScheduledValues(t); out.gain.setTargetAtTime(playing ? { play: .55, tense: .6, sip: .3, end: .6 }[mode] : 0, t, .25); lp.frequency.cancelScheduledValues(t); lp.frequency.setTargetAtTime({ play: 3200, tense: 1100, sip: 420, end: 5200 }[mode], t, .3); };
-  return { pump, on(x) { if (x === playing) return; playing = x; level(); clearInterval(timer); if (x) { next = ac.currentTime + .1; timer = setInterval(() => { if (ac.state === 'running') pump(ac.currentTime + .3); }, 80); } }, mood(m) { if (m !== mode) { mode = m; level(); } } };
+  return { pump, on(x) { if (x === playing) return; playing = x; level(); clearInterval(timer); if (x) { next = ac.currentTime + .1; timer = setInterval(() => { if (ac.state === 'running') pump(ac.currentTime + .7); }, 80); } }, mood(m) { if (m !== mode) { mode = m; level(); } } };
 };
