@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お問い合わせ</title>
+<meta name="description" content="ビリヤード対戦とチェス対戦への質問、不具合の報告、要望を受け付けています。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#0d3b42;color:#0d3b42;font:500 16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif}
+header,main{max-width:760px;margin:0 auto;padding:0 16px}
+header{color:#f6efe0;padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px}
+header a{color:inherit;display:inline-block;padding:8px 0;margin-left:16px}
+header nav a:first-child{margin-left:0}
+h1,h2{font-family:"Shippori Antique B1","Zen Kaku Gothic New",sans-serif;font-weight:400;margin:0;line-height:1.3;overflow-wrap:anywhere}
+h1{font-size:30px}h1 a{margin:0;padding:0;text-decoration:none}h2{font-size:24px}
+main{padding-bottom:48px}
+section{background:#f6efe0;border-radius:14px;padding:24px}
+p{margin:8px 0}[hidden]{display:none!important}
+button,.btn,select,input,textarea{font:inherit;font-weight:700;color:inherit;border:0;border-radius:8px;min-height:44px;padding:8px 14px;background:#e0d6c0}
+input,textarea,select{width:100%;background:#fffaf0;box-shadow:inset 0 0 0 1px #8c8672;font-weight:500}
+textarea{min-height:150px;resize:vertical;display:block}
+button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:hover,.btn:hover{background:#d3c7ad}button:disabled{opacity:.5;cursor:default}
+.go{background:#ff8a5c;color:#33110a}.go:hover{background:#ffa27c}
+:focus-visible{outline:3px solid #c9491c;outline-offset:2px}header :focus-visible{outline-color:#ff8a5c}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.top select{width:auto}
+#rows a{display:block;padding:14px 0;border-top:1px solid #cfc4aa;color:inherit;text-decoration:none}
+#rows a:hover b{text-decoration:underline}#rows b{display:block;font-size:18px;line-height:1.45;overflow-wrap:anywhere}
+.meta{font-size:14px;color:#46636a}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+.post{padding:16px 0;border-top:1px solid #cfc4aa}
+.ans{background:#0d3b42;color:#f6efe0;border-radius:10px;padding:14px 16px;margin-top:12px}.ans b{color:#ffb08f}
+label,legend{display:block;font-weight:700;margin:16px 0 4px;padding:0}label small{font-size:14px;font-weight:500;color:#46636a}
+fieldset{border:0;margin:0;padding:0}
+.ck{display:flex;gap:12px;align-items:center;min-height:44px;margin:0;font-weight:500}.ck input{width:22px;height:22px;min-height:0;flex:none;box-shadow:none;accent-color:#b5522f}
+.err{color:#b3241a;font-weight:700}.err:empty{display:none}
+.hp{position:absolute;left:-9999px}
+form>button{width:100%;margin-top:20px}
+.back{display:inline-block;color:inherit;padding:8px 0;margin-bottom:8px}
+@media(max-width:560px){section{padding:18px 16px}h1{font-size:26px}}
+</style></head><body>
+<header><h1><a href="#">お問い合わせ</a></h1><nav><a href="../">ビリヤード</a><a href="../chess/">チェス</a></nav></header>
+<main>
+<section id="list"><div class="top"><h2>みんなの質問</h2><a class="btn go" href="#new">質問・連絡を書く</a></div>
+<div class="top" id="filter" hidden><select id="cat" aria-label="カテゴリで絞り込む"><option value="">すべてのカテゴリ</option><option>質問</option><option>不具合</option><option>要望</option><option>その他</option></select></div>
+<div id="state" role="status"></div><button id="again" hidden>もう一度読み込む</button><div id="rows"></div></section>
+
+<section id="new" hidden><a class="back" href="#">一覧に戻る</a><h2>質問・連絡を書く</h2>
+<form id="ask">
+<fieldset><legend>公開するか</legend>
+<label class="ck"><input type="radio" name="open" value="1" required>掲示板に公開する（確認してから載せます）</label>
+<label class="ck"><input type="radio" name="open" value="0">非公開で運営だけに送る</label></fieldset>
+<label for="category">カテゴリ</label><select id="category" name="category"><option>質問</option><option>不具合</option><option>要望</option><option>その他</option></select>
+<label for="title">件名</label><input id="title" name="title" maxlength="60" required>
+<label for="body">内容</label><textarea id="body" name="body" maxlength="2000" required></textarea>
+<label for="name">名前 <small>空欄なら「名無しさん」</small></label><input id="name" name="name" maxlength="20" autocomplete="nickname">
+<label for="email">メールアドレス <small id="mailnote">任意。掲示板には出ません</small></label><input id="email" name="email" type="email" maxlength="100" autocomplete="email">
+<div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+<p class="err" role="alert"></p><button class="go">送信する</button></form></section>
+
+<section id="thread" hidden><a class="back" href="#">一覧に戻る</a><div id="posts"></div>
+<form id="reply"><label for="rbody">この質問に返信する <small>確認してから載せます</small></label><textarea id="rbody" name="body" maxlength="2000" required></textarea>
+<label for="rname">名前 <small>空欄なら「名無しさん」</small></label><input id="rname" name="name" maxlength="20" autocomplete="nickname">
+<div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+<p class="err" role="alert"></p><button class="go">返信を送る</button></form></section>
+
+<section id="done" hidden><h2 tabindex="-1">受け付けました</h2><p id="donemsg"></p><p><a class="btn" href="#">一覧に戻る</a></p></section>
+</main>
+<script src="config.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),CLOSED='お問い合わせの受け付けは準備中です。';
+let threads=null,current=null;
+// 投稿は他人が書いた文字列なので、必ず textContent で入れる
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
+const day=s=>new Date(s).toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric'});
+async function call(o){const r=await fetch(CONTACT_API,{...o,cache:'no-store',signal:AbortSignal.timeout(40000)});if(!r.ok)throw 0;return r.json();}
+async function load(){
+ $('again').hidden=true;
+ if(!CONTACT_API){$('state').textContent=CLOSED;return;}
+ $('state').textContent='読み込んでいます…';
+ try{const d=await call();if(!d.ok)throw 0;threads=d.threads;$('state').textContent='';route();}
+ catch{$('state').textContent='一覧を読み込めませんでした。質問や連絡は送れる場合があります。';$('again').hidden=false;}
+}
+function rows(){
+ const L=(threads||[]).filter(t=>!$('cat').value||t.category===$('cat').value);
+ $('filter').hidden=!threads?.length;
+ $('rows').replaceChildren(...L.map(t=>{const a=el('a');a.href='#t-'+t.id;
+  const n=t.replies.length+(t.answer?1:0)+t.replies.filter(r=>r.answer).length;
+  a.append(el('b','',t.title),el('span','meta',`${t.category}、${t.name}、${day(t.date)}、${n?`返信${n}件`:'返信はまだありません'}`));return a;}));
+ if(threads&&!L.length)$('rows').append(el('p','',threads.length?'このカテゴリの質問はまだありません。':'公開中の質問はまだありません。最初の質問をお待ちしています。'));
+}
+function post(p){const d=el('div','post');d.append(el('div','meta',`${p.name}、${day(p.date)}`),el('div','text',p.body));
+ if(p.answer){const a=el('div','ans');a.append(el('b','','運営からの返信'),el('div','text',p.answer));d.append(a);}return d;}
+function show(id){for(const s of document.querySelectorAll('section'))s.hidden=s.id!==id;scrollTo(0,0);}
+function route(){
+ const h=location.hash.slice(1),t=h.startsWith('t-')&&threads?.find(t=>t.id===h.slice(2));
+ if(h==='new')return show('new');
+ if(t){if(current!==t.id)$('reply').reset();current=t.id;$('posts').replaceChildren(el('h2','',t.title),el('p','meta',t.category),post(t),...t.replies.map(post));return show('thread');}
+ rows();show('list');
+ if(h.startsWith('t-')&&threads)$('state').textContent='この質問は見つかりませんでした。';
+ else if(threads)$('state').textContent='';
+}
+async function send(form,data,msg){
+ const b=form.querySelector('button'),err=form.querySelector('.err'),label=b.textContent;err.textContent='';
+ if(!CONTACT_API){err.textContent=CLOSED;return;}
+ b.disabled=true;b.textContent='送信しています…';
+ try{
+  // Content-Typeを付けない（text/plainのまま）。付けるとApps Scriptが応えられない事前確認の通信が起きる
+  const d=await call({method:'POST',body:JSON.stringify(data)});
+  if(d.ok){form.reset();need();$('donemsg').textContent=msg;show('done');$('done').querySelector('h2').focus();history.replaceState(null,'',location.pathname+location.search);}
+  else err.textContent=d.error||'送信できませんでした。';
+ }catch{err.textContent='送信できたか確認できませんでした。通信状況を確かめて、もう一度お試しください。入力した内容は残っています。';}
+ b.disabled=false;b.textContent=label;
+}
+const need=()=>{const shut=$('ask').elements.open.value==='0';$('email').required=shut;$('mailnote').textContent=shut?'必須。返信の宛先に使います':'任意。掲示板には出ません';};
+$('ask').onchange=need;
+$('ask').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),open=f.open==='1';
+ send(e.target,{...f,open},open?'内容を確認してから掲示板に載せます。':'返信は、入力したメールアドレスにお送りします。');};
+$('reply').onsubmit=e=>{e.preventDefault();send(e.target,{...Object.fromEntries(new FormData(e.target)),parent:current,open:true},'内容を確認してから掲示板に載せます。');};
+$('cat').onchange=rows;$('again').onclick=load;
+for(const a of document.querySelectorAll('a[href="#"]'))a.onclick=e=>{e.preventDefault();history.pushState(null,'',location.pathname+location.search);route();};
+addEventListener('hashchange',route);addEventListener('popstate',route);
+route();load();
+}
+</script></body></html>

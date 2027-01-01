@@ -2,6 +2,7 @@
 
 - ビリヤード：https://shimeo4771.github.io/claude-code-project/
 - チェス：https://shimeo4771.github.io/claude-code-project/chess/
+- お問い合わせ：https://shimeo4771.github.io/claude-code-project/contact/
 
 ## ビリヤード対戦
 
@@ -22,3 +23,7 @@
 
 - `chess/index.html` 画面と対局の進行
 - `chess/engine.js` ルールと思考エンジン
+
+## お問い合わせ窓口
+
+質問を公開できる掲示板と、非公開の連絡フォームです。届くとメールで通知されます。使うにはGoogle Apps Scriptの設定が必要です。手順は [contact/README.md](contact/README.md) にあります。
