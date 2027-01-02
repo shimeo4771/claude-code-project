@@ -135,7 +135,7 @@ window.Stage = (canvas, D) => {
 
   /* ---- 卓。古い板を張り合わせ、樽にのせただけ ---- */
   const topT = planks('#3f2616', 6, 1, 1); { const g = topT.image.getContext('2d'); for (const [x, y, r] of [[150, 300, 60], [360, 150, 46], [300, 400, 30]]) { const k = g.createRadialGradient(x, y, 0, x, y, r); k.addColorStop(0, '#1a0f0888'); k.addColorStop(.8, '#1a0f0855'); k.addColorStop(1, '#0000'); g.fillStyle = k; g.fillRect(x - r, y - r, r * 2, r * 2); } for (let i = 0; i < 40; i++) { g.strokeStyle = '#1a0f0877'; g.lineWidth = rnd(.5, 2); const x = rnd(0, 512), y = rnd(0, 512); g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd(-60, 60), y + rnd(-26, 26)); g.stroke(); } topT.needsUpdate = true; }
-  const table = grp(S), top = new T.Mesh(new T.CylinderGeometry(1, 1, .06, 64), [deadW, new T.MeshStandardMaterial({ map: topT, bumpMap: topT, bumpScale: 2, roughness: .8, envMapIntensity: .4 }), deadW]); top.position.y = -.03; top.receiveShadow = true; table.add(top);
+  const table = grp(S), top = new T.Mesh(new T.CylinderGeometry(1, 1, .06, 64), [deadW, new T.MeshStandardMaterial({ map: topT, bumpMap: topT, bumpScale: 2, roughness: .8, envMapIntensity: .4 }), deadW]); top.position.y = -.03; top.receiveShadow = top.castShadow = true; table.add(top);
   const rim = new T.Mesh(new T.CylinderGeometry(1.03, 1.03, .1, 64, 1, true), rustM); rim.position.y = -.045; rim.castShadow = rim.receiveShadow = true; table.add(rim); { const lip = add(table, tor(1.015, .016), rustM, [0, .002, 0], 1, [Math.PI / 2, 0, 0]); lip.geometry = new T.TorusGeometry(1.015, .016, 8, 96); for (let k = 0; k < 28; k++) add(table, sph(.014), rustM, [Math.cos(k / 28 * TAU) * 1.035, -.045, Math.sin(k / 28 * TAU) * 1.035]).castShadow = false; }
   add(table, G('barrel', () => new T.LatheGeometry([[.36, 0], [.44, .35], [.46, .7], [.44, 1.05], [.36, 1.4]].map(p => new T.Vector2(...p)), 36)), deadW, [0, -1.48, 0]); for (const y of [.2, .55, .9, 1.25]) add(table, tor(.44, .018), rustM, [0, -1.48 + y, 0], [1, 1, 1.5], [Math.PI / 2, 0, 0]);
 
@@ -255,17 +255,23 @@ window.Stage = (canvas, D) => {
   /* ---- 命のろうそく。卓の端に立て、命の数だけ灯す ---- */
   const waxM = M('#cdbb93', { roughness: .55, emissive: '#5a2a08', emissiveIntensity: .35 }), flameT = paint(64, 128, g => { const k = g.createRadialGradient(32, 84, 2, 32, 76, 44); k.addColorStop(0, '#fff6d8'); k.addColorStop(.25, '#ffc15a'); k.addColorStop(.6, '#ff6a1ecc'); k.addColorStop(1, '#ff3a0000'); g.fillStyle = k; g.beginPath(); g.moveTo(32, 2); g.bezierCurveTo(44, 46, 60, 70, 52, 100); g.bezierCurveTo(44, 126, 20, 126, 12, 100); g.bezierCurveTo(4, 70, 20, 46, 32, 2); g.fill(); });
   function candle(k) { const g = new T.Group(), h = .15 + ((k * 37) % 5) * .018; add(g, cyl(.05, .056, .012), M('#6b5a34', { metalness: .8, roughness: .4 }), [0, .006, 0]); add(g, cyl(.025, .03, h, 16), waxM, [0, h / 2 + .01, 0]); for (const a of [.5, 2.4, 4.3]) add(g, cap(.006, .04 + (k % 3) * .012), waxM, [Math.cos(a) * .026, h - .02, Math.sin(a) * .026]); add(g, cyl(.002, .002, .02), M('#0a0806'), [0, h + .02, 0]); const f = g.userData.f = new T.Sprite(new T.SpriteMaterial({ map: flameT, color: new T.Color(3, 2.2, 1.5), transparent: true, depthWrite: false, blending: T.AdditiveBlending })); f.scale.set(.055, .11, 1); f.position.y = g.userData.y = h + .065; g.add(f); g.userData.ph = k * 1.7; return g; }
-  let wicks = [[], []];
-  function lights(i, n, max, quiet) { const W2 = wicks[i]; while (W2.length > max) free(W2.pop()); while (W2.length < max) { const c = candle(W2.length + i * 3); S.add(c); W2.push(c); } W2.forEach((c, k) => { const me = i === V.me, x = me ? -1 : 1, on = k < n; c.position.set(x * (rx * .9 - .02 - (k > 1 ? .13 : 0)), 0, tz + (me ? 1 : -1) * (.2 + (k % 2) * .15 + .04 * (k > 1))); if (c.userData.f.visible && !on && !quiet) { const q = c.position.clone().setY(c.userData.y); for (let j = 0; j < 7; j++) puff(q, V3(rnd(-.06, .06), rnd(.25, .5), rnd(-.05, .05)), rnd(1200, 2200), { a: .03, b: .16, c: '#9a9088', o: .4, delay: j * 90 }); } c.userData.f.visible = on; }); }
+  let wicks = [];
+  function lights(i, n, max, quiet) { const W2 = wicks[i] ??= []; while (W2.length > max) free(W2.pop()); while (W2.length < max) { const c = candle(W2.length + i * 3); S.add(c); W2.push(c); } W2.forEach((c, k) => { const me = i === V.me, x = me ? -1 : 1, on = k < n; if (!me && many()) c.position.copy(loc(i, (P[i].g.position.x < -.1 ? -1 : 1) * (.42 + (k % 2) * .1), 0, .42 + (k > 1 ? .12 : 0))); else c.position.set(x * (rx * .9 - .02 - (k > 1 ? .13 : 0)), 0, tz + (me ? 1 : -1) * (.2 + (k % 2) * .15 + .04 * (k > 1))); if (c.userData.f.visible && !on && !quiet) { const q = c.position.clone().setY(c.userData.y); for (let j = 0; j < 7; j++) puff(q, V3(rnd(-.06, .06), rnd(.25, .5), rnd(-.05, .05)), rnd(1200, 2200), { a: .03, b: .16, c: '#9a9088', o: .4, delay: j * 90 }); } c.userData.f.visible = on; }); }
 
   /* ---- 席 ---- */
-  let V = null, P = [], W = [], seen = '', tmp = [], bag = [[], []], cases = [], cuffs = [null, null], rx = 1.3, rz = 1.42, tz = .1, area = { x: 0, y: 0, w: 1, h: 1 }, W0 = 1, H0 = 1, key = '', emo = {};
+  let V = null, P = [], W = [], seen = '', tmp = [], bag = [], cases = [], cuffs = [], rx = 1.3, rz = 1.42, tz = .1, area = { x: 0, y: 0, w: 1, h: 1 }, W0 = 1, H0 = 1, key = '', emo = {};
   const free = o => { o?.parent?.remove(o); }, scrap = o => { free(o); o.traverse(m => { if (m.userData.baked) m.geometry.dispose(); }); };
   const headAt = (i, y = .8) => V3(0, y, 0).applyAxisAngle(V3(0, 1, 0), P[i].yaw).add(P[i].g.position), loc = (i, x, y, z) => V3(x, y, z).applyAxisAngle(V3(0, 1, 0), P[i].yaw).add(P[i].g.position);
   const eye = () => V3(0, 1.22, rz + tz + .62), REST = () => { const q = pose(V3(.2, .075, .1), V3(-1, .075, .02)); dum.rotateZ(Math.PI / 2); return { p: q.p, q: dum.quaternion.clone() }; };
-  function place() { const as = area.w / area.h; rx = clamp(.95 + as * .58, 1.38, 2.05); table.scale.set(rx, 1, rz); table.position.z = tz; P.forEach((H, i) => { const me = i === V.me; H.yaw = me ? Math.PI : 0; H.g.position.set(0, 0, me ? tz + rz + .42 : tz - rz - .26); H.g.rotation.y = H.yaw; }); W.forEach((H, i) => { const s = i ? 1 : -1; H.g.position.set(s * (rx + .24), 0, tz - rz * .62); H.yaw = -s * 1.05; H.g.rotation.y = H.yaw; }); bag.forEach((b, s) => b.forEach((m, k) => { if (!m.userData.fly) slot(m, s, k); })); wicks.forEach((w, i) => w.length && lights(i, V.lives[i], V.max, true)); }
-  function slot(m, s, k) { const me = s === V.me, w = Math.min(rx * .24, .42); m.position.set((k % 3 - 1) * w * (me ? 1 : -1), .004, tz + (me ? 1 : -1) * (.6 + (k > 2 ? .22 : 0)) * rz * .8); m.rotation.set(0, (me ? Math.PI : 0) + ((k * 37) % 20 - 10) / 22, 0); }
-  const caseSpot = k => V3((k - 2) * .13 - .02, .02, .44 - (k % 2) * .05);
+  /* 席の場所。自分は手前。2人なら向かい、3〜4人なら奥の側に、番の順で左から並ぶ */
+  const many = () => P.length > 2;
+  function seatAt(i) {
+    const n = P.length, d = (i - V.me + n) % n; if (!d) return { x: 0, z: tz + rz + .42, yaw: Math.PI }; if (n === 2) return { x: 0, z: tz - rz - .26, yaw: 0 };
+    const a = n === 3 ? (d - 1.5) * 1.06 : (d - 2) * 1.02, x = clamp(Math.sin(a) * (rx + .28), ...(tall() ? [-1.02, 1.02] : [-2.1, 2.1])), z = tz - Math.cos(a) * (rz + .3); return { x, z, yaw: Math.atan2(-x, tz + .5 - z) };
+  }
+  function place() { const as = area.w / area.h; rx = clamp(.95 + as * .58, 1.38, 2.05); table.scale.set(rx, 1, rz); table.position.z = tz; P.forEach((H, i) => { const q = seatAt(i); H.yaw = q.yaw; H.g.position.set(q.x, 0, q.z); H.g.rotation.y = q.yaw; }); W.forEach((H, i) => { const s = i ? 1 : -1; H.g.position.set(s * (rx + .24), 0, tz - rz * .62); H.yaw = -s * 1.05; H.g.rotation.y = H.yaw; }); bag.forEach((b, s) => b.forEach((m, k) => { if (!m.userData.fly) slot(m, s, k); })); wicks.forEach((w, i) => w.length && lights(i, V.lives[i], V.max, true)); }
+  function slot(m, s, k) { const me = s === V.me; if (!me && many()) { m.position.copy(loc(s, (k % 3 - 1) * .2, .004, .6 + (k > 2 ? .17 : 0))); m.rotation.set(0, P[s].yaw + ((k * 37) % 20 - 10) / 22, 0); m.scale.setScalar(.85); return; } const w = Math.min(rx * .24, .42); m.position.set((k % 3 - 1) * w * (me ? 1 : -1), .004, tz + (me ? 1 : -1) * (.6 + (k > 2 ? .22 : 0)) * rz * .8); m.rotation.set(0, (me ? Math.PI : 0) + ((k * 37) % 20 - 10) / 22, 0); }
+  const caseSpot = k => V3((k - 2) * .13 - .02 - (k > 4 ? .065 * 9 : 0), .02, .44 - (k % 2) * .05 + (k > 4 ? .12 : 0));
   function lay(live, k) { const m = shell(live, live); m.position.copy(caseSpot(k)); m.rotation.set(0, k * 2.1, 0); m.scale.setScalar(1.25); S.add(m); cases.push(m); return m; }
   const putCuff = (i, on) => { if (!!cuffs[i] === !!on) return; if (!on) { free(cuffs[i]); cuffs[i] = null; return; } const m = cuffs[i] = prop('cuff'); m.scale.setScalar(1.7); S.add(m); m.position.copy(loc(i, 0, .1, i === V.me ? .62 : .5)); };
   /* くたびれた感じ。色あせ・砂ぼこり・しみ・すり傷を、どの材質にも重ねる（頭の骨と水は除く） */
@@ -280,11 +286,11 @@ vec3 wr(float k){ vec3 a = vWn * vWn; a /= a.x + a.y + a.z + 1e-4; return textur
   /* 局面どおりに置き直す。fresh なら動きを全部やめて置く */
   function set(v, o = {}) {
     const k = v.ch.join() + '|' + v.me, fresh = o.fresh || k !== key; V = v;
-    if (k !== key) { key = k; P.forEach(H => scrap(H.g)); P = v.ch.map(c => { const H = character(c); S.add(H.g); return H; }); emo = {}; }
-    if (fresh) { tw = []; tmp.forEach(free); tmp = []; flash.intensity = 0; shakeP = voidK = veilK = redK = 0; held = -1; kick = 0; P.forEach(H => { H.hold = H.dead = false; H.back = 0; slump(H, 0); H.fell = false; H.head.position.set(0, .84, .02); H.head.rotation.set(0, 0, 0); H.arms.forEach(a => a.rest()); setMood(H, ''); }); bag.flat().forEach(free); bag = [[], []]; cases.forEach(free); cases = []; }
-    for (const i of [0, 1]) lights(i, v.lives[i], v.max, fresh); const wk = (v.watch || []).map(q => q.c).join() + '|' + v.me; if (wk !== seen) { seen = wk; W.forEach(H => scrap(H.g)); W = (v.watch || []).map(q => { const H = character(q.c); S.add(H.g); return H; }); } W.forEach((H, i) => { const d = !!v.watch[i].dead; if (H.dead !== d) { H.dead = d; setMood(H, d ? 'out' : ''); slump(H, d ? 1 : 0); if (!d) H.head.position.set(0, .84, .02); } });
+    if (k !== key) { key = k; P.forEach(H => scrap(H.g)); P = v.ch.map(c => { const H = character(c); S.add(H.g); return H; }); emo = {}; wicks.flat().forEach(free); wicks = []; bag.flat().forEach(free); bag = P.map(() => []); cuffs.forEach(free); cuffs = []; place(); }
+    if (fresh) { tw = []; tmp.forEach(free); tmp = []; flash.intensity = 0; shakeP = voidK = veilK = redK = 0; held = -1; kick = 0; P.forEach(H => { H.hold = H.dead = false; H.back = 0; slump(H, 0); H.fell = false; H.head.position.set(0, .84, .02); H.head.rotation.set(0, 0, 0); H.arms.forEach(a => a.rest()); setMood(H, ''); }); bag.flat().forEach(free); bag = P.map(() => []); cases.forEach(free); cases = []; }
+    for (const i of P.keys()) lights(i, v.lives[i], v.max, fresh); const wk = (v.watch || []).map(q => q.c).join() + '|' + v.me; if (wk !== seen) { seen = wk; W.forEach(H => scrap(H.g)); W = (v.watch || []).map(q => { const H = character(q.c); S.add(H.g); return H; }); } W.forEach((H, i) => { const d = !!v.watch[i].dead; if (H.dead !== d) { H.dead = d; setMood(H, d ? 'out' : ''); slump(H, d ? 1 : 0); if (!d) H.head.position.set(0, .84, .02); } });
     place(); if (fresh) { const r = REST(); gun.position.copy(r.p); gun.quaternion.copy(r.q); bolt.position.z = 0; bolt.rotation.z = 0; chamber.clear(); v.spent.forEach((x, i) => lay(x, i)); home({ cut: true }); }
-    for (const s of [0, 1]) { const want = v.items[s], have = bag[s]; if (have.map(m => m.userData.k).join() !== want.join()) { const pool = [...have]; bag[s] = want.map((k2, i) => { const j = pool.findIndex(m => m.userData.k === k2); let m; if (j >= 0) m = pool.splice(j, 1)[0]; else { m = prop(k2); m.userData.k = k2; S.add(m); if (!fresh && !D.still) { slot(m, s, i); const y = m.position.y; m.visible = false; run(380, e => { m.visible = true; m.position.y = y + .5 * (1 - e); }, { delay: 120 * i, ease: 'in' }); return m; } } slot(m, s, i); return m; }); pool.forEach(free); } putCuff(s, v.cuff[s]); }
+    for (const s of P.keys()) { const want = v.items[s], have = bag[s]; if (have.map(m => m.userData.k).join() !== want.join()) { const pool = [...have]; bag[s] = want.map((k2, i) => { const j = pool.findIndex(m => m.userData.k === k2); let m; if (j >= 0) m = pool.splice(j, 1)[0]; else { m = prop(k2); m.userData.k = k2; S.add(m); if (!fresh && !D.still) { slot(m, s, i); const y = m.position.y; m.visible = false; run(380, e => { m.visible = true; m.position.y = y + .5 * (1 - e); }, { delay: 120 * i, ease: 'in' }); return m; } } slot(m, s, i); return m; }); pool.forEach(free); } putCuff(s, v.cuff[s]); }
     scopeG.visible = v.boost; if (!v.spent.length && cases.length) { cases.forEach(free); cases = []; }
     matte();
   }
@@ -295,8 +301,8 @@ vec3 wr(float k){ vec3 a = vWn * vWn; a /= a.x + a.y + a.z + 1e-4; return textur
   const eyeP = V3(0, 0, 0), eyeL = V3(0, 0, 0), ndc = V3(0, 0, 0), px = v => { ndc.copy(v).project(cam); return { x: (ndc.x + 1) / 2 * W0, y: (1 - ndc.y) / 2 * H0, z: ndc.z }; };
   /* 縦長の画面では、操作盤を除いた見える範囲に合わせて画角を決める */
   function lens(p, l, f) { cam.position.copy(p); cam.fov = tall() ? Math.min(110, Math.atan(Math.tan(f * Math.PI / 360) * .6 * H0 / area.h) * 360 / Math.PI) : f; cam.lookAt(l); cam.updateMatrixWorld(); cam.updateProjectionMatrix(); }
-  const tall = () => area.w / area.h < .9, wide = (a, b) => tall() ? a : b;
-  const home = o => { mode = 'home'; aim(V3(0, wide(1.62, 1.5), rz + tz + wide(1.75, 1)), V3(0, wide(.74, .42), -.35), wide(78, 49), o); };
+  const tall = () => area.w / area.h < 1.1, wide = (a, b) => tall() ? a : b;
+  const home = o => { mode = 'home'; aim(V3(0, wide(1.62, 1.5), rz + tz + wide(1.75, 1)), V3(0, wide(.74, .42), -.35), wide(78, 49), o); if (many()) aim(V3(0, wide(1.95, 1.55), rz + tz + wide(1.62, 1.2)), V3(0, wide(.52, .4), -.45), wide(80, 52), o); };
   const shake = p => { shakeP = Math.max(shakeP, p); };
 
 
@@ -316,14 +322,14 @@ vec3 wr(float k){ vec3 a = vWn * vWn; a /= a.x + a.y + a.z + 1e-4; return textur
   function aimPose(by, at) {
     const me = by === V.me;
     if (me) return at === by ? pose(V3(.1, .42, rz + tz - .92), eye().add(V3(0, -.34, 0))) : pose(V3(wide(.27, .36), eye().y - .5, rz + tz + .16), headAt(at, .42));
-    return at === by ? pose(loc(by, -.02, .2, 1.34), loc(by, 0, .44, .1)) : pose(loc(by, -.3, .24, .42), eye().add(V3(0, -.3, 0)));
+    return at === by ? pose(loc(by, -.02, .2, 1.34), loc(by, 0, .44, .1)) : pose(loc(by, -.3, .24, .42), at === V.me ? eye().add(V3(0, -.3, 0)) : headAt(at, .42));
   }
   const E = {
     /* 弾を見せてから、暗くして、順番を見せずに込める */
     load(live, blank) {
       const mine2 = bag[V.me]; at(60, () => mine2.forEach(m => { m.visible = false; })); at(2850, () => mine2.forEach(m => { m.visible = true; })); // 弾を隠さないよう、手前の道具をしまう
       held = -1; cases.forEach(free); cases = []; const n = live + blank, w = .135, row = Array.from({ length: n }, (_, k) => { const m = shell(k < live); m.scale.setScalar(1.7); m.rotation.x = -Math.PI / 2; m.position.set((k - (n - 1) / 2) * w, .004, .62); S.add(m); tmp.push(m); m.visible = false; run(260, e => { m.visible = true; m.position.y = .004 + .34 * (1 - e); }, { delay: 350 + k * 170, ease: 'in' }); return m; });
-      mode = 'load'; aim(V3(0, .62, tz + wide(1.95, 1.6)), V3(0, .16, .55), wide(38, 30), { sp: 4 });
+      mode = 'load'; aim(V3(0, .62, tz + wide(1.95, 1.6)), V3(0, .16, .55), wide(40, 30) * Math.max(1, n / 4.4), { sp: 4 });
       run(420, e => { veilK = e; }, { delay: 2450 }); at(2900, () => home({ sp: 2.4 })); const c = V3(.1, .1, .1); row.forEach((m, k) => { let p; run(300, (e, t) => { p ??= m.position.clone(); m.position.lerpVectors(p, c, e); m.position.y += Math.sin(Math.PI * t) * .2; m.rotation.x = -Math.PI / 2 * (1 - e); m.scale.setScalar(1.7 - .8 * e); }, { delay: 2950 + k * 130, done: () => { m.visible = false; } }); });
       run(160, e => { bolt.rotation.z = -1.3 * e; }, { delay: 2700 }); run(160, e => { bolt.position.z = -.17 * e; }, { delay: 2860 }); run(170, e => { bolt.position.z = -.17 * (1 - e); }, { delay: 3680 }); run(150, e => { bolt.rotation.z = -1.3 * (1 - e); }, { delay: 3860, done: () => { bolt.rotation.z = bolt.position.z = 0; } });
       run(450, e => { veilK = 1 - e; }, { delay: 4000, done: () => { veilK = 0; } });
@@ -334,7 +340,9 @@ vec3 wr(float k){ vec3 a = vWn * vWn; a /= a.x + a.y + a.z + 1e-4; return textur
       carry(to, 850, 'io', .16); run(900, t => { kick = Math.sin(t * 60) * .0016; }, { delay: 900, ease: 'lin' }); run(1700, e => { voidK = .3 * e; }, {});
       if (me && self) { mode = 'aim'; aim(eye(), V3(0, .62, .4), wide(58, 44), { sp: 3 }); at(1000, () => aim(eye(), V3(.05, .7, .5), wide(44, 34), { sp: 1 })); }
       else if (me) { mode = 'aim'; aim(eye().add(V3(0, .04, .25)), headAt(at0, .42), wide(54, 42), { sp: 3.4 }); at(1000, () => aim(eye().add(V3(.02, 0, .1)), headAt(at0, .48), wide(48, 37), { sp: 1.2 })); }
+      else if (self && many()) { mode = 'watch'; const q = headAt(by, .55); aim(V3(q.x * .1, 1.4, rz + tz + .2), q, wide(56, 40), { sp: 3 }); at(1000, () => aim(V3(q.x * .3, 1.3, rz + tz - .3), q, wide(50, 34), { sp: 1 })); }
       else if (self) { mode = 'face'; aim(loc(by, 1.35, 1.0, 2.1), loc(by, 0, .58, .5), wide(50, 36), { sp: 3 }); at(1000, () => aim(loc(by, 1.1, .98, 1.8), loc(by, 0, .64, .35), wide(42, 30), { sp: 1 })); }
+      else if (at0 !== V.me) { mode = 'watch'; const q = headAt(by, .5).lerp(headAt(at0, .5), .5), e = V3(q.x * -.25, 1.6, rz + tz + wide(1.5, .5)); aim(e, q, wide(74, 48), { sp: 3 }); at(1000, () => aim(e, q.clone().lerp(headAt(at0, .5), .2), wide(68, 43), { sp: 1 })); }
       else { mode = 'face'; aim(eye(), loc(by, 0, .6, .2), wide(46, 32), { sp: 3 }); at(1000, () => aim(eye(), muzzle().lerp(loc(by, 0, .6, 0), .6), wide(40, 29), { sp: 1.1 })); }
     },
     /* 引き金。実弾なら発砲、ダミーなら空うち */
@@ -352,7 +360,7 @@ vec3 wr(float k){ vec3 a = vWn * vWn; a /= a.x + a.y + a.z + 1e-4; return textur
       const hd = headAt(a0, .42).add(V3(0, 0, .2).applyAxisAngle(V3(0, 1, 0), H.yaw)); if (big) { blink(hd, 40, 320); shake(.4); fire(hd, 10, .7, 420); smoke(hd, 12, .8, .9, 2000, { c: '#b8b0a2' }); wave(hd, 1.5, 420); } for (let k = 0; k < 10; k++) puff(hd, V3(rnd(-.6, .6), rnd(0, .5), -rnd(.3, .9)), rnd(400, 900), { a: .06, b: .28, c: '#d8d0c0', o: .5 }); H.hold = true; H.reach = 0; setMood(H, 'gik'); if (by === a0) { held = -1; at(80, () => carry(r, 480, 'in', .12)); }
       run(260, e => { H.body.rotation.x = -.24 * e; H.head.rotation.set(-.55 * e, 0, .12 * e); H.head.position.z = .02 - .2 * e; }, { ease: 'out' }); run(420, e => slump(H, Math.max(.001, e)), { delay: 420, ease: 'in', done: () => { shake(.05); setMood(H, ''); } });
       at(1250, () => { setMood(H, 'yay'); run(700, t => { H.head.position.y += Math.abs(Math.sin(t * 30)) * .0; }, { ease: 'lin' }); }); run(900, e => { slump(H, 1 - e); H.head.rotation.x -= .3 * Math.sin(e * Math.PI); }, { delay: 1500, done: () => { slump(H, 0); H.hold = false; } });
-      at(430, () => { mode = 'face'; aim(loc(a0, .25, 1.05, 2.5), loc(a0, 0, .45, .3), wide(50, 36), { sp: 2.4 }); });
+      at(430, () => { mode = 'face'; aim(loc(a0, many() ? 0 : .25, 1.05, 2.5), loc(a0, 0, .45, .3), wide(50, 36), { sp: 2.4 }); });
     },
     /* ボルトを引いて、弾を出す。k は何発目か */
     bolt(live, k, fired = true) {
@@ -362,13 +370,13 @@ vec3 wr(float k){ vec3 a = vWn * vWn; a /= a.x + a.y + a.z + 1e-4; return textur
     },
     rest() { const r = REST(); held = -1; carry(r, 560, 'io', .12); run(400, e => { voidK *= 1 - e; }); home({ sp: 3 }); P.forEach(H => { if (!H.dead) at(700, () => { if (!H.dead) setMood(H, ''); }); }); },
     /* 道具を使う。i は並びの何番目だったか */
-    item({ it, by, live }, i) {
-      const me = by === V.me, m = bag[by].splice(i, 1)[0]; if (!m) return; m.userData.fly = true; tmp.push(m); const p0 = m.position.clone(), c = V3(0, .5, tz + (me ? .5 : -.35)), y0 = m.rotation.y; if (!me) setMood(P[by], it === 'aid' ? 'yay' : 'doubt');
-      run(520, e => { m.position.lerpVectors(p0, c, e); m.rotation.y = y0 + e * 2.4; m.scale.setScalar(1.25 + .9 * e); }, { ease: 'out' }); const gone = (d = 1150) => run(320, e => { m.scale.setScalar(2.15 * (1 - e) + .001); }, { delay: d, done: () => free(m) }), over = V3(.12, .42, .1);
+    item({ it, by, live, at: to = 0 }, i) {
+      const me = by === V.me, m = bag[by].splice(i, 1)[0]; if (!m) return; m.userData.fly = true; tmp.push(m); const p0 = m.position.clone(), c = V3(0, .5, tz + (me ? .5 : -.35)), y0 = m.rotation.y, s0 = m.scale.x; if (!me) setMood(P[by], it === 'aid' ? 'yay' : 'doubt');
+      run(520, e => { m.position.lerpVectors(p0, c, e); m.rotation.y = y0 + e * 2.4; m.scale.setScalar(lerp(s0, 2.15, e)); }, { ease: 'out' }); const gone = (d = 1150) => run(320, e => { m.scale.setScalar(2.15 * (1 - e) + .001); }, { delay: d, done: () => free(m) }), over = V3(.12, .42, .1);
       if (it === 'light') { run(300, e => { m.position.lerpVectors(c, over, e); m.rotation.set(1.2 * e, y0 + 2.4 * (1 - e), 0); }, { delay: 560 }); gone(1500); run(1000, t => { flash.position.copy(port()).add(V3(0, .16, 0)); flash.intensity = .9 * Math.sin(Math.PI * t); voidK = .75 * Math.sin(Math.PI * Math.min(1, t * 1.05)); }, { delay: 800, ease: 'lin', done: () => { voidK = 0; } });
         if (me) { chamber.clear(); const b = shell(live); b.scale.setScalar(1); chamber.add(b); mode = 'peek'; at(520, () => aim(port().add(V3(.02, .5, .34)), port().add(V3(.04, 0, 0)), wide(34, 24), { sp: 5 })); } run(130, e => { bolt.rotation.z = -1.3 * e; }, { delay: 700 }); run(160, e => { bolt.position.z = -.17 * e; }, { delay: 840 }); run(170, e => { bolt.position.z = -.17 * (1 - e); }, { delay: me ? 2000 : 1500 }); run(140, e => { bolt.rotation.z = -1.3 * (1 - e); }, { delay: me ? 2180 : 1680, done: () => { chamber.clear(); bolt.rotation.z = bolt.position.z = 0; } }); if (me) at(2250, () => home({ sp: 3 })); }
       else if (it === 'nade') { run(420, e => { m.position.lerpVectors(c, V3(-.72, .12, .05), e); m.rotation.y = lerp(y0 + 2.4, -1.57, e); m.scale.setScalar(lerp(2.15, 1, e)); }, { delay: 620, done: () => { free(m); scopeG.visible = true; shake(.04); } }); }
-      else if (it === 'cuff') { const o = loc(1 - by, 0, .1, .55); run(380, (e, t) => { m.position.lerpVectors(c, o, e); m.position.y += Math.sin(t * Math.PI) * .2; }, { delay: 620, done: () => { free(m); putCuff(1 - by, true); shake(.03); if (me) { setMood(P[1 - by], 'mad'); at(1100, () => setMood(P[1 - by], '')); } } }); }
+      else if (it === 'cuff') { const o = loc(to, 0, .1, .55); run(380, (e, t) => { m.position.lerpVectors(c, o, e); m.position.y += Math.sin(t * Math.PI) * .2; }, { delay: 620, done: () => { free(m); putCuff(to, true); shake(.03); if (to !== V.me) { setMood(P[to], 'mad'); at(1100, () => setMood(P[to], '')); } } }); }
       else if (it === 'swap') { gone(900); run(700, t => { gun.position.y = .075 + Math.sin(t * Math.PI) * .12; gun.rotateZ(Math.sin(t * Math.PI * 4) * .02); }, { delay: 650, ease: 'lin', done: () => { const r = REST(); gun.position.copy(r.p); gun.quaternion.copy(r.q); } }); }
       else if (it === 'radio') { run(900, t => { m.rotation.z = Math.sin(t * 70) * .03; }, { delay: 520, ease: 'lin' }); gone(1400); }
       else if (it === 'aid') { at(900, () => lights(by, V.lives[by] + 1, V.max)); run(420, e => { m.position.lerpVectors(c, loc(by, 0, .5, .35), e); }, { delay: 600 }); gone(950); }
@@ -415,7 +423,8 @@ vec3 wr(float k){ vec3 a = vWn * vWn; a /= a.x + a.y + a.z + 1e-4; return textur
       const m = MOVE[H.mood]; H.body.scale.y = 1 + Math.sin(t * 1.7) * .012 * k;
       if (!H.hold) { H.head.rotation.x = (Math.sin(t * 1.1) * .03 + (m === 'nod' ? .22 : 0)) * k; H.head.rotation.z = (Math.sin(t * .8) * .035 + (m === 'sway' ? Math.sin(t * 4) * .25 : 0)) * k; H.head.position.y = .84 + (m === 'hop' ? Math.abs(Math.sin(t * 8)) * .06 * k : 0); }
       H.head.position.x = m === 'shake' ? Math.sin(t * 55) * .01 * k : 0;
- chat(H, t, dt, k);
+      if (many() && !me && !H.hold) { const a = held >= 0 && held !== i ? held : V.turn !== i ? V.turn : V.me, q = P[a].g.position, y = Math.atan2(q.x - H.g.position.x, q.z - H.g.position.z) - H.yaw; H.head.rotation.y = lerp(H.head.rotation.y, clamp(Math.atan2(Math.sin(y), Math.cos(y)), -.7, .7) * .8, 1 - Math.exp(-dt * 2.5)); }
+      chat(H, t, dt, k);
     });
     if (!D.still) for (const w of wicks) for (const c of w) { const f = c.userData.f, a = t0 * 9 + c.userData.ph; f.scale.set(.055 * (1 + .1 * Math.sin(a * 1.7)), .11 * (1 + .13 * Math.sin(a) + .07 * Math.sin(a * 2.3)), 1); f.material.rotation = .07 * Math.sin(a * .6); }
     W.forEach((H, i) => { H.g.visible = mode !== 'face'; if (H.dead) return; const t = t0 + H.ph, k = D.still ? 0 : 1, a = held >= 0 ? held : V.turn, q = P[a].g.position; let y = Math.atan2(q.x - H.g.position.x, q.z - H.g.position.z) - H.yaw; y = clamp(Math.atan2(Math.sin(y), Math.cos(y)), -.8, .8); H.head.rotation.set(Math.sin(t * .9) * .04 * k + .06, lerp(H.head.rotation.y, y, 1 - Math.exp(-dt * 2.5)), Math.sin(t * .7) * .05 * k); H.body.scale.y = 1 + Math.sin(t * 1.6) * .012 * k; H.head.position.y = .84; chat(H, t, dt, k); });
