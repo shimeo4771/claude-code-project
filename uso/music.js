@@ -1,12 +1,12 @@
 /* SHORT FUSE：火薬庫のBGM。音源は使わず、短調のジャズをその場で演奏する（ベース、ブラシ、ピアノ、ビブラフォン）。
    Music(ac) → { on(真偽), mood('play'|'duel'|'tense'|'sip'|'end'), pump(時刻), duck(秒) } */
 window.Music = ac => {
-  const BEAT = 60 / 92, SW = .64, hz = m => 440 * 2 ** ((m - 69) / 12), rnd = n => Math.floor(Math.random() * n), chance = p => Math.random() < p;
+  const BEAT = 60 / 74, SW = .64, hz = m => 440 * 2 ** ((m - 69) / 12), rnd = n => Math.floor(Math.random() * n), chance = p => Math.random() < p;
   // [根音, 和音の音] ハ短調の8小節をくり返し、後半はときどき別の進行になる
   const A = [[36, [51, 55, 58, 62]], [36, [51, 55, 57, 62]], [41, [51, 56, 60, 63]], [36, [51, 55, 58, 62]], [44, [54, 58, 60, 63]], [43, [53, 56, 59, 63]], [36, [51, 55, 57, 62]], [43, [53, 56, 59, 61]]];
   const B = [[41, [51, 56, 60, 63]], [46, [50, 56, 60, 62]], [39, [50, 55, 58, 62]], [44, [51, 55, 60, 63]], [38, [48, 53, 56, 60]], [43, [53, 56, 59, 63]], [36, [51, 55, 57, 62]], [43, [53, 56, 59, 61]]];
   const SCALE = [60, 63, 65, 66, 67, 70, 72, 75, 77, 79];
-  const out = ac.createGain(), lp = ac.createBiquadFilter(), comp = ac.createDynamicsCompressor(), band = ac.createGain(), low = ac.createGain(); out.gain.value = 0; lp.type = 'lowpass'; lp.frequency.value = 3200; band.connect(lp).connect(comp).connect(out).connect(low).connect(ac.destination);
+  const out = ac.createGain(), lp = ac.createBiquadFilter(), comp = ac.createDynamicsCompressor(), band = ac.createGain(), low = ac.createGain(); out.gain.value = 0; lp.type = 'lowpass'; lp.frequency.value = 1900; band.connect(lp).connect(comp).connect(out).connect(low).connect(ac.destination);
   const echo = ac.createDelay(1), fb = ac.createGain(), wet = ac.createGain(); echo.delayTime.value = BEAT * SW; fb.gain.value = .3; wet.gain.value = .28; echo.connect(fb).connect(echo); echo.connect(wet).connect(band);
   const noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), nd = noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
   function env(t, a, g, d, to = band) { const v = ac.createGain(); v.gain.setValueAtTime(.0001, t); v.gain.linearRampToValueAtTime(g, t + a); v.gain.exponentialRampToValueAtTime(.0001, t + a + d); v.connect(to); return v; }
@@ -28,6 +28,7 @@ window.Music = ac => {
   function step(t) {
     const b = beat % 4, bar = (beat >> 2) % 8, [root, ch] = song[bar], after = song[(bar + 1) % 8][0], calm = mode === 'tense' || mode === 'sip';
     if (mode === 'duel') duelStep(t); else if (!calm) {
+      if (b === 0) strings(t, [root + 12, root + 19, root + (chance(.3) ? 25 : 24)], .022, BEAT * 3.9); // うしろで鳴りつづける、にごった弦
       bass(t, b === 0 ? root : b === 3 ? after + (chance(.5) ? 1 : -1) : root + [0, 3, 7, 10][1 + rnd(3)] - (chance(.3) ? 12 * (root > 41) : 0)); if (b === 3 && chance(.25)) bass(t + BEAT * SW, after + 2, .25);
       brush(t, .07, 5200, .16); if (b % 2) { brush(t, .16, 2600, .12); brush(t + BEAT * SW, .05, 6200, .07); }
       if (b === 0 ? chance(.55) : chance(.18)) piano(t + (chance(.6) ? BEAT * SW : 0), ch, .055);
@@ -38,7 +39,7 @@ window.Music = ac => {
     if (++beat % 32 === 0) song = song === A && chance(.6) ? B : A;
   }
   const pump = until => { while (next < until) { if (next < ac.currentTime) next = ac.currentTime + .05; step(next); next += mode === 'duel' ? BEAT * LEN : BEAT; } };
-  const level = () => { const t = ac.currentTime; out.gain.cancelScheduledValues(t); out.gain.setTargetAtTime(playing ? { play: .55, duel: .62, tense: .6, sip: .3, end: .6 }[mode] : 0, t, .25); lp.frequency.cancelScheduledValues(t); lp.frequency.setTargetAtTime({ play: 3200, duel: 4200, tense: 1100, sip: 420, end: 5200 }[mode], t, .3); };
+  const level = () => { const t = ac.currentTime; out.gain.cancelScheduledValues(t); out.gain.setTargetAtTime(playing ? { play: .55, duel: .62, tense: .6, sip: .3, end: .6 }[mode] : 0, t, .25); lp.frequency.cancelScheduledValues(t); lp.frequency.setTargetAtTime({ play: 1900, duel: 2600, tense: 900, sip: 420, end: 1900 }[mode], t, .3); };
   /* 効果音が鳴るあいだだけ曲を小さくする */
   const duck = d => { const t = ac.currentTime; low.gain.cancelScheduledValues(t); low.gain.setTargetAtTime(.35, t, .03); low.gain.setTargetAtTime(1, t + d, .25); };
   return { pump, duck, on(x) { if (x === playing) return; playing = x; level(); clearInterval(timer); if (x) { next = ac.currentTime + .1; timer = setInterval(() => { if (ac.state === 'running') pump(ac.currentTime + .7); }, 80); } }, mood(m) { if (m !== mode) { mode = m; level(); } } };

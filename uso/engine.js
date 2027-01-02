@@ -2,6 +2,7 @@
    カードは 'AS' のように、A・K・Q（6枚ずつ。5人が生きているあいだは8枚ずつ）か W（何にでもなるジョーカー、2枚）と、飾りのマークの2文字。 */
 const USO_RANKS = ['A', 'K', 'Q'], USO_PUFFS = 6;
 const usoEach = live => live > 4 ? 8 : 6; // A・K・Q それぞれの枚数
+const usoBody = q => q.out && [0, 3, 7, 8, 9, 10, 11].includes(+q.gone || 0); // 遺体が残る死に方
 const usoRnd = n => Math.floor(Math.random() * n);
 
 class Uso {
@@ -45,7 +46,7 @@ class Uso {
         this.plays.push({ by: seat, cards: ix.map(i => hand[i]) });
         this.p[seat].hand = hand.filter((_, i) => !ix.includes(i));
         /* 突っ伏したままの遺体は、次の回が少し進んだところで黒服が引きずっていく（1手に1人ずつ） */
-        if (this.plays.length > 1) { const q = this.p.find(q => q.out && !q.swept && [0, 3, 7, 8].includes(+q.gone || 0)); if (q) q.swept = true; }
+        if (this.plays.length > 1) { const q = this.p.find(q => !q.swept && usoBody(q)); if (q) q.swept = true; }
         this.turn = this.next(seat, q => q.hand.length);
         /* 時間差の爆弾。1手前で数字が動き出し（tick）、みんなに分かる。次の手で爆発し、その回は打ち切り */
         const z = this.p.find(q => q.late && !q.out);
@@ -57,10 +58,11 @@ class Uso {
       if (!Number.isInteger(a.i) || a.i < 0 || a.i >= USO_PUFFS || q.eaten.includes(a.i)) return false;
       q.eaten.push(a.i);
       q.out = a.i === q.hot || q.late > 0; q.late = 0; // 時間差を抱えたまま別の線を切れば、その場で爆発
-      /* 本物の半分は特別な最期。1 消滅・2 場外・3 黒服に始末される・4 UFO・5 落下・6 停電・7 棚の誘爆・8 時間差。数は100回あたり */
-      const r = usoRnd(100); let sum = 0; q.gone = q.out ? 1 + [6, 6, 7, 4, 5, 8, 6, 8].findIndex(n => r < (sum += n)) : 0;
-      if (q.gone === 8) { q.gone = 0; if (q.eaten.length < USO_PUFFS) { q.out = false; q.late = 2 + usoRnd(2); } } // 時間差：いまは不発に見せて、次の回の途中で爆発する
-      this.ate = { i: a.i, hot: q.out, gone: q.gone };
+      /* 本物の6割は特別な最期。1 消滅・2 場外・3 黒服に始末される・4 UFO・5 落下・6 停電・7 棚の誘爆・8 時間差・9 死者が起きる・10 画面外からの狙撃・11 数字が0を割ったあとの狙撃。数は100回あたり */
+      const r = usoRnd(100); let sum = 0; q.gone = q.out ? 1 + [5, 4, 5, 3, 4, 7, 5, 14, 4, 5, 4].findIndex(n => r < (sum += n)) : 0;
+      const who = this.p.findIndex(o => o !== q && usoBody(o)); if (q.gone === 9 && who < 0) q.gone = 8; // 遺体のある死者がまだいなければ、時間差にする。運び出された死者も、戻ってくる
+      if (q.gone === 8) { q.gone = 0; if (q.eaten.length < USO_PUFFS) { q.out = false; q.late = usoRnd(3) ? 2 : 3; } } // 時間差：いまは不発に見せて、次の回の途中で爆発する
+      this.ate = { i: a.i, hot: q.out, gone: q.gone, ...(q.gone === 9 && { who }) };
       this.phase = 'result';
     } else return false;
     this.seq++;
@@ -121,4 +123,6 @@ function usoCount(kind, ms) {
   const u = Math.max(0, Math.min(1, (ms - 800) / 2750)), q = u * 6;
   return 10 - 9.6 * (kind === 1 ? u ** 1.9 : kind === 2 ? (u < .42 ? u : u < .68 ? .42 : .42 + (u - .68) * .58 / .32) : kind === 3 ? (Math.floor(q) + Math.min(1, (q % 1) * 4)) / 6 : u);
 }
-if (typeof module !== 'undefined') module.exports = { Uso, usoBot, usoChance, usoCount };
+/* 0 を割って進みつづける表示。0.9 秒は 0.00 のまま、あとは加速し、ときどき数字が乱れる */
+const usoMinus = ms => ms < 900 ? 0 : -((ms % 530 < 45 && ms > 1900) ? 10 + (ms * 7.13) % 89 : .01 + 22 * ((ms - 900) / 2500) ** 3.2 + (ms - 900) / 2200);
+if (typeof module !== 'undefined') module.exports = { Uso, usoBot, usoChance, usoCount, usoMinus };
