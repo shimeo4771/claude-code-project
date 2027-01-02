@@ -444,7 +444,7 @@ function drawChars(){$('chn').textContent=FOES[set.ch]+(V&&!(V.me>=0&&ch(V.me)==
 function openMenu(){drawChars();for(const k of ['num','lvl','nick'])$(k).value=set[k];$('snd').textContent=set.snd?'効果音：あり':'効果音：なし';$('bgm').textContent=set.bgm?'音楽：あり':'音楽：なし';$('view').textContent=S3?'表示：3D':'表示：平面（軽い）';$('nerr').textContent='';$('mode').value=net?.tv?'tv':net?'net':'cpu';$('rules').open=!set.seen;$('close').textContent=net?'部屋に戻る':'閉じる';opts();if(!$('dlg').open)$('dlg').showModal();}
 const grab=()=>{for(const k of ['num','lvl'])set[k]=$(k).value;set.nick=nickOf($('nick').value);set.seen=true;save(LS,'uso-set',set);};
 $('menu').onclick=openMenu;$('mode').onchange=opts;$('close').onclick=()=>{grab();$('dlg').close();};$('dlg').onclose=()=>{set.seen=true;save(LS,'uso-set',set);if(V?.phase==='over')showEnd();};
-$('snd').onclick=()=>{set.snd=!set.snd;$('snd').textContent=set.snd?'効果音：あり':'効果音：なし';save(LS,'uso-set',set);};
+$('snd').onclick=()=>{set.snd=!set.snd;$('snd').textContent=set.snd?'効果音：あり':'効果音：なし';save(LS,'uso-set',set);sound('buy');setTimeout(()=>sound('slam'),420);};
 $('bgm').onclick=()=>{set.bgm=!set.bgm;$('bgm').textContent=set.bgm?'音楽：あり':'音楽：なし';save(LS,'uso-set',set);music();};
 $('view').onclick=()=>{set.view=S3?'2':'3';down=false;save(LS,'uso-set',set);view();};
 $('new').onclick=()=>{grab();if($('mode').value==='net')host();else{$('dlg').close();begin();}};
