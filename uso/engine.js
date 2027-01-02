@@ -44,6 +44,8 @@ class Uso {
         if (this.mustCall() || !Array.isArray(ix) || ix.length < 1 || ix.length > 3 || new Set(ix).size !== ix.length || !ix.every(i => Number.isInteger(i) && i >= 0 && i < hand.length)) return false;
         this.plays.push({ by: seat, cards: ix.map(i => hand[i]) });
         this.p[seat].hand = hand.filter((_, i) => !ix.includes(i));
+        /* 突っ伏したままの遺体は、次の回が少し進んだところで黒服が引きずっていく（1手に1人ずつ） */
+        if (this.plays.length > 1) { const q = this.p.find(q => q.out && !q.swept && (!q.gone || q.gone === 3)); if (q) q.swept = true; }
         this.turn = this.next(seat, q => q.hand.length);
       } else return false;
     } else if (this.phase === 'eat' && seat === this.loser && a.t === 'eat') {
@@ -51,7 +53,7 @@ class Uso {
       if (!Number.isInteger(a.i) || a.i < 0 || a.i >= USO_PUFFS || q.eaten.includes(a.i)) return false;
       q.eaten.push(a.i);
       q.out = a.i === q.hot;
-      /* 本物の4割は特別な最期。1 消滅・2 場外・3 黒服が各1割、4 UFO・5 落とし穴が各5分 */
+      /* 本物の4割は特別な最期。1 消滅・2 場外・3 黒服に始末される、が各1割、4 UFO・5 落とし穴が各5分 */
       const r = usoRnd(20); q.gone = !q.out ? 0 : r < 2 ? 1 : r < 4 ? 2 : r < 6 ? 3 : r < 7 ? 4 : r < 8 ? 5 : 0;
       this.ate = { i: a.i, hot: q.out, gone: q.gone };
       this.phase = 'result';
@@ -77,7 +79,7 @@ class Uso {
       shown: this.shown, ate: this.ate, must: this.mustCall(), hand: [...(this.p[seat]?.hand ?? [])], dealt: [...(this.p[seat]?.dealt ?? [])],
       ...(this.p[seat]?.out && { open: { hands: this.p.map(q => q.out ? [] : [...q.hand]), plays: this.plays.flatMap(x => x.cards) } }),
       plays: this.plays.map(x => ({ by: x.by, n: x.cards.length })),
-      p: this.p.map(q => ({ name: q.name, c: q.c, sk: q.sk, n: q.hand.length, out: q.out, gone: +q.gone || 0, eaten: [...q.eaten] })),
+      p: this.p.map(q => ({ name: q.name, c: q.c, sk: q.sk, n: q.hand.length, out: q.out, gone: +q.gone || 0, swept: !!q.swept, eaten: [...q.eaten] })),
     };
   }
 }
