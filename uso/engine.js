@@ -51,7 +51,8 @@ class Uso {
       if (!Number.isInteger(a.i) || a.i < 0 || a.i >= USO_PUFFS || q.eaten.includes(a.i)) return false;
       q.eaten.push(a.i);
       q.out = a.i === q.hot;
-      this.ate = { i: a.i, hot: q.out };
+      q.gone = q.out && usoRnd(10) === 0; // 本物の10回に1回は、跡形もなく消滅する
+      this.ate = { i: a.i, hot: q.out, gone: q.gone };
       this.phase = 'result';
     } else return false;
     this.seq++;
@@ -75,7 +76,7 @@ class Uso {
       shown: this.shown, ate: this.ate, must: this.mustCall(), hand: [...(this.p[seat]?.hand ?? [])], dealt: [...(this.p[seat]?.dealt ?? [])],
       ...(this.p[seat]?.out && { open: { hands: this.p.map(q => q.out ? [] : [...q.hand]), plays: this.plays.flatMap(x => x.cards) } }),
       plays: this.plays.map(x => ({ by: x.by, n: x.cards.length })),
-      p: this.p.map(q => ({ name: q.name, c: q.c, sk: q.sk, n: q.hand.length, out: q.out, eaten: [...q.eaten] })),
+      p: this.p.map(q => ({ name: q.name, c: q.c, sk: q.sk, n: q.hand.length, out: q.out, gone: !!q.gone, eaten: [...q.eaten] })),
     };
   }
 }
