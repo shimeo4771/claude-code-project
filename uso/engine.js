@@ -57,8 +57,8 @@ class Uso {
       if (!Number.isInteger(a.i) || a.i < 0 || a.i >= USO_PUFFS || q.eaten.includes(a.i)) return false;
       q.eaten.push(a.i);
       q.out = a.i === q.hot || q.late > 0; q.late = 0; // 時間差を抱えたまま別の線を切れば、その場で爆発
-      /* 本物の半分は特別な最期。1 消滅・2 場外・3 黒服に始末される・4 UFO・5 落下・6 停電・7 棚の誘爆・8 時間差・9 床下の手。数は100回あたり */
-      const r = usoRnd(100); let sum = 0; q.gone = q.out ? 1 + [6, 6, 7, 4, 5, 6, 6, 6, 4].findIndex(n => r < (sum += n)) : 0;
+      /* 本物の半分は特別な最期。1 消滅・2 場外・3 黒服に始末される・4 UFO・5 落下・6 停電・7 棚の誘爆・8 時間差。数は100回あたり */
+      const r = usoRnd(100); let sum = 0; q.gone = q.out ? 1 + [6, 6, 7, 4, 5, 8, 6, 8].findIndex(n => r < (sum += n)) : 0;
       if (q.gone === 8) { q.gone = 0; if (q.eaten.length < USO_PUFFS) { q.out = false; q.late = 2 + usoRnd(2); } } // 時間差：いまは不発に見せて、次の回の途中で爆発する
       this.ate = { i: a.i, hot: q.out, gone: q.gone };
       this.phase = 'result';

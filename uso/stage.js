@@ -415,7 +415,7 @@ window.Stage = (canvas, D) => {
     },
     /* 爆発の前ぶれ。kind 2 音も明かりも消える、3 小さな爆発が続く、4 爆弾が赤く焼ける、7 不発に見えて黒服が来る、9 爆弾が手からすべり落ちる */
     lead(i, kind) {
-      if (kind === 7) return E.visit(i); if (kind === 10) return E.dark(i); if (kind === 13) return E.hands(i);
+      if (kind === 7) return E.visit(i); if (kind === 10) return E.dark(i);
       const H = P[i], q = sipping; endSip(); const up = (x, y, z) => H.arms.forEach(A => A.to(A.s * x, y, z)); H.hold = true; setMood(H, 'gik'); const own = mine(i); if (own) { if (mode !== 'hold') hold(i); } else if (kind === 4) goal.f = 50; const b = q?.c, at0 = b?.position.clone(); b?.userData.show(0);
       if (b && kind !== 3) b.visible = true;
       if (kind === 2) { if (own) up(.2, .5, .6); else up(.2, .3, .58); run(700, t => { voidK = t * .95; H.head.rotation.x = .18 - .1 * t; if (b && t >= 1) b.visible = false; }, { ease: 'lin' }); }
@@ -500,7 +500,7 @@ window.Stage = (canvas, D) => {
     },
     /* 爆発。0 大爆発、1 煙の柱、2 停電の中の爆発、3 連続爆発の仕上げ、4 焼けた破片。顔は残り、まっ黒になってから突っ伏す */
     boom(i, kind = 0) {
-      if (kind === 5) return E.vanish(i); if (kind === 6) return E.fly(i); if (kind === 7) return E.shot(i); if (kind === 8) return E.beam(i); if (kind === 9) return E.pit(i); if (kind === 10) return E.light(i); if (kind === 13) return E.under(i); const chain = kind === 11; if (kind > 9) kind = 0;
+      if (kind === 5) return E.vanish(i); if (kind === 6) return E.fly(i); if (kind === 7) return E.shot(i); if (kind === 8) return E.beam(i); if (kind === 9) return E.pit(i); if (kind === 10) return E.light(i); const chain = kind === 11; if (kind > 9) kind = 0;
       endSip(); const own = mine(i) && !D.still, H = P[i], h = headAt(i, .62).add(V3(Math.sin(H.yaw) * .35, 0, Math.cos(H.yaw) * .35)); if (own) { if (mode !== 'hold') hold(i, { cut: true }); h.copy(loc(i, 0, .8, 1)); } H.falling = false; if (!own) loseHat(H); H.dead = true; soot(H, true);
       blink(h.clone().add(V3(0, .2, .3)), kind === 2 ? 46 : 34, 700); shake(kind === 1 ? .38 : .3); if (D.still) { ashen(H, 'out'); slump(H, 1); if (mode === 'hold') close(i, { side: .3, far: 1.65, up: .5, y: .36 }); return; }
       const wait = [900, 1250, 1300, 900, 1000][kind]; fall(i, wait);
@@ -546,20 +546,6 @@ window.Stage = (canvas, D) => {
       if (!own) at(620, () => { if (mode === 'face') home({ sp: 2.6 }); });
       for (let k = 0; k < n; k++) at((own ? 260 : 700) + k * 140 + rnd(0, 60), () => { const a = a0 + (k % 2 ? 1 : -1) * (.25 + k * .165), p = V3(Math.sin(a) * 4.5, rnd(.5, 2.5), Math.cos(a) * 4.5), f = V3(-Math.sin(a), 0, -Math.cos(a)); blink(p.clone().addScaledVector(f, .6), 60, 260); shake(.15); fire(p, 5, .75, 520, { o: .6 }); puff(p, V3(0, 0, 0), 200, { a: .5, b: 1.7, c: '#ffd9a0', o: .8, glow: true }); smoke(p, 3, .6, .7, 2400, { delay: 90, o: .42 }); for (let m = 0; m < 6; m++) puff(p, f.clone().multiplyScalar(rnd(1, 3)).add(V3(rnd(-1, 1), rnd(-.2, 1.4), rnd(-1, 1))), rnd(500, 1000), { a: .07, b: .02, c: FIRE[m % 2], o: 1, glow: true, g: 1.2 }); });
       run(2400, t => { voidK = Math.random() < .25 ? .75 : .25; }, { delay: 1500, ease: 'lin', done: () => { voidK = 0; } });
-    },
-    /* 床下の手。0.00 で止まったと思ったら、机の下から何本もの手がのびてきて、つかむ */
-    hands(i) {
-      const q = sipping; endSip(); const H = P[i], own = mine(i), pale = M('#8d837a', { roughness: .95 }), b = q?.c; H.hold = true; setMood(H, 'fear'); if (b) { b.visible = true; q.hands(1); b.userData.show(0); } const grab = H.grab = [-.52, -.2, .2, .52].map(x => [x, longArm(pale)]);
-      run(2600, t => { voidK = Math.min(.55, t * 1.1); }, { ease: 'lin' });
-      run(2600, t => { const ms = t * 2600; grab.forEach(([x, a], k) => { const r = EASE.io(Math.max(0, Math.min(1, (ms - 500 - k * 170) / 900))), e = EASE.io(Math.max(0, Math.min(1, (ms - 1750 - (k % 2) * 120) / 420))), w = Math.sin(ms * .005 + k * 2) * .03 * (1 - e), s = x < 0 ? -1 : 1, in_ = Math.abs(x) < .3, base = loc(i, x * .9, -.9, .3), up = loc(i, x * (own ? .62 : 1.15) + w, lerp(-.5, own ? .52 : .34, r), own ? .5 : .46), hold = own ? loc(i, s * (in_ ? .09 : .2), in_ ? .9 : .78, .2) : in_ ? loc(i, s * .2, .32, .34) : loc(i, s * .4, .3, .1), h = up.lerp(hold, e); a.set(base, base.clone().lerp(h, .55).add(loc(i, x * .7, .12, .05).sub(H.g.position)), h, loc(i, -s * .35, e > .3 ? -.5 : .8, -.55).sub(H.g.position)); }); if (ms > 1750) { if (H.mood !== 'gik') setMood(H, 'gik'); H.head.rotation.set(.3, Math.sin(ms * .05) * .05, 0); } else H.head.rotation.set(ms > 900 ? .32 : .14, 0, 0); if (ms > 2170) shake(.02); }, { ease: 'lin' });
-      if (!own) { close(i, { cut: false, side: .22, far: 1.35, up: .3, y: .5 }); speed = 2; } else { goal.l.copy(loc(i, 0, .5, .8)); speed = 2; }
-    },
-    under(i) {
-      endSip(); const H = P[i], own = mine(i) && !D.still; H.dead = H.flown = true; H.falling = false; if (D.still) { close(i, { far: 1.5, y: .5 }); return; }
-      const fl = loosen(H), p0 = fl.position.clone(), f = loc(i, 0, 0, 1).sub(H.g.position), grab = H.grab || []; H.grab = null; if (own) { fl.visible = false; H.away = true; }
-      run(260, t => { const e = t * t; fl.position.copy(p0).addScaledVector(f, .22 * e); fl.position.y = -1.9 * e; fl.rotation.x = .75 * t; H.arms.forEach(A => A.to(A.s * .3, .55, .3)); grab.forEach(([x, a]) => { a.g.position.y = -1.9 * e; }); if (own && mode === 'hold') { now.p.copy(loc(i, 0, 1.06 - 1.7 * e, -.26 + .3 * e)); now.l.copy(loc(i, 0, .5 - 2 * e, .8)); goal.p.copy(now.p); goal.l.copy(now.l); rollN = rollG = .6 * t; veilK = t; } }, { ease: 'lin', done: () => { H.land?.(); grab.forEach(([, a]) => free(a.g)); shake(.42); const q = loc(i, 0, .03, .42); for (let k = 0; k < 14; k++) puff(q, V3(rnd(-.7, .7), rnd(.05, .3), rnd(-.4, .4)), rnd(700, 1400), { a: .1, b: .5, c: '#6b5644', o: .35 }); } });
-      for (const d of [1250, 1650]) at(d, () => shake(.13)); run(900, t => { voidK = .55 * (1 - t); }, { delay: 1900, ease: 'lin', done: () => { voidK = 0; } });
-      const v = cut => close(i, { cut, side: .22, far: own ? 1.05 : 1.5, up: .45, y: .3 }); if (own) at(1000, () => { H.away = false; if (mode === 'hold') { v(true); run(300, t => { veilK = 1 - t; }); } }); else if (mode === 'face') v(false);
     },
     emote(i, m) { const H = P[i]; if (!H || H.dead) return; setMood(H, m); clearTimeout(emo[i]); emo[i] = setTimeout(() => { if (!H.dead && H.mood === m) setMood(H, ''); }, 2300); },
   };
