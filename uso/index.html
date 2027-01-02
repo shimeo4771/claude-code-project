@@ -125,14 +125,14 @@ body.duel:not(.d3) #table{background:radial-gradient(#6b1a1c,#25070b);animation:
 #way button{min-height:64px;box-shadow:inset 0 0 0 2px #c9b88e;background:#fff8e4}#way b{font-size:17px}#way button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--noren);background:#fff}#way button[aria-pressed=true] b:before{content:'✓ ';color:var(--noren)}
 #sets button{min-height:48px;padding:4px}#sets b{font-size:14px}#sets .off{background:#4a4036;color:#ffd9c9}#code{font-size:26px!important;letter-spacing:.35em;text-align:center;font-weight:700}#code::placeholder{letter-spacing:.1em;font-size:18px;font-weight:500}#new:disabled{opacity:1;background:#cbbb97;color:#6a5b45}
 #new{white-space:nowrap}@media(max-width:360px){#mtab small{display:none}#mtab button{min-height:48px}#new{padding-left:6px;padding-right:6px}#way b{font-size:15px}#way small{font-size:10.5px}}@media(max-height:480px){#dlg[open]{width:min(780px,calc(100% - 24px))}#dlg .logo{display:none}#dlg .logo+p{display:none}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}#mtab button{min-height:42px}#mtab{margin:0 0 6px}#mtab small{display:none}#way button{min-height:50px}#sets{margin-top:10px}#sets button{min-height:42px}}
-</style></head><body>
+#cut .ct{white-space:nowrap;font-size:min(17vw,30vh,130px)}</style></head><body>
 <canvas id="c3" hidden aria-hidden="true"></canvas>
 <main id="app">
 <header><h1>SHORT FUSE</h1><div class="hb"><button id="coin" aria-label="店"></button><button id="menu">メニュー</button></div></header>
 <div id="foes"></div>
 <div id="table"><div id="rank" class="hand"></div><div id="mid"></div><div id="say"></div></div>
 <div id="msg" role="status"></div>
-<div id="me"><div id="mine" class="seat"></div><div id="cards"></div><div id="acts"><button id="call" class="lie">うそだ！</button><button id="play" class="go">カードを出す</button><button id="emo" aria-label="エモート" aria-expanded="false"></button></div><div id="tray" hidden></div></div>
+<div id="me"><div id="mine" class="seat"></div><div id="cards"></div><div id="acts"><button id="call" class="lie">ライアー！</button><button id="play" class="go">カードを出す</button><button id="emo" aria-label="エモート" aria-expanded="false"></button></div><div id="tray" hidden></div></div>
 </main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ash"><feColorMatrix values=".16 .12 .05 0 .04 .13 .11 .05 0 .03 .12 .1 .06 0 .03 0 0 0 1 0"/></filter></svg>
 <dialog id="dlg"><div class="mb"><h2 class="logo">SHORT FUSE</h2><p>うそを見抜け。負けたら点火。</p>
@@ -148,16 +148,16 @@ body.duel:not(.d3) #table{background:radial-gradient(#6b1a1c,#25070b);animation:
 <details id="rules"><summary>遊び方</summary><ul>
 <li>トランプはA、K、Qが6枚ずつと、何の代わりにもなるジョーカーが2枚。5人が生き残っているあいだは、A、K、Qが8枚ずつになる。1人に5枚配られる。マークは関係ない。</li>
 <li>回ごとに「お題」（A、K、Qのどれか）が決まる。順番が来たら、お題のカードだと言って1〜3枚を裏向きに出す。ちがうカードを混ぜてもいい。</li>
-<li>次の人は、自分もカードを出すか「うそだ！」と言う。言ったら、直前に出たカードをめくる。</li>
-<li>1枚でもちがうカードがあれば、出した人の負け。全部本物なら、「うそだ！」と言った人の負け。</li>
+<li>次の人は、自分もカードを出すか「ライアー！」と言う。言ったら、直前に出たカードをめくる。</li>
+<li>1枚でもちがうカードがあれば、出した人の負け。全部本物なら、「ライアー！」と言った人の負け。</li>
 <li>負けたら自分の前の爆弾を1つ選んで火をつける。6個のうち1個だけが本物で、爆発したら死亡。残りは不発。爆弾は最後まで変わらないので、火をつけるほど危なくなる。</li>
-<li>カードがなくなった人は、その回は休み。カードを持つ人が自分だけになったら「うそだ！」と言うしかない。</li>
+<li>カードがなくなった人は、その回は休み。カードを持つ人が自分だけになったら「ライアー！」と言うしかない。</li>
 <li>最後まで生き残った人の勝ち。</li>
 <li>勝つとコインがもらえる。相手が多いほど、コンピューターが強いほど増え、オンラインでは相手1人につき30枚。上のコインのボタンから店に入り、帽子や服、カードの裏、爆弾、卓を買える。コインと買った物は、この端末のこのブラウザにだけ残る。</li>
 <li>メニューで自分のキャラを選べる。オンラインで重なったら、先に部屋に入った人が優先で、あとの人は別のキャラになる。</li>
 <li>右下の顔のボタンでエモートを出せる。死んでからも煽れる。</li>
 <li>死んだ人には、生きている人の手札と、伏せて出したカードの中身が見える。黄色がお題に合う本物。生きている人には教えないこと。</li>
-<li>オンラインでは、遊ぶ人同士のブラウザが直接つながるため、IPアドレスが部屋を作った人との間で伝わる。</li></ul></details></div>
+<li>オンラインでは、遊ぶ人同士のブラウザが直接つながるため、IPアドレスが部屋を作った人との間で伝わる。</li><li>「ライアー！」の声は、HTS Voice “NIT ATR503 M001”（名古屋工業大学、CC BY 3.0）で合成し、低く加工したもの。</li></ul></details></div>
 <p class="err" id="nerr" role="alert"></p>
 <div class="row"><button id="close">閉じる</button><button id="new" class="go">始める</button></div>
 </dialog>
@@ -231,7 +231,7 @@ const TOP2=[[50,17,1.05],[50,18,1.05],[50,35,.75],[50,24,1],[50,5,1.1],[50,13,1]
 const hatOf=(i,h)=>h?`<g transform="translate(${TOP2[i][0]} ${TOP2[i][1]}) scale(${TOP2[i][2]})">${SHOP.CAT.h[h].svg}</g>`:'';
 const face=(i,m,[h,w]=[0,0,0])=>`<svg class="face" viewBox="${h?'-9 -22 118 122':'0 0 100 100'}" aria-hidden="true">${m==='out'?slumped(i,w):suit(SHOP.CAT.s[w].c||SUITS[i])+(WRAP[m]?`<g class="${WRAP[m]}">${HEAD[i](m,h)}${hatOf(i,h)}</g>`:HEAD[i](m||'',h)+hatOf(i,h))}${PLUS[m]||''}</svg>`;
 // エモート：[せりふ, 表情]
-const EMOS=[['煽る',{liar:['はいウソ〜！','laugh'],shown:['顔に出てるよ？','doubt'],sure:['絶対ウソじゃん','mad'],scared:['ビビってる？','taunt'],dare:['「うそだ」って言えば？','taunt'],taunt:['べろべろばー','taunt'],laugh:['ぎゃはは！','laugh'],drink:['はい、点火〜','yay'],poor:['へたっぴ〜','laugh'],bye:['おつかれ〜','away']}],
+const EMOS=[['煽る',{liar:['はいウソ〜！','laugh'],shown:['顔に出てるよ？','doubt'],sure:['絶対ウソじゃん','mad'],scared:['ビビってる？','taunt'],dare:['「ライアー」って言えば？','taunt'],taunt:['べろべろばー','taunt'],laugh:['ぎゃはは！','laugh'],drink:['はい、点火〜','yay'],poor:['へたっぴ〜','laugh'],bye:['おつかれ〜','away']}],
  ['とぼける',{honest:['ほんとに本物だよ？','fear'],trust:['信じて！','love'],dunno:['なんのこと？','away'],whis:['ひゅ〜ひゅ〜♪','away'],gik:['ギクッ！','gik'],hide:['ないしょ','sleep'],easy:['よゆう、よゆう','taunt'],think:['うーん……','doubt']}],
  ['きもち',{doki:['どきどき！','doki'],doubt:['うそでしょ？','doubt'],fear:['ひぃぃ……','fear'],mad:['むかつく！','mad'],cry:['ひどいよぉ','cry'],yay:['やったー！','yay'],phew:['たすかった〜','cry'],love:['だいすき！','love'],dizzy:['酔っぱらった〜','dizzy'],sleep:['はやくして〜','sleep']}]];
 const EMO=Object.assign({},...EMOS.map(x=>x[1]));
@@ -244,17 +244,21 @@ function wake(){try{
  if(stuck||ac?.state==='closed'){bgm?.on(false);bgm=null;ac.close?.().catch(()=>{});ac=null;stuck=false;}
  if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();fx=ac.createGain();fx.gain.value=.9;const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=8;c.attack.value=.002;c.release.value=.12;fx.connect(c).connect(ac.destination);clock=[-1,0];}
  const a=ac;if(a.state!=='running'){a.resume().catch(()=>{});clearTimeout(wakeT);wakeT=setTimeout(()=>{if(ac===a&&a.state!=='running'&&!document.hidden)stuck=true;},700);}else if(performance.now()-clock[1]>400)clock=[a.currentTime,performance.now()];
- music();}catch{}}
+ voiceOf();music();}catch{}}
 for(const e of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(e,wake,{passive:true,capture:true});
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume().catch(()=>{});}); // 画面を閉じたら止める
 function music(){if(!ac||!window.Music)return;if(set.bgm)bgm??=Music(ac);bgm?.on(set.bgm);score();}
 const score=()=>bgm?.mood(!V?'play':V.phase==='eat'||V.phase==='reveal'&&hush?'tense':V.phase==='result'&&(hush||V.ate?.hot)?'sip':V.phase==='over'?'end':V.duel?'duel':'play');
 function tone(t,f,d,g=.12,type='sine',to=f){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(fx);o.start(t);o.stop(t+d);}
 function hiss(t,d,f,g){const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain();s.buffer=b;q.type='bandpass';q.frequency.value=f;v.gain.value=g;s.connect(q).connect(v).connect(fx);s.start(t);}
-function sound(k,n=0){if(!set.snd||ac?.state!=='running')return;const t=ac.currentTime+.01;if(k!=='deal')bgm?.duck(k==='sip'?2.7:k==='hot'||k==='duel'?1.6:.45);
+/* 「ライアー！」の声。キャラごとに高さを少し変える（どれも野太い）。読みこめなければ効果音だけ鳴らす */
+let liar=null;fetch('liar.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>{liar=b;}).catch(()=>{});
+const voiceOf=()=>{if(liar instanceof ArrayBuffer&&ac){const b=liar;liar=null;const p=ac.decodeAudioData(b,x=>{liar=x;},()=>{});p?.catch?.(()=>{});}};
+function shout(t,c){if(!liar?.duration)return false;const s=ac.createBufferSource(),v=ac.createGain();s.buffer=liar;s.playbackRate.value=.93+c*5%12*.013;v.gain.value=1.2;s.connect(v).connect(fx);s.start(t);return true;}
+function sound(k,n=0,c=0){if(!set.snd||ac?.state!=='running')return;const t=ac.currentTime+.01;if(k!=='deal')bgm?.duck(k==='sip'?2.7:k==='hot'||k==='duel'?1.6:k==='call'?1.1:.45);
  if(k==='noren'){for(const d of[.05,.14,.3])hiss(t+d,.05,3800,1);tone(t+.34,118,1.1,.07,'sawtooth',116);}if(k==='slam'){tone(t,150,.28,.5,'sine',40);hiss(t,.12,500,1.4);}
  if(k==='play'){hiss(t,.09,1900,.7);tone(t+.46,130,.14,.3,'sine',55);}if(k==='deal')for(let i=0;i<5;i++)hiss(t+i*.13,.07,2300,1.1);
- if(k==='call'){hiss(t,.3,900,1.2);tone(t+.24,140,.35,.5,'sine',38);tone(t,300,.22,.16,'square',520);tone(t+.05,150,.3,.25,'triangle',90);for(let i=0;i<n;i++)hiss(t+1.67+i*.5,.11,1500,.9);}if(k==='reveal'){tone(t,196,.35,.13,'triangle');tone(t,277,.35,.1,'triangle');}
+ if(k==='call'){if(shout(t+.03,c))hiss(t,.14,900,.6);else{hiss(t,.3,900,1.2);tone(t+.24,140,.35,.5,'sine',38);tone(t,300,.22,.16,'square',520);tone(t+.05,150,.3,.25,'triangle',90);}for(let i=0;i<n;i++)hiss(t+1.67+i*.5,.11,1500,.9);}if(k==='reveal'){tone(t,196,.35,.13,'triangle');tone(t,277,.35,.1,'triangle');}
  if(k==='sip'){hiss(t+.42,.3,4200,1.6);for(let i=0;i<42;i++){if(n===2&&i>13&&i<25)continue;hiss(t+.5+i*.055,.06,3200+Math.random()*3600,.35+i*.013);}for(let i=0;i<10;i++)if(n!==2||i<4||i>6)tone(t+.6+i*.24*(1-i*.022),900,.04,.07,'square');
   if(n===1)for(let i=0;i<11;i++)tone(t+.83+i*.184,i%2?520:440,.1,.12,'triangle',i%2?760:640);if(n===2){hiss(t+1.3,.35,1500,.5);tone(t+1.45,660,.14,.1);tone(t+1.6,880,.2,.1);tone(t+2.24,300,.25,.16,'square',620);}if(n===3)for(let i=0;i<4;i++)hiss(t+.9+i*.4,.26,1100,1.1);}
  if(k==='safe'){hiss(t,.25,1800,.8);tone(t+.06,300,.14,.3,'sine',900);if(!n){tone(t+.24,660,.14);tone(t+.37,880,.25);}if(n===1)[784,988,1175,1568,1976].forEach((f,i)=>tone(t+.2+i*.09,f,.5,.1));if(n===2){tone(t+.24,180,.16,.3,'triangle',900);tone(t+.4,170,.25,.7,'sine',50);hiss(t+.4,.14,1100,2);for(let i=0;i<5;i++)tone(t+.5+i*.13,520-i*50,.1,.12,'triangle',300);}if(n===3){for(let i=0;i<14;i++)hiss(t+.1+i*.085,.05,1300,.9*(1-i*.05));for(const d of[.5,.95]){tone(t+d,520,.16,.13,'triangle',610);tone(t+d+.17,610,.2,.13,'triangle',480);}}}
@@ -329,8 +333,8 @@ function fly(e,from,delay=0,spin=-160){if(still||!from||!e.animate)return;const 
  e.animate([{transform:`translate(${x}px,${y}px) rotate(${spin}deg) scale(.55)`,easing:'ease-out'},{transform:`translate(${x*.42}px,${y*.42-34}px) rotate(${spin*.35}deg) scale(1.3)`,offset:.55,easing:'ease-in'},{transform:'none'}],{duration:480,delay,fill:'backwards'});}
 /* 出した枚数が多いほど強く叩きつける */
 function slam(n,by){S3?.E.play(by,n);later(()=>{const p=$('mid').querySelector('.pile');if(!p)return;let r=p.getBoundingClientRect();if(S3){const c=S3.at([0,.05,0]);r={left:c.x-40,top:c.y-30,width:80,height:60};}const [x,y]=mid(r),u=unit();thump(2+n*2.5);bit({x,y:y+r.height*.3,k:'ring',r:(70+n*28)*u,flat:.4,c:'#ffe2b0',size:7*u,life:.45});burst(x,y+r.height*.3,8+n*7,170+n*60,()=>({k:'smoke',c:'#e8c79a',size:R(4,9),life:R(.35,.7),drag:.9}));if(n>1)burst(x,y,n*9,420,()=>({k:'spark',c:pick(GOLD),size:2.5,life:R(.25,.5),drag:.93}));},380+n*90);}
-/* うそだ！：疑う人と疑われた人の顔が左右から割りこむ */
-function cutin(a,b){if(still)return;$('cut')?.remove();S3?.E.call(a,b);const e=el('',S3?'<div class="ct">うそだ！</div>':`<div class="cu ca"><span>${fc(a,'mad')}</span></div><div class="cu cb"><span>${fc(b,'fear')}</span></div><div class="ct">うそだ！</div>`);e.id='cut';setTimeout(()=>{if(e.isConnected)quake(.5);},260);setTimeout(()=>e.remove(),1500);}
+/* ライアー！：疑う人と疑われた人の顔が左右から割りこむ */
+function cutin(a,b){if(still)return;$('cut')?.remove();S3?.E.call(a,b);const e=el('',S3?'<div class="ct">ライアー！</div>':`<div class="cu ca"><span>${fc(a,'mad')}</span></div><div class="cu cb"><span>${fc(b,'fear')}</span></div><div class="ct">ライアー！</div>`);e.id='cut';setTimeout(()=>{if(e.isConnected)quake(.5);},260);setTimeout(()=>e.remove(),1500);}
 const quake=(p=1)=>{if(!still)$('app').animate([0,-18,16,-13,10,-7,5,-3,0].map((x,i)=>({transform:`translate(${x*p}px,${(i%2?4:-3)*p}px)`})).concat({transform:'none'}),{duration:700});};
 /* めくった結果：うそなら赤い火花、本物なら金の星。負けた人の席が揺れる */
 function verdict(){const s=V.shown;if(still||!s)return;const C=S3?.cards();S3?.E.verdict();$('mid').querySelectorAll('.card').forEach((c,i)=>{const r=C?C[i]:c.getBoundingClientRect(),[x,y]=mid(r);if(c.classList.contains('bad')){burst(x,y,34,520,()=>({k:'spark',c:pick(['#ff3b1f','#ff8a3d','#ffd0a0']),size:3,life:R(.35,.8),g:500,drag:.95}));bit({x,y,k:'ring',r:130*unit(),c:'#ff5b3b',size:9*unit(),life:.5});}
@@ -399,10 +403,10 @@ function draw(){
  if(ph==='play'){const cards=V.plays.reduce((s,x)=>s+x.n,0);
   mid=cards?`<div class="pile">${Array.from({length:Math.min(cards,8)},(_,k)=>{const i=cards-Math.min(cards,8)+k,c=peek()?.plays[i];return`<span class="card${c?'':' back'}" style="${bk(V.plays.flatMap(x=>Array(x.n).fill(x.by))[i])};rotate:${(i*47)%44-22}deg;translate:${(i*29)%22-11}px ${(i*17)%10-5}px">${c?CARD[c]:''}</span>`;}).join('')}</div>`:'';
   say=last?`${esc(name(last.by))}「${V.rank}を${last.n}枚」`+(peek()?`<span class="truth">中身 ${peek().plays.slice(-last.n).map(mini).join('')}</span>`:''):'まだカードは出ていません';
-  msg=V.turn===me?(net?.sent===V.seq?'送っています…':V.must?'カードを持つのはあなただけ。「うそだ！」と言うしかありません':last?'カードを出すか、「うそだ！」と言うか':`${V.rank}のつもりで1〜3枚出してください`):`${name(V.turn)}が考えています`;
- }else if(ph==='reveal'&&hush){const s=V.shown;mid=s.cards.map((c,i)=>`<span class="card turn" style="--d:${1.5+i*.5}s"><span class="in"><span class="back" style="border-radius:7px;${bk(s.of)}"></span>${CARD[c]}</span></span>`).join('');say=`${esc(name(s.of))}のカードは……`;msg=`${name(s.by)}「うそだ！」`;
+  msg=V.turn===me?(net?.sent===V.seq?'送っています…':V.must?'カードを持つのはあなただけ。「ライアー！」と言うしかありません':last?'カードを出すか、「ライアー！」と言うか':`${V.rank}のつもりで1〜3枚出してください`):`${name(V.turn)}が考えています`;
+ }else if(ph==='reveal'&&hush){const s=V.shown;mid=s.cards.map((c,i)=>`<span class="card turn" style="--d:${1.5+i*.5}s"><span class="in"><span class="back" style="border-radius:7px;${bk(s.of)}"></span>${CARD[c]}</span></span>`).join('');say=`${esc(name(s.of))}のカードは……`;msg=`${name(s.by)}「ライアー！」`;
  }else if(ph==='reveal'){const s=V.shown;mid=s.cards.map(c=>card(c,c[0]===V.rank||c[0]==='W'?'':'bad')).join('');
-  say=s.lie?`${esc(name(s.of))}のうそ！`:`${esc(name(s.of))}は本物だった`;msg=`${name(s.by)}の「うそだ！」は${s.lie?'当たり':'はずれ'}。${name(V.loser)}が火をつけます`;
+  say=s.lie?`${esc(name(s.of))}のうそ！`:`${esc(name(s.of))}は本物だった`;msg=`${name(s.by)}の「ライアー！」は${s.lie?'当たり':'はずれ'}。${name(V.loser)}が火をつけます`;
  }else if(ph==='eat'){const mineEat=V.loser===me&&net?.sent!==V.seq;mid=`<div class="plate">${Array.from({length:6},(_,i)=>`<button data-i="${i}" aria-label="爆弾${i+1}" class="${V.p[V.loser].eaten.includes(i)?'gone':''}" ${mineEat?'':'disabled'}>${cup('',bomb(V.loser))}</button>`).join('')}</div>`;
   const k=6-V.p[V.loser].eaten.length;say=`${k}個のうち1個が本物`;msg=V.loser===me?'どれか1個に火をつけてください':`${name(V.loser)}が爆弾を選んでいます`;
  }else if(V.ate&&hush){mid=`<div class="sip">${fc(V.loser)}<span class="tip">${cup('',bomb(V.loser))}</span></div>`;msg='導火線に火がつきました……';
@@ -420,7 +424,7 @@ function draw(){
   if(!first){
    if(ph==='play'&&last){sound('play');slam(last.n,last.by);const P=S3?[]:[...$('mid').querySelectorAll('.pile .card')].slice(-last.n);P.forEach((e,i)=>fly(e,last.by===me&&handAt?.[i]||box(last.by),i*90));if(V.turn===me)sound('turn');
     if(G){const alive=G.p.map((_,i)=>i).filter(i=>!G.p[i].out);if(Math.random()<.5)bots(alive.filter(i=>i!==last.by),['sure','shown','liar'],.28);else bots([last.by],['dare','honest','scared','doki','gik','whis','trust','dunno','easy'],.28);}} // 手札とは関係なく、でたらめに煽る
-   if(ph==='reveal'){sound('call',V.shown.cards.length);cutin(V.shown.by,V.shown.of);}if(ph==='result'){const b=vary(4,1);sound('sip',b);S3?.E.sip(V.loser,V.ate.i,b);}if(ph==='over')sound('over');}
+   if(ph==='reveal'){sound('call',V.shown.cards.length,ch(V.shown.by));cutin(V.shown.by,V.shown.of);}if(ph==='result'){const b=vary(4,1);sound('sip',b);S3?.E.sip(V.loser,V.ate.i,b);}if(ph==='over')sound('over');}
   if(ph==='play'&&!last&&(!first||fresh0(V.p))){const cut=V.duel&&!dueled&&!first&&!still,d=cut?DUEL:fresh0(V.p)&&!still?1150:0;if(cut)duelCut();else if(d)noren();announce(d);deal(still?0:d+850);}
   if(ph==='play'||!V.duel)dueled=V.duel;handAt=null;if(ph==='over')setTimeout(showEnd,first?0:900);else if($('end').open)$('end').close();}
 }

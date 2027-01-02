@@ -48,6 +48,8 @@
 
 画面は3Dで、メニューから軽い平面の表示に切り替えられます。3Dの舞台は `uso/stage.js`、BGMは `uso/music.js` にあり、BGMは音源ファイルを使わずその場で鳴らします。勝つともらえるコインと、帽子や服などの店は `uso/shop.js` にあり、コインと持ち物は各端末のブラウザにだけ保存します。3Dには [three.js](https://threejs.org/)（MITライセンス、r159）を同梱しています。
 
+「ライアー！」の声 `uso/liar.mp3` は、Open JTalk と [HTS Voice "NIT ATR503 M001"](https://open-jtalk.sourceforge.net/)（名古屋工業大学ほか、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)）で合成し、音を低くするなどの加工をしたものです。
+
 - `uso/index.html` 画面とオンライン対戦
 - `uso/engine.js` ルールとコンピューターの考え方
 
