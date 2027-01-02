@@ -18,7 +18,7 @@ class Uso {
     for (let i = deck.length - 1; i > 0; i--) { const j = usoRnd(i + 1); [deck[i], deck[j]] = [deck[j], deck[i]]; }
     this.rank = USO_RANKS[usoRnd(3)];
     const order = c => c[0] === this.rank ? 0 : c[0] === 'W' ? 1 : 2 + USO_RANKS.indexOf(c[0]);
-    for (const q of this.p) { q.hand = q.out ? [] : deck.splice(0, 5).sort((a, b) => order(a) - order(b)); q.dealt = [...q.hand]; }
+    for (const q of this.p) { q.hand = q.out ? [] : deck.splice(0, 5).sort((a, b) => order(a) - order(b)); q.dealt = [...q.hand]; q.tick = false; }
     this.plays = []; // この回に出たカード { by, cards }
     this.shown = null; this.ate = null; this.loser = -1;
     this.turn = first; this.phase = 'play';
@@ -45,16 +45,21 @@ class Uso {
         this.plays.push({ by: seat, cards: ix.map(i => hand[i]) });
         this.p[seat].hand = hand.filter((_, i) => !ix.includes(i));
         /* 突っ伏したままの遺体は、次の回が少し進んだところで黒服が引きずっていく（1手に1人ずつ） */
-        if (this.plays.length > 1) { const q = this.p.find(q => q.out && !q.swept && (!q.gone || q.gone === 3)); if (q) q.swept = true; }
+        if (this.plays.length > 1) { const q = this.p.find(q => q.out && !q.swept && [0, 3, 7, 8].includes(+q.gone || 0)); if (q) q.swept = true; }
         this.turn = this.next(seat, q => q.hand.length);
+        /* 時間差の爆弾。1手前で数字が動き出し（tick）、みんなに分かる。次の手で爆発し、その回は打ち切り */
+        const z = this.p.find(q => q.late && !q.out);
+        if (z && this.plays.length >= z.late) { z.late = 0; z.tick = false; z.out = true; z.gone = 8; this.loser = this.p.indexOf(z); this.ate = { i: z.hot, hot: true, gone: 8 }; this.phase = 'result'; }
+        else if (z && this.plays.length >= z.late - 1) z.tick = true;
       } else return false;
     } else if (this.phase === 'eat' && seat === this.loser && a.t === 'eat') {
       const q = this.p[seat];
       if (!Number.isInteger(a.i) || a.i < 0 || a.i >= USO_PUFFS || q.eaten.includes(a.i)) return false;
       q.eaten.push(a.i);
-      q.out = a.i === q.hot;
-      /* 本物の4割は特別な最期。1 消滅・2 場外・3 黒服に始末される、が各1割、4 UFO・5 落とし穴が各5分 */
-      const r = usoRnd(20); q.gone = !q.out ? 0 : r < 2 ? 1 : r < 4 ? 2 : r < 6 ? 3 : r < 7 ? 4 : r < 8 ? 5 : 0;
+      q.out = a.i === q.hot || q.late > 0; q.late = 0; // 時間差を抱えたまま別の線を切れば、その場で爆発
+      /* 本物の半分は特別な最期。1 消滅・2 場外・3 黒服に始末される・4 UFO・5 落下・6 停電・7 棚の誘爆・8 時間差・9 床下の手。数は100回あたり */
+      const r = usoRnd(100); let sum = 0; q.gone = q.out ? 1 + [6, 6, 7, 4, 5, 6, 6, 6, 4].findIndex(n => r < (sum += n)) : 0;
+      if (q.gone === 8) { q.gone = 0; if (q.eaten.length < USO_PUFFS) { q.out = false; q.late = 2 + usoRnd(2); } } // 時間差：いまは不発に見せて、次の回の途中で爆発する
       this.ate = { i: a.i, hot: q.out, gone: q.gone };
       this.phase = 'result';
     } else return false;
@@ -79,7 +84,7 @@ class Uso {
       shown: this.shown, ate: this.ate, must: this.mustCall(), hand: [...(this.p[seat]?.hand ?? [])], dealt: [...(this.p[seat]?.dealt ?? [])],
       ...(this.p[seat]?.out && { open: { hands: this.p.map(q => q.out ? [] : [...q.hand]), plays: this.plays.flatMap(x => x.cards) } }),
       plays: this.plays.map(x => ({ by: x.by, n: x.cards.length })),
-      p: this.p.map(q => ({ name: q.name, c: q.c, sk: q.sk, n: q.hand.length, out: q.out, gone: +q.gone || 0, swept: !!q.swept, eaten: [...q.eaten] })),
+      p: this.p.map(q => ({ name: q.name, c: q.c, sk: q.sk, n: q.hand.length, out: q.out, gone: +q.gone || 0, swept: !!q.swept, tick: !!q.tick, eaten: [...q.eaten] })),
     };
   }
 }
@@ -111,4 +116,9 @@ function usoBot(v, level) {
   if (junk.length && good.length === 1 && Math.random() < .2) return { t: 'play', ix: [good[0], junk[0]] };
   return { t: 'play', ix: take(good, Math.random() < .6 ? 1 : 2) };
 }
-if (typeof module !== 'undefined') module.exports = { Uso, usoBot, usoChance };
+/* 爆弾の表示（秒）。配線を切って 0.8 秒後から減りはじめ、3.55 秒で結果の直前まで来る。kind：0 一定、1 だんだん速く、2 途中で止まってまた動く、3 飛び飛び */
+function usoCount(kind, ms) {
+  const u = Math.max(0, Math.min(1, (ms - 800) / 2750)), q = u * 6;
+  return 10 - 9.6 * (kind === 1 ? u ** 1.9 : kind === 2 ? (u < .42 ? u : u < .68 ? .42 : .42 + (u - .68) * .58 / .32) : kind === 3 ? (Math.floor(q) + Math.min(1, (q % 1) * 4)) / 6 : u);
+}
+if (typeof module !== 'undefined') module.exports = { Uso, usoBot, usoChance, usoCount };
