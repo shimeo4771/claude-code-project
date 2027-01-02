@@ -4,6 +4,7 @@
 - チェス：https://shimeo4771.github.io/claude-code-project/chess/
 - 将棋：https://shimeo4771.github.io/claude-code-project/shogi/
 - SHORT FUSE：https://shimeo4771.github.io/claude-code-project/uso/
+- DEAD MEN'S WAGER：https://shimeo4771.github.io/claude-code-project/wager/
 - ヘンテコ積み：https://shimeo4771.github.io/claude-code-project/tsumi/
 - 〆〆会社：https://shimeo4771.github.io/claude-code-project/shimeshime/
 
@@ -56,3 +57,14 @@
 ## 〆〆会社
 
 家族のIT相談を受け付ける、会社風のサイトです。相談が届くとメールで通知されます。使うにはGoogle Apps Scriptの設定が必要です。手順は [shimeshime/README.md](shimeshime/README.md) にあります。
+
+## DEAD MEN'S WAGER
+
+`wager/` は、戦いの終わった海辺の荒れ地で、骸骨たちと卓を囲む賭けのゲームです。銃に実弾とダミーをまぜてこめ、自分の番に相手か自分を撃ちます。撃たれても笑って起き上がり、先にろうそくが全部消えた人の負けです。一人なら3人と順に勝負し、途中の勝負は端末に保存します。オンラインは2人で、部屋を作った人の画面だけが弾の順番を知っています。
+
+- `wager/index.html` 画面、音、オンライン対戦
+- `wager/engine.js` ルールとコンピューターの考え方
+- `wager/stage.js` 3Dの舞台と動き（3Dが使えない端末では、絵なしで遊べます）
+- `wager/skull.bin` 頭の骨の形のデータ
+- `wager/music.js` BGM（音源ファイルは使いません）
+- `wager/pa.mp3` 声。Open JTalk と [HTS Voice "NIT ATR503 M001"](https://open-jtalk.sourceforge.net/)（名古屋工業大学ほか、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)）で合成し、加工したもの
