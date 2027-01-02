@@ -51,7 +51,8 @@ class Uso {
       if (!Number.isInteger(a.i) || a.i < 0 || a.i >= USO_PUFFS || q.eaten.includes(a.i)) return false;
       q.eaten.push(a.i);
       q.out = a.i === q.hot;
-      const r = usoRnd(60); q.gone = !q.out ? 0 : r < 6 ? 1 : r < 16 ? 2 : 0; // 本物の10回に1回は消滅（1）、6回に1回は場外へ吹き飛ぶ（2）
+      /* 本物の4割は特別な最期。1 消滅・2 場外・3 黒服が各1割、4 UFO・5 落とし穴が各5分 */
+      const r = usoRnd(20); q.gone = !q.out ? 0 : r < 2 ? 1 : r < 4 ? 2 : r < 6 ? 3 : r < 7 ? 4 : r < 8 ? 5 : 0;
       this.ate = { i: a.i, hot: q.out, gone: q.gone };
       this.phase = 'result';
     } else return false;
