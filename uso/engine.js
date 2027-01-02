@@ -58,8 +58,8 @@ class Uso {
       if (!Number.isInteger(a.i) || a.i < 0 || a.i >= USO_PUFFS || q.eaten.includes(a.i)) return false;
       q.eaten.push(a.i);
       q.out = a.i === q.hot || q.late > 0; q.late = 0; // 時間差を抱えたまま別の線を切れば、その場で爆発
-      /* 本物の6割は特別な最期。1 消滅・2 場外・3 黒服に始末される・4 UFO・5 落下・6 停電・7 棚の誘爆・8 時間差・9 死者が起きる・10 画面外からの狙撃・11 数字が0を割ったあとの狙撃。数は100回あたり */
-      const r = usoRnd(100); let sum = 0; q.gone = q.out ? 1 + [5, 4, 5, 3, 4, 7, 5, 14, 4, 5, 4].findIndex(n => r < (sum += n)) : 0;
+      /* 本物の6割は特別な最期。1 消滅・2 場外・3 黒服に始末される・4 UFO・5 落下・6 停電・7 棚の誘爆・8 時間差・9 死者が起きる・10 画面外からの狙撃・11 数字が0を割ったあとの狙撃・12 逃走して処分。4 と 9 はいまは出さない（重み 0）。数は100回あたり */
+      const r = usoRnd(100); let sum = 0; q.gone = q.out ? 1 + [5, 4, 6, 0, 4, 6, 5, 14, 0, 5, 5, 6].findIndex(n => r < (sum += n)) : 0;
       const who = this.p.findIndex(o => o !== q && usoBody(o)); if (q.gone === 9 && who < 0) q.gone = 8; // 遺体のある死者がまだいなければ、時間差にする。運び出された死者も、戻ってくる
       if (q.gone === 8) { q.gone = 0; if (q.eaten.length < USO_PUFFS) { q.out = false; q.late = usoRnd(3) ? 2 : 3; } } // 時間差：いまは不発に見せて、次の回の途中で爆発する
       this.ate = { i: a.i, hot: q.out, gone: q.gone, ...(q.gone === 9 && { who }) };

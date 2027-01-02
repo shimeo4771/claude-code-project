@@ -36,6 +36,7 @@ window.Music = ac => {
     } else { // 爆弾を選ぶあいだ：低い音と、時計のような刻みだけが残る
       if (b === 0) { bass(t, 36, .5); if (mode === 'tense' && chance(.6)) vibes(t + BEAT * 2, [66, 61, 73][rnd(3)], .05, 2.4); } if (b === 2) bass(t, 37, .28); brush(t, .05, b % 2 ? 4200 : 3000, .03);
     }
+    if (chance(.045)) for (let k = 0, n = 2 + rnd(5); k < n; k++) brush(t + k * (.05 + Math.random() * .09), .03 + Math.random() * .05, 1400 + rnd(2600), .03); // 古い受信機のような、ざらつき
     if (++beat % 32 === 0) song = song === A && chance(.6) ? B : A;
   }
   const pump = until => { while (next < until) { if (next < ac.currentTime) next = ac.currentTime + .05; step(next); next += mode === 'duel' ? BEAT * LEN : BEAT; } };
